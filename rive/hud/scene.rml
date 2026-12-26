@@ -1,0 +1,309 @@
+<Rive version="1" kind="fragment">
+    <!-- Coracle's boat. The web app sets charge (0-100) and fires hit or miss.
+         Drawn front to back: the first shape here is the one on top. -->
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:200" viewModelInstanceId="0:210" styleId="0:5" width="400" height="260" name="Boat" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Node x="0" y="0" name="Front water" id="0:20">
+            <Shape x="0" y="228" name="Front wave">
+                <PointsPath isClosed="true" name="Path">
+                    <CubicMirroredVertex x="-100" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="-50" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="0" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="50" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="100" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="150" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="200" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="250" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="300" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="350" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="400" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="450" y="-12" rotation="0" distance="20"/>
+                    <StraightVertex x="500" y="0"/>
+                    <StraightVertex x="500" y="60"/>
+                    <StraightVertex x="-100" y="60"/>
+                </PointsPath>
+                <Fill name="Fill"><SolidColor colorValue="FF2A63C9" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <Node x="200" y="222" name="Bob" id="0:30">
+            <Node x="0" y="0" name="React" id="0:31">
+                <Shape x="0" y="-30" opacity="1" name="Smile" id="0:32">
+                    <PointsPath name="Path">
+                        <CubicDetachedVertex x="-15" y="0" inRotation="0" inDistance="0" outRotation="1.0" outDistance="11"/>
+                        <CubicDetachedVertex x="15" y="0" inRotation="2.14" inDistance="11" outRotation="0" outDistance="0"/>
+                    </PointsPath>
+                    <Stroke thickness="5" cap="round" join="round" name="Stroke"><SolidColor colorValue="FF3D2310" name="C"/></Stroke>
+                </Shape>
+                <Shape x="0" y="-22" opacity="0" name="Oops mouth" id="0:33">
+                    <Ellipse width="15" height="17" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF3D2310" name="C"/></Fill>
+                </Shape>
+                <Shape x="-26" y="-55" name="Left pupil" id="0:34">
+                    <Ellipse width="11" height="11" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF101B3D" name="C"/></Fill>
+                </Shape>
+                <Shape x="26" y="-55" name="Right pupil" id="0:35">
+                    <Ellipse width="11" height="11" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF101B3D" name="C"/></Fill>
+                </Shape>
+                <Shape x="-29" y="-55" name="Left eye" id="0:36">
+                    <Ellipse width="25" height="25" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape x="29" y="-55" name="Right eye" id="0:37">
+                    <Ellipse width="25" height="25" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape x="0" y="-92" name="Inside">
+                    <Ellipse width="160" height="21" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FF6D4220" name="C"/></Fill>
+                </Shape>
+                <Shape x="0" y="-94" name="Rim">
+                    <Ellipse width="194" height="37" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFE9B06C" name="C"/></Fill>
+                </Shape>
+                <Shape x="0" y="0" name="Weave">
+                    <PointsPath name="Upper band">
+                        <CubicDetachedVertex x="-85" y="-62" inRotation="0" inDistance="0" outRotation="0.28" outDistance="50"/>
+                        <CubicDetachedVertex x="85" y="-62" inRotation="2.86" inDistance="50" outRotation="0" outDistance="0"/>
+                    </PointsPath>
+                    <PointsPath name="Lower band">
+                        <CubicDetachedVertex x="-68" y="-34" inRotation="0" inDistance="0" outRotation="0.36" outDistance="42"/>
+                        <CubicDetachedVertex x="68" y="-34" inRotation="2.78" inDistance="42" outRotation="0" outDistance="0"/>
+                    </PointsPath>
+                    <PointsPath name="Left rib">
+                        <StraightVertex x="-48" y="-84"/>
+                        <StraightVertex x="-42" y="-44"/>
+                        <StraightVertex x="-24" y="-6"/>
+                    </PointsPath>
+                    <PointsPath name="Right rib">
+                        <StraightVertex x="48" y="-84"/>
+                        <StraightVertex x="42" y="-44"/>
+                        <StraightVertex x="24" y="-6"/>
+                    </PointsPath>
+                    <Stroke thickness="4.5" cap="round" join="round" name="Stroke"><SolidColor colorValue="FF8F5B2C" name="C"/></Stroke>
+                </Shape>
+                <Shape x="0" y="0" name="Bowl">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-95" y="-92" inRotation="1.45" inDistance="52" outRotation="0" outDistance="0"/>
+                        <CubicDetachedVertex x="95" y="-92" inRotation="3.1415927" inDistance="0" outRotation="1.69" outDistance="52"/>
+                        <CubicMirroredVertex x="0" y="0" rotation="3.1415927" distance="52"/>
+                    </PointsPath>
+                    <Fill name="Fill"><SolidColor colorValue="FFC98A4B" name="C"/></Fill>
+                </Shape>
+                <Node x="58" y="-92" rotation="0.38" name="Paddle" id="0:38">
+                    <Shape x="0" y="-76" name="Blade">
+                        <Ellipse width="24" height="46" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFC4F04F" name="C"/></Fill>
+                    </Shape>
+                    <Shape x="0" y="-24" name="Shaft">
+                        <Rectangle width="8" height="80" cornerRadiusTL="4" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFE9B06C" name="C"/></Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+
+        <Node x="0" y="0" name="Back water" id="0:40">
+            <Shape x="0" y="216" name="Back wave">
+                <PointsPath isClosed="true" name="Path">
+                    <CubicMirroredVertex x="-100" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="-50" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="0" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="50" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="100" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="150" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="200" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="250" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="300" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="350" y="0" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="400" y="-12" rotation="0" distance="20"/>
+                    <CubicMirroredVertex x="450" y="0" rotation="0" distance="20"/>
+                    <StraightVertex x="500" y="-12"/>
+                    <StraightVertex x="500" y="60"/>
+                    <StraightVertex x="-100" y="60"/>
+                </PointsPath>
+                <Fill name="Fill"><SolidColor colorValue="FF1B469C" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- The charge gauge: an arch behind the boat, filled from left to right. -->
+        <Shape x="200" y="206" name="Charge" id="0:50">
+            <PointsPath name="Arch">
+                <CubicMirroredVertex x="-178" y="0" rotation="-1.5707963" distance="98"/>
+                <CubicMirroredVertex x="0" y="-178" rotation="0" distance="98"/>
+                <CubicMirroredVertex x="178" y="0" rotation="1.5707963" distance="98"/>
+            </PointsPath>
+            <Stroke thickness="16" cap="butt" name="Stroke">
+                <SolidColor colorValue="FF56D9FF" name="C" id="0:51"/>
+                <TrimPath start="0" end="0.4" name="Trim" id="0:52">
+                    <DataBindContext sourcePathIds="0:200-0:201" propertyKey="115" converterId="0:221"/>
+                </TrimPath>
+                <DashPath name="Segments"><Dash length="29" name="On"/><Dash length="6" name="Off"/></DashPath>
+            </Stroke>
+        </Shape>
+        <Shape x="200" y="206" name="Charge track">
+            <PointsPath name="Arch">
+                <CubicMirroredVertex x="-178" y="0" rotation="-1.5707963" distance="98"/>
+                <CubicMirroredVertex x="0" y="-178" rotation="0" distance="98"/>
+                <CubicMirroredVertex x="178" y="0" rotation="1.5707963" distance="98"/>
+            </PointsPath>
+            <Stroke thickness="16" cap="butt" name="Stroke">
+                <SolidColor colorValue="FF2A3B72" name="C"/>
+                <DashPath name="Segments"><Dash length="29" name="On"/><Dash length="6" name="Off"/></DashPath>
+            </Stroke>
+        </Shape>
+
+        <StateMachine name="Boat" id="0:7">
+            <StateMachineLayer name="Water" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState><StateTransition stateToId="0:12"/></EntryState>
+                <AnimationState x="200" animationId="0:60" id="0:12"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Bobbing" id="0:9">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState><StateTransition stateToId="0:13"/></EntryState>
+                <AnimationState x="200" animationId="0:61" id="0:13"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Reactions" id="0:10">
+                <AnyState x="200" y="-120">
+                    <StateTransition stateToId="0:15" duration="60">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="0:200-0:202" propertyKey="686"/></BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:16" duration="60">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger propertyValue="1"><DataBindContext sourcePathIds="0:200-0:203" propertyKey="686"/></BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="0:14"/></EntryState>
+                <AnimationState x="200" animationId="0:62" id="0:14"/>
+                <AnimationState x="400" y="-40" animationId="0:63" reset="true" id="0:15">
+                    <StateTransition stateToId="0:14" duration="150" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="400" y="60" animationId="0:64" reset="true" id="0:16">
+                    <StateTransition stateToId="0:14" duration="200" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation loopValue="loop" duration="240" name="Water drifts" id="0:60">
+            <KeyedObject objectId="0:20">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="100" interpolationType="linear" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:40">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="-100" interpolationType="linear" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="loop" duration="240" name="Bobbing" id="0:61">
+            <KeyedObject objectId="0:30">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="222" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="229" interpolationType="cubic" frame="120"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="222" interpolationType="linear" frame="240"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.045" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.045" interpolationType="cubic" frame="120"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.045" interpolationType="linear" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="loop" duration="300" name="Calm" id="0:62">
+            <KeyedObject objectId="0:31">
+                <KeyedProperty property="y"><KeyFrameDouble value="0" interpolationType="hold" frame="0"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0" interpolationType="hold" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:32">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="1" interpolationType="hold" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:33">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:38">
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0.38" interpolationType="hold" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="44" name="Hit" id="0:63">
+            <KeyedObject objectId="0:31">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="0" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-36" interpolationType="cubic" frame="16"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.9" y2="0.4"/></KeyFrameDouble>
+                    <KeyFrameDouble value="5" interpolationType="linear" frame="32"/>
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="44"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="0.09" interpolationType="linear" frame="16"/>
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="34"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:38">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.38" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="-0.3" interpolationType="linear" frame="14"/>
+                    <KeyFrameDouble value="0.6" interpolationType="linear" frame="28"/>
+                    <KeyFrameDouble value="0.38" interpolationType="linear" frame="44"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="56" name="Miss" id="0:64">
+            <KeyedObject objectId="0:31">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="-0.2" interpolationType="linear" frame="12"/>
+                    <KeyFrameDouble value="0.14" interpolationType="linear" frame="28"/>
+                    <KeyFrameDouble value="-0.06" interpolationType="linear" frame="42"/>
+                    <KeyFrameDouble value="0" interpolationType="linear" frame="56"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:32">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" interpolationType="hold" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:33">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="1" interpolationType="hold" frame="0"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <DataConverterRangeMapper minInput="0" maxInput="100" minOutput="0" maxOutput="1" clampLower="true" clampUpper="true" name="To fraction" id="0:220"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.5" name="Ease" id="0:222"/>
+    <DataConverterGroup name="Charge to trim" id="0:221">
+        <DataConverterGroupItem converterId="0:220"/>
+        <DataConverterGroupItem converterId="0:222"/>
+    </DataConverterGroup>
+
+    <ViewModel defaultInstanceId="0:210" name="Hud" id="0:200">
+        <ViewModelPropertyNumber name="charge" id="0:201"/>
+        <ViewModelPropertyTrigger name="hit" id="0:202"/>
+        <ViewModelPropertyTrigger name="miss" id="0:203"/>
+        <ViewModelInstance exports="true" name="Default" id="0:210">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:201"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:202"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:203"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

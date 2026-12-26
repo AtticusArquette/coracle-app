@@ -1,0 +1,4 @@
+# gitleaks with its default rules. No allowlists yet: add one only for a proven false
+# positive, narrowly, by what the finding is, never by path.
+[extend]
+useDefault = true

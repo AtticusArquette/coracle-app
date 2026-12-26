@@ -1,0 +1,49 @@
+# The Coracle stack, used everywhere. On the laptop, compose.override.yaml is added
+# automatically (dev ports). To add Tailscale:
+#   docker compose -f compose.yaml -f compose.tailnet.yaml up -d
+name: coracle
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: coracle
+      POSTGRES_USER: coracle
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coracle -d coracle"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    image: ghcr.io/atticusarquette/coracle-api:${IMAGE_TAG:-main}
+    build: ./api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://coracle:${POSTGRES_PASSWORD}@db:5432/coracle
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env (openssl rand -hex 32)}
+      EDITION: ${EDITION:-personal}
+      SIGNUP_CODE: ${SIGNUP_CODE:-}
+      BOOTY_KEY: ${BOOTY_KEY:-}
+      FREE_MAX_DECKS: ${FREE_MAX_DECKS:-3}
+      FREE_MAX_CARDS_PER_DECK: ${FREE_MAX_CARDS_PER_DECK:-100}
+    depends_on:
+      db:
+        condition: service_healthy  # wait until Postgres answers, not just until it starts
+
+  web:
+    image: ghcr.io/atticusarquette/coracle-web:${IMAGE_TAG:-main}
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "8090:80"  # not 8080, which is often taken
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,56 @@
+# Where the API is. On Railway it sleeps when nobody is studying, and the first request wakes it:
+# keep knocking for 30 seconds before giving up.
+(api) {
+	reverse_proxy {$API_UPSTREAM:api:8000} {
+		lb_try_duration 30s
+		lb_try_interval 500ms
+	}
+}
+
+# Plain HTTP on :80 inside the stack. HTTPS is added in front of it: by Railway,
+# or by Tailscale Serve on a tailnet.
+# Railway says which port to use, and where the API is; the defaults are Compose's.
+:{$PORT:80} {
+	encode zstd gzip
+
+	# Nothing Coracle sends is bigger than this (an imported deck is at most 2 MB).
+	request_body {
+		max_size 3MB
+	}
+
+	# The API. /metrics is deliberately NOT forwarded: only Prometheus reads it, from inside.
+	handle /api/* {
+		import api
+	}
+
+	# The Claude connector (app/mcp_server.py). Refuses every call without a key.
+	handle /mcp {
+		import api
+	}
+
+	# The React app. Unknown paths fall back to index.html, so a refresh on a client-side
+	# route still loads the app.
+	handle {
+		# Files in /assets have a hash of their contents in the name, so browsers can keep them.
+		# Everything else (the page, the service worker, hud.riv) is checked for a newer copy.
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		@checked not path /assets/*
+		header @checked Cache-Control "no-cache"
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Browsers only act on this one when the page came over HTTPS.
+		Strict-Transport-Security "max-age=31536000"
+		# Only our own files may run, so text in a card can never become a script. wasm-unsafe-eval
+		# is for the Rive boat.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+}

@@ -1,0 +1,3241 @@
+<Rive version="1" kind="fragment">
+    <!-- The crew: one artboard for each deck, plus the seal, the
+         treasure map and the captain. Each moving part is a node at its own
+         pivot, with a looping animation and a layer in the state machine "Alive". -->
+    <Artboard isComponent="true" defaultStateMachineId="1:8" x="0" y="0" width="120" height="100" name="HermitCrab" id="1:1">
+    <Node x="66.09" y="58.95" name="Scuttle" id="1:2">
+        <Node x="-66.09" y="-58.95" name="Scuttle pivot">
+            <Node name="Scuttle art">
+                <Node name="Group">
+                    <Node x="92.00" y="79.14" name="Snip" id="1:5">
+                        <Node x="-92.00" y="-79.14" name="Snip pivot">
+                            <Node name="Snip art">
+                                <Node name="Group">
+                                    <Shape x="100" y="71.0714" name="path">
+                                        <PointsPath name="Path">
+                                            <CubicDetachedVertex x="-8" y="6.92857" outRotation="0.278299" outDistance="9.70681"/>
+                                            <CubicDetachedVertex x="8" y="0.928574" inRotation="1.76819" inDistance="6.79869" outRotation="-1.73595" outDistance="8.11035"/>
+                                            <CubicDetachedVertex x="-4" y="-7.07143" inRotation="-0.380507" inDistance="7.18022" outRotation="0.463647" outDistance="5.96285"/>
+                                            <CubicDetachedVertex x="-2" y="0.928574" inRotation="-0.588002" inDistance="4.8074" outRotation="3.14159" outDistance="4"/>
+                                            <CubicDetachedVertex x="-8" y="6.92857" inRotation="-1.5708" inDistance="4"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FFFF7D5A" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Shape x="96" y="52" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="95" y="52" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="83" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="82" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="88" y="60" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-6" y="6"/>
+                            <StraightVertex x="-6" y="-8"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="2" y="8"/>
+                            <StraightVertex x="6" y="-6"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="3.5" name="Stroke">
+                            <SolidColor colorValue="FFFF7D5A" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="80" y="74" name="ellipse">
+                        <Ellipse originX="0.5" originY="0.5" width="28" height="20" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFF7D5A" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="54.1068" y="60" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="3.89315" y="14" outRotation="3.14159" outDistance="18"/>
+                            <CubicDetachedVertex x="-0.10685" y="-14" inRotation="3.01724" inDistance="16.1245" outRotation="0" outDistance="14"/>
+                            <CubicDetachedVertex x="3.89315" y="3" inRotation="0.0996687" inDistance="10.0499" outRotation="-2.97644" outDistance="6.08276"/>
+                            <CubicDetachedVertex x="2.89315" y="-5" inRotation="3.14159" inDistance="4"/>
+                        </PointsPath>
+                        <Stroke thickness="4.5" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFB9772C" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="51.9242" y="53.9526" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-23.9242" y="28.0474" outRotation="-1.97569" outDistance="30.4631"/>
+                            <CubicMirroredVertex x="6.07578" y="-27.9526" rotation="0.0831412" distance="24.0832"/>
+                            <CubicDetachedVertex x="22.0758" y="28.0474" inRotation="-1.14417" inDistance="24.1661"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFF0B45C" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="74" y="86" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="4" y="-6"/>
+                            <StraightVertex x="16" y="4"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="-4" y="-4"/>
+                            <StraightVertex x="2" y="6"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="-14" y="-4"/>
+                            <StraightVertex x="-16" y="6"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="5" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFE8623F" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Shape x="60" y="93.7143" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-60" y="-1.71429" outRotation="-0.260603" outDistance="20.6989"/>
+            <CubicMirroredVertex x="0" y="-3.71429" rotation="0.197396" distance="20.3961"/>
+            <CubicDetachedVertex x="60" y="-5.71429" inRotation="2.88099" inDistance="20.6989"/>
+            <StraightVertex x="60" y="6.28571"/>
+            <StraightVertex x="-60" y="6.28571"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFC9A769" name="Color"/>
+        </Fill>
+    </Shape>
+    <StateMachine name="Alive" id="1:8">
+            <StateMachineLayer name="Scuttle">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="1:4"/></EntryState>
+                <AnimationState x="200" animationId="1:3" id="1:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Snip">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="1:7"/></EntryState>
+                <AnimationState x="200" animationId="1:6" id="1:7"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="240" name="Scuttle" id="1:3">
+            <KeyedObject objectId="1:2">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="61.0902" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="72.0902" interpolationType="cubic" frame="108"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="72.0902" interpolationType="cubic" frame="132"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="61.0902" interpolationType="linear" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="96" name="Snip" id="1:6">
+            <KeyedObject objectId="1:5">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.2443" interpolationType="cubic" frame="48"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="96"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="2:11" x="160" y="0" width="120" height="100" name="SeaSerpent" id="2:1">
+    <Node x="60.00" y="90.25" name="Drift" id="2:8">
+        <Node x="-60.00" y="-90.25" name="Drift pivot">
+            <Node name="Drift art">
+                <Shape x="60" y="90.25" name="path">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-80" y="-6.25" outRotation="-0.610726" outDistance="8.1377"/>
+                        <CubicMirroredVertex x="-60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="0" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicDetachedVertex x="80" y="-6.25" inRotation="2.53087" inDistance="8.13771"/>
+                        <StraightVertex x="80" y="9.75"/>
+                        <StraightVertex x="-80" y="9.75"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FF2A63C9" name="Color"/>
+                    </Fill>
+                </Shape>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="66.00" y="59.72" name="Bob" id="2:2">
+        <Node x="-66.00" y="-59.72" name="Bob pivot">
+            <Node name="Bob art">
+                <Node name="Group">
+                    <Node x="110.00" y="42.00" name="Tongue" id="2:5">
+                        <Node x="-110.00" y="-42.00" name="Tongue pivot">
+                            <Node name="Tongue art">
+                                <Shape x="116" y="42" name="path">
+                                    <PointsPath name="Path">
+                                        <StraightVertex x="-6" y="0"/>
+                                        <StraightVertex x="2" y="0"/>
+                                    </PointsPath>
+                                    <PointsPath name="Path">
+                                        <StraightVertex x="2" y="0"/>
+                                        <StraightVertex x="6" y="-3"/>
+                                    </PointsPath>
+                                    <PointsPath name="Path">
+                                        <StraightVertex x="2" y="0"/>
+                                        <StraightVertex x="6" y="3"/>
+                                    </PointsPath>
+                                    <Stroke thickness="2.5" name="Stroke">
+                                        <SolidColor colorValue="FFFF7D6E" name="Color"/>
+                                    </Stroke>
+                                </Shape>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Shape x="95.125" y="35" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.95" height="4.95" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="94" y="35" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="9" height="9" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="95.1053" y="37.7217" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-17.1053" y="8.27831" outRotation="-1.67046" outDistance="20.0998"/>
+                            <CubicDetachedVertex x="6.89468" y="-9.72169" inRotation="-2.67795" inDistance="13.4164" outRotation="0.321751" outDistance="12.6491"/>
+                            <CubicDetachedVertex x="10.8947" y="8.27831" inRotation="-0.197396" inDistance="10.198"/>
+                            <StraightVertex x="-3.10532" y="12.2783"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF4FBF7B" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="59.5" y="66" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="-37.5" y="0"/>
+                            <StraightVertex x="-42.5" y="-9"/>
+                            <StraightVertex x="-32.5" y="-6"/>
+                        </PointsPath>
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="0.5" y="-5"/>
+                            <StraightVertex x="-5.5" y="-15"/>
+                            <StraightVertex x="6.5" y="-11"/>
+                        </PointsPath>
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="32.5" y="-6"/>
+                            <StraightVertex x="42.5" y="-10"/>
+                            <StraightVertex x="39.5" y="-1"/>
+                        </PointsPath>
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="32.5" y="10"/>
+                            <StraightVertex x="42.5" y="6"/>
+                            <StraightVertex x="39.5" y="15"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFC651" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="86" y="69" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="0" y="25"/>
+                            <StraightVertex x="0" y="-25"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="14" name="Stroke">
+                            <SolidColor colorValue="FF4FBF7B" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="42" y="78.5" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-32" y="13.5" outRotation="-1.5708" outDistance="30"/>
+                            <CubicDetachedVertex x="-8" y="13.5" inRotation="-1.5708" inDistance="30"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="4" y="13.5" outRotation="-1.5708" outDistance="36"/>
+                            <CubicDetachedVertex x="32" y="13.5" inRotation="-1.5708" inDistance="36"/>
+                        </PointsPath>
+                        <Stroke thickness="13" name="Stroke">
+                            <SolidColor colorValue="FF4FBF7B" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="2:11">
+            <StateMachineLayer name="Bob">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="2:4"/></EntryState>
+                <AnimationState x="200" animationId="2:3" id="2:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Tongue">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="2:7"/></EntryState>
+                <AnimationState x="200" animationId="2:6" id="2:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Drift">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="2:10"/></EntryState>
+                <AnimationState x="200" animationId="2:9" id="2:10"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="204" name="Bob" id="2:3">
+            <KeyedObject objectId="2:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="59.7217" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="63.7217" interpolationType="cubic" frame="102"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="59.7217" interpolationType="linear" frame="204"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="180" name="Tongue" id="2:6">
+            <KeyedObject objectId="2:5">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0.0000" interpolationType="hold" frame="0"/>
+                    <KeyFrameDouble value="1.0000" interpolationType="hold" frame="130"/>
+                    <KeyFrameDouble value="0.0000" interpolationType="hold" frame="144"/>
+                    <KeyFrameDouble value="1.0000" interpolationType="hold" frame="151"/>
+                    <KeyFrameDouble value="0.0000" interpolationType="hold" frame="166"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="180" name="Drift" id="2:9">
+            <KeyedObject objectId="2:8">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="60.0000" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="80.0000" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="3:11" x="320" y="0" width="120" height="100" name="FlyingFish" id="3:1">
+    <Node x="60.00" y="90.25" name="Drift" id="3:8">
+        <Node x="-60.00" y="-90.25" name="Drift pivot">
+            <Node name="Drift art">
+                <Shape x="60" y="90.25" name="path">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-80" y="-6.25" outRotation="-0.610726" outDistance="8.1377"/>
+                        <CubicMirroredVertex x="-60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="0" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicDetachedVertex x="80" y="-6.25" inRotation="2.53087" inDistance="8.13771"/>
+                        <StraightVertex x="80" y="9.75"/>
+                        <StraightVertex x="-80" y="9.75"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FF2A63C9" name="Color"/>
+                    </Fill>
+                </Shape>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="52.00" y="66.55" name="Leap" id="3:2">
+        <Node x="-52.00" y="-66.55" name="Leap pivot">
+            <Node name="Leap art">
+                <Node name="Group">
+                    <Shape x="92" y="53.125" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="4" y="-1.125" outRotation="2.49809" outDistance="3.33333"/>
+                            <CubicDetachedVertex x="-4" y="0.875" inRotation="0.244979" inDistance="2.74873"/>
+                        </PointsPath>
+                        <Stroke thickness="2" name="Stroke">
+                            <SolidColor colorValue="FF17607A" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="87" y="46" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="86" y="46" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="58.00" y="46.00" name="Flap" id="3:5">
+                        <Node x="-58.00" y="-46.00" name="Flap pivot">
+                            <Node name="Flap art">
+                                <Shape x="36" y="29" name="path">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <CubicDetachedVertex x="22" y="15" outRotation="-2.09887" outDistance="27.7849"/>
+                                        <CubicDetachedVertex x="-22" y="-17" inRotation="0" inDistance="12" outRotation="0.785398" outDistance="16.9706"/>
+                                        <CubicDetachedVertex x="10" y="17" inRotation="-2.55359" inDistance="14.4222"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFA5ECFF" name="Color"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Shape x="59" y="59.7734" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-35" y="-3.77344" inRotation="0.753151" inDistance="21.9317" outRotation="0.463648" outDistance="22.3607"/>
+                            <CubicDetachedVertex x="35" y="-6.77344" inRotation="2.51611" inDistance="22.2036" outRotation="2.3259" outDistance="23.3452"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFDFF7FF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="58" y="49.8913" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-42" y="2.10867" inRotation="0.68573" inDistance="28.4253" outRotation="-0.832981" outDistance="29.7321"/>
+                            <CubicDetachedVertex x="42" y="0.108673" inRotation="-2.40378" inDistance="29.7321" outRotation="2.40878" outDistance="26.9072"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF56D9FF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="12" y="52" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="8" y="-2"/>
+                            <StraightVertex x="-8" y="-14"/>
+                            <StraightVertex x="-2" y="0"/>
+                            <StraightVertex x="-8" y="14"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF2FB3C9" name="Color"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="3:11">
+            <StateMachineLayer name="Leap">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="3:4"/></EntryState>
+                <AnimationState x="200" animationId="3:3" id="3:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Flap">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="3:7"/></EntryState>
+                <AnimationState x="200" animationId="3:6" id="3:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Drift">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="3:10"/></EntryState>
+                <AnimationState x="200" animationId="3:9" id="3:10"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="156" name="Leap" id="3:3">
+            <KeyedObject objectId="3:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="78.5469" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="58.5469" interpolationType="cubic" frame="78"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="78.5469" interpolationType="linear" frame="156"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.1222" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.1396" interpolationType="cubic" frame="78"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.1222" interpolationType="linear" frame="156"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="54" name="Flap" id="3:6">
+            <KeyedObject objectId="3:5">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.2793" interpolationType="cubic" frame="27"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="54"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="180" name="Drift" id="3:9">
+            <KeyedObject objectId="3:8">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="60.0000" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="80.0000" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="4:17" x="480" y="0" width="120" height="100" name="Whale" id="4:1">
+    <Node x="60.00" y="90.25" name="Drift" id="4:14">
+        <Node x="-60.00" y="-90.25" name="Drift pivot">
+            <Node name="Drift art">
+                <Shape x="60" y="90.25" name="path">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-80" y="-6.25" outRotation="-0.610726" outDistance="8.1377"/>
+                        <CubicMirroredVertex x="-60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="0" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicDetachedVertex x="80" y="-6.25" inRotation="2.53087" inDistance="8.13771"/>
+                        <StraightVertex x="80" y="9.75"/>
+                        <StraightVertex x="-80" y="9.75"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FF2A63C9" name="Color"/>
+                    </Fill>
+                </Shape>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="58.00" y="48.00" name="Bob" id="4:2">
+        <Node x="-58.00" y="-48.00" name="Bob pivot">
+            <Node name="Bob art">
+                <Node name="Group">
+                    <Shape x="102.5" y="77.1429" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="7.5" y="-1.14285" outRotation="2.67795" outDistance="5.96285"/>
+                            <CubicDetachedVertex x="-7.5" y="-0.142853" inRotation="0.404892" inDistance="5.07718"/>
+                        </PointsPath>
+                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF40358A" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="95" y="66" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="94" y="66" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="56" y="82.25" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="10" y="-4.25" outRotation="1.9513" outDistance="10.7703"/>
+                            <CubicDetachedVertex x="-10" y="7.75" inRotation="0.321751" inDistance="6.32456" outRotation="-1.32582" outDistance="8.24621"/>
+                            <CubicDetachedVertex x="6" y="-8.25" inRotation="2.89661" inDistance="8.24621"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF7D6BD6" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="84" y="82" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="28" y="-8" inRotation="2.72337" inDistance="19.6977" outRotation="1.5708" outDistance="10"/>
+                            <CubicDetachedVertex x="-6" y="8" inRotation="0" inDistance="22"/>
+                            <CubicDetachedVertex x="-28" y="8" outRotation="-0.0906599" outDistance="22.0907"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFE9E4FF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="64" y="66" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-48" y="0" inRotation="1.2925" inDistance="14.5602" outRotation="-0.404892" outDistance="15.2315"/>
+                            <CubicAsymmetricVertex x="4" y="-24" rotation="0" inDistance="30" outDistance="28"/>
+                            <CubicAsymmetricVertex x="48" y="8" rotation="1.5708" inDistance="18" outDistance="10"/>
+                            <CubicDetachedVertex x="14" y="24" inRotation="0" inDistance="22"/>
+                            <CubicDetachedVertex x="-14" y="24" outRotation="3.14159" outDistance="20"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF8F7EE8" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="36.00" y="68.00" name="Tail" id="4:11">
+                        <Node x="-36.00" y="-68.00" name="Tail pivot">
+                            <Node name="Tail art">
+                                <Shape x="20" y="53" name="path">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <CubicDetachedVertex x="2" y="13" outRotation="-2.67795" outDistance="8.94427"/>
+                                        <CubicDetachedVertex x="-16" y="-9" inRotation="1.10715" inDistance="8.94427" outRotation="0" outDistance="8"/>
+                                        <CubicDetachedVertex x="2" y="-1" inRotation="-2.1588" inDistance="7.2111" outRotation="-1.32582" outDistance="8.24621"/>
+                                        <CubicDetachedVertex x="16" y="-15" inRotation="2.89661" inDistance="8.24621" outRotation="1.5708" outDistance="12"/>
+                                        <CubicDetachedVertex x="6" y="15" inRotation="-0.927295" inDistance="10"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF7D6BD6" name="Color"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Node x="76.00" y="15.00" name="Drops" id="4:8">
+                        <Node x="-76.00" y="-15.00" name="Drops pivot">
+                            <Node name="Drops art">
+                                <Node name="Group">
+                                    <Shape x="76" y="8" name="circle">
+                                        <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FFA5ECFF" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="94" y="22" name="circle">
+                                        <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FFA5ECFF" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="58" y="22" name="circle">
+                                        <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FFA5ECFF" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Node x="76.00" y="42.00" name="Spout" id="4:5">
+                        <Node x="-76.00" y="-42.00" name="Spout pivot">
+                            <Node name="Spout art">
+                                <Node name="Group">
+                                    <Shape x="84" y="16.3618" name="path">
+                                        <PointsPath name="Path">
+                                            <CubicDetachedVertex x="-8" y="5.63816" outRotation="-1.40565" outDistance="12.1655"/>
+                                            <CubicDetachedVertex x="8" y="-2.36184" inRotation="-2.1588" inDistance="7.2111"/>
+                                        </PointsPath>
+                                        <Stroke thickness="4" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFA5ECFF" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="68" y="16.3618" name="path">
+                                        <PointsPath name="Path">
+                                            <CubicDetachedVertex x="8" y="5.63816" outRotation="-1.73594" outDistance="12.1655"/>
+                                            <CubicDetachedVertex x="-8" y="-2.36184" inRotation="-0.982794" inDistance="7.2111"/>
+                                        </PointsPath>
+                                        <Stroke thickness="4" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFA5ECFF" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="76" y="31" name="path">
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="0" y="11"/>
+                                            <StraightVertex x="0" y="-11"/>
+                                        </PointsPath>
+                                        <Stroke thickness="4" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFA5ECFF" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                        </Node>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="4:17">
+            <StateMachineLayer name="Bob">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="4:4"/></EntryState>
+                <AnimationState x="200" animationId="4:3" id="4:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Spout">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="4:7"/></EntryState>
+                <AnimationState x="200" animationId="4:6" id="4:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Drops">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="4:10"/></EntryState>
+                <AnimationState x="200" animationId="4:9" id="4:10"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Tail">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="4:13"/></EntryState>
+                <AnimationState x="200" animationId="4:12" id="4:13"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Drift">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="4:16"/></EntryState>
+                <AnimationState x="200" animationId="4:15" id="4:16"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="204" name="Bob" id="4:3">
+            <KeyedObject objectId="4:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="48.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="52.0000" interpolationType="cubic" frame="102"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="48.0000" interpolationType="linear" frame="204"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="168" name="Spout" id="4:6">
+            <KeyedObject objectId="4:5">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="42"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="76"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="126"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.1000" interpolationType="cubic" frame="134"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="168"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="168" name="Drops" id="4:9">
+            <KeyedObject objectId="4:8">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="9.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="9.0000" interpolationType="cubic" frame="76"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="41.0000" interpolationType="linear" frame="168"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="76"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="92"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="168"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="144" name="Tail" id="4:12">
+            <KeyedObject objectId="4:11">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.2443" interpolationType="cubic" frame="72"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="144"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="180" name="Drift" id="4:15">
+            <KeyedObject objectId="4:14">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="60.0000" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="80.0000" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="5:5" x="0" y="140" width="120" height="100" name="ShipsWheel" id="5:1">
+    <Node x="60.00" y="50.00" name="Wheel" id="5:2">
+        <Node x="-60.00" y="-50.00" name="Wheel pivot">
+            <Node name="Wheel art">
+                <Node name="Group">
+                    <Shape x="60" y="8" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFF7D6E" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="7" height="7" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF8F5B2C" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="18" height="18" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFC651" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="46" height="46" name="Path"/>
+                        <Stroke thickness="2" name="Stroke">
+                            <SolidColor colorValue="FF8F5B2C" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="66" height="66" name="Path"/>
+                        <Stroke thickness="2" name="Stroke">
+                            <SolidColor colorValue="FF8F5B2C" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="56" height="56" name="Path"/>
+                        <Stroke thickness="9" name="Stroke">
+                            <SolidColor colorValue="FFC98A4B" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Node x="-13.3013" y="76.9615" rotation="-1.0472" name="Group">
+                        <Shape x="60" y="8.5" name="rect">
+                            <Rectangle originX="0.5" originY="0.5" width="8" height="13" cornerRadiusTL="4" name="Path"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFE9B06C" name="Color"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="60" y="31" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="0" y="19"/>
+                                <StraightVertex x="0" y="-19"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="5" name="Stroke">
+                                <SolidColor colorValue="FFA5652C" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                    <Node x="46.6987" y="126.962" rotation="-2.09439" name="Group">
+                        <Shape x="60" y="8.5" name="rect">
+                            <Rectangle originX="0.5" originY="0.5" width="8" height="13" cornerRadiusTL="4" name="Path"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFE9B06C" name="Color"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="60" y="31" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="0" y="19"/>
+                                <StraightVertex x="0" y="-19"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="5" name="Stroke">
+                                <SolidColor colorValue="FFA5652C" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                    <Node x="120" y="100" rotation="-3.14159" name="Group">
+                        <Shape x="60" y="8.5" name="rect">
+                            <Rectangle originX="0.5" originY="0.5" width="8" height="13" cornerRadiusTL="4" name="Path"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFE9B06C" name="Color"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="60" y="31" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="0" y="19"/>
+                                <StraightVertex x="0" y="-19"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="5" name="Stroke">
+                                <SolidColor colorValue="FFA5652C" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                    <Node x="133.301" y="23.0385" rotation="2.0944" name="Group">
+                        <Shape x="60" y="8.5" name="rect">
+                            <Rectangle originX="0.5" originY="0.5" width="8" height="13" cornerRadiusTL="4" name="Path"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFE9B06C" name="Color"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="60" y="31" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="0" y="19"/>
+                                <StraightVertex x="0" y="-19"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="5" name="Stroke">
+                                <SolidColor colorValue="FFA5652C" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                    <Node x="73.3013" y="-26.9615" rotation="1.0472" name="Group">
+                        <Shape x="60" y="8.5" name="rect">
+                            <Rectangle originX="0.5" originY="0.5" width="8" height="13" cornerRadiusTL="4" name="Path"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFE9B06C" name="Color"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="60" y="31" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="0" y="19"/>
+                                <StraightVertex x="0" y="-19"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="5" name="Stroke">
+                                <SolidColor colorValue="FFA5652C" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                    <Node name="Group">
+                        <Shape x="60" y="8.5" name="rect">
+                            <Rectangle originX="0.5" originY="0.5" width="8" height="13" cornerRadiusTL="4" name="Path"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FFE9B06C" name="Color"/>
+                            </Fill>
+                        </Shape>
+                        <Shape x="60" y="31" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="0" y="19"/>
+                                <StraightVertex x="0" y="-19"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="5" name="Stroke">
+                                <SolidColor colorValue="FFA5652C" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="5:5">
+            <StateMachineLayer name="Wheel">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="5:4"/></EntryState>
+                <AnimationState x="200" animationId="5:3" id="5:4"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="540" name="Wheel" id="5:3">
+            <KeyedObject objectId="5:2">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="7.3304" interpolationType="cubic" frame="243"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="7.3304" interpolationType="cubic" frame="297"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="540"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="6:11" x="160" y="140" width="120" height="100" name="SeaTurtle" id="6:1">
+    <Node x="107.00" y="29.50" name="Bubbles" id="6:8">
+        <Node x="-107.00" y="-29.50" name="Bubbles pivot">
+            <Node name="Bubbles art">
+                <Node name="Group">
+                    <Shape x="111" y="24" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+                        <Stroke thickness="2" name="Stroke">
+                            <SolidColor colorValue="FF56D9FF" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="104" y="34" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+                        <Stroke thickness="2" name="Stroke">
+                            <SolidColor colorValue="FF56D9FF" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="60.00" y="57.89" name="Float" id="6:2">
+        <Node x="-60.00" y="-57.89" name="Float pivot">
+            <Node name="Float art">
+                <Node name="Group">
+                    <Shape x="54.5" y="45" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-10.5" y="-11"/>
+                            <StraightVertex x="-16.5" y="-20"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="7.5" y="-15"/>
+                            <StraightVertex x="11.5" y="-22"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="19.5" y="-3"/>
+                            <StraightVertex x="35.5" y="-3"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="9.5" y="9"/>
+                            <StraightVertex x="13.5" y="22"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="-8.5" y="7"/>
+                            <StraightVertex x="-12.5" y="21"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="-18.5" y="-3"/>
+                            <StraightVertex x="-35.5" y="2"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="3" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF8F5B2C" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="55" y="42" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="-11" y="-8"/>
+                            <StraightVertex x="7" y="-12"/>
+                            <StraightVertex x="19" y="0"/>
+                            <StraightVertex x="9" y="12"/>
+                            <StraightVertex x="-9" y="10"/>
+                            <StraightVertex x="-19" y="0"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFE9B06C" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="56" y="44.8936" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-44" y="17.1064" inRotation="0.321751" inDistance="25.2982" outRotation="-1.43824" outDistance="30.2655"/>
+                            <CubicDetachedVertex x="4" y="-22.8936" inRotation="-3.03094" inDistance="18.1108" outRotation="0.0906599" outDistance="22.0907"/>
+                            <CubicDetachedVertex x="44" y="17.1064" inRotation="-1.67046" inDistance="20.0998" outRotation="2.81984" outDistance="25.2982"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFC98A4B" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="22" y="69" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="8" y="-7" outRotation="2.03444" outDistance="8.94427"/>
+                            <CubicDetachedVertex x="-8" y="9" inRotation="-0.321751" inDistance="6.32456" outRotation="-1.32582" outDistance="8.24621"/>
+                            <CubicDetachedVertex x="4" y="-9" inRotation="2.55359" inDistance="7.2111"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF5FB873" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="69.50" y="60.00" name="Paddle" id="6:5">
+                        <Node x="-69.50" y="-60.00" name="Paddle pivot">
+                            <Node name="Paddle art">
+                                <Node name="Group">
+                                    <Shape x="71.5" y="77" name="path">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <CubicDetachedVertex x="2.5" y="-17" outRotation="0.785398" outDistance="14.1421"/>
+                                            <CubicDetachedVertex x="2.5" y="17" inRotation="-0.674741" inDistance="12.8062" outRotation="-2.60117" outDistance="11.6619"/>
+                                            <CubicDetachedVertex x="-9.5" y="-15" inRotation="1.73594" inDistance="12.1655"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF5FB873" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Shape x="11" y="66" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="3" y="-4"/>
+                            <StraightVertex x="-7" y="4"/>
+                            <StraightVertex x="7" y="4"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF7CCF8A" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="110" y="57.125" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-4" y="0.875004" outRotation="0.197396" outDistance="3.39935"/>
+                            <CubicDetachedVertex x="4" y="-1.125" inRotation="2.35619" inDistance="2.82843"/>
+                        </PointsPath>
+                        <Stroke thickness="2" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF2C6B45" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="108.9" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="3.96" height="3.96" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="108" y="50" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="7.2" height="7.2" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="106" y="53.276" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-10" y="-1.27605" outRotation="-1.24905" outDistance="12.6491"/>
+                            <CubicMirroredVertex x="10" y="-1.27605" rotation="1.5708" distance="10"/>
+                            <CubicDetachedVertex x="-10" y="6.72395" inRotation="0.785398" inDistance="8.48528"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF7CCF8A" name="Color"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="6:11">
+            <StateMachineLayer name="Float">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="6:4"/></EntryState>
+                <AnimationState x="200" animationId="6:3" id="6:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Paddle">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="6:7"/></EntryState>
+                <AnimationState x="200" animationId="6:6" id="6:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Bubbles">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="6:10"/></EntryState>
+                <AnimationState x="200" animationId="6:9" id="6:10"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="180" name="Float" id="6:3">
+            <KeyedObject objectId="6:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="57.8936" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="61.8936" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="57.8936" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="132" name="Paddle" id="6:6">
+            <KeyedObject objectId="6:5">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.2793" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.4538" interpolationType="cubic" frame="66"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.2793" interpolationType="linear" frame="132"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="156" name="Bubbles" id="6:9">
+            <KeyedObject objectId="6:8">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="45.5000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-4.5000" interpolationType="linear" frame="156"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="47"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="156"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="7:14" x="320" y="140" width="120" height="100" name="Argo" id="7:1">
+    <Node x="60.00" y="90.25" name="Drift" id="7:11">
+        <Node x="-60.00" y="-90.25" name="Drift pivot">
+            <Node name="Drift art">
+                <Shape x="60" y="90.25" name="path">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-80" y="-6.25" outRotation="-0.610726" outDistance="8.1377"/>
+                        <CubicMirroredVertex x="-60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="0" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicDetachedVertex x="80" y="-6.25" inRotation="2.53087" inDistance="8.13771"/>
+                        <StraightVertex x="80" y="9.75"/>
+                        <StraightVertex x="-80" y="9.75"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FF2A63C9" name="Color"/>
+                    </Fill>
+                </Shape>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="61.31" y="49.50" name="Bob" id="7:2">
+        <Node x="-61.31" y="-49.50" name="Bob pivot">
+            <Node name="Bob art">
+                <Node name="Group">
+                    <Node x="67.60" y="76.00" name="Row" id="7:8">
+                        <Node x="-67.60" y="-76.00" name="Row pivot">
+                            <Node name="Row art">
+                                <Node name="Group">
+                                    <Shape x="52" y="85" name="path">
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="-16" y="-9"/>
+                                            <StraightVertex x="-26" y="9"/>
+                                        </PointsPath>
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="-2" y="-9"/>
+                                            <StraightVertex x="-12" y="9"/>
+                                        </PointsPath>
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="12" y="-9"/>
+                                            <StraightVertex x="2" y="9"/>
+                                        </PointsPath>
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="26" y="-9"/>
+                                            <StraightVertex x="16" y="9"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF000000" name="Color"/>
+                                        </Fill>
+                                        <Stroke thickness="3.5" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFE9B06C" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Shape x="97.125" y="70" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.95" height="4.95" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="96" y="70" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="9" height="9" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="61" y="72" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-41" y="0"/>
+                            <StraightVertex x="41" y="0"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="3" name="Stroke">
+                            <SolidColor colorValue="FF8F5B2C" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="61.3107" y="66" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-49.3107" y="0" inRotation="1.40565" inDistance="12.1655" outRotation="-1.89255" outDistance="12.6491"/>
+                            <CubicDetachedVertex x="-41.3107" y="-22" inRotation="2.89661" inDistance="8.24621" outRotation="2.1588" outDistance="7.2111"/>
+                            <CubicDetachedVertex x="-37.3107" y="-2" inRotation="-2.35619" inDistance="8.48528"/>
+                            <CubicDetachedVertex x="32.6893" y="-2" outRotation="-0.244979" outDistance="8.24621"/>
+                            <CubicDetachedVertex x="42.6893" y="-20" inRotation="1.32582" inDistance="8.24621"/>
+                            <CubicDetachedVertex x="50.6893" y="-16" outRotation="1.47113" outDistance="20.0998"/>
+                            <CubicDetachedVertex x="20.6893" y="22" inRotation="0" inDistance="18"/>
+                            <CubicDetachedVertex x="-25.3107" y="22" outRotation="3.14159" outDistance="14"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFC98A4B" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="67" y="9.5" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="-7" y="0.5"/>
+                            <StraightVertex x="7" y="-4.5"/>
+                            <StraightVertex x="4" y="0.5"/>
+                            <StraightVertex x="7" y="4.5"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFC651" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="61.81" y="16.00" name="Sail" id="7:5">
+                        <Node x="-61.81" y="-16.00" name="Sail pivot">
+                            <Node name="Sail art">
+                                <Node name="Group">
+                                    <Shape x="63.6436" y="35" name="path">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <CubicDetachedVertex x="-17.6436" y="-19" outRotation="1.1659" outDistance="15.2315"/>
+                                            <CubicDetachedVertex x="-16.6436" y="19" inRotation="-1.10715" inDistance="11.1803"/>
+                                            <CubicDetachedVertex x="-6.64363" y="19" outRotation="-1.19029" outDistance="10.7703"/>
+                                            <CubicDetachedVertex x="-7.64363" y="-19" inRotation="1.22777" inDistance="14.8661"/>
+                                        </PointsPath>
+                                        <PointsPath isClosed="true" name="Path">
+                                            <CubicDetachedVertex x="4.35637" y="-19" outRotation="1.22777" outDistance="14.8661"/>
+                                            <CubicDetachedVertex x="4.35637" y="19" inRotation="-1.10715" inDistance="11.1803"/>
+                                            <CubicDetachedVertex x="13.3564" y="19" outRotation="-1.10715" outDistance="11.1803"/>
+                                            <CubicDetachedVertex x="14.3564" y="-19" inRotation="1.22777" inDistance="14.8661"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FFFF7D6E" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="61.8114" y="35" name="path">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <CubicDetachedVertex x="-27.8114" y="-19" inRotation="1.05165" inDistance="16.1245"/>
+                                            <CubicDetachedVertex x="24.1886" y="-19" outRotation="1.21203" outDistance="17.088"/>
+                                            <CubicDetachedVertex x="22.1886" y="19" inRotation="-1.03038" inDistance="11.6619"/>
+                                            <CubicDetachedVertex x="-25.8114" y="19" outRotation="-1.03038" outDistance="11.6619"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FFFDF6E8" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Shape x="60" y="14" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-28" y="0"/>
+                            <StraightVertex x="28" y="0"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="4" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF8F5B2C" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="40" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="0" y="30"/>
+                            <StraightVertex x="0" y="-30"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="4" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF8F5B2C" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="7:14">
+            <StateMachineLayer name="Bob">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="7:4"/></EntryState>
+                <AnimationState x="200" animationId="7:3" id="7:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Sail">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="7:7"/></EntryState>
+                <AnimationState x="200" animationId="7:6" id="7:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Row">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="7:10"/></EntryState>
+                <AnimationState x="200" animationId="7:9" id="7:10"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Drift">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="7:13"/></EntryState>
+                <AnimationState x="200" animationId="7:12" id="7:13"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="204" name="Bob" id="7:3">
+            <KeyedObject objectId="7:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="49.5000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="53.5000" interpolationType="cubic" frame="102"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="49.5000" interpolationType="linear" frame="204"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="240" name="Sail" id="7:6">
+            <KeyedObject objectId="7:5">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0400" interpolationType="cubic" frame="120"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="144" name="Row" id="7:9">
+            <KeyedObject objectId="7:8">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.2094" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.2793" interpolationType="cubic" frame="72"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.2094" interpolationType="linear" frame="144"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="180" name="Drift" id="7:12">
+            <KeyedObject objectId="7:11">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="60.0000" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="80.0000" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="8:11" x="480" y="140" width="120" height="100" name="Island" id="8:1">
+    <Node x="60.00" y="90.25" name="Drift" id="8:8">
+        <Node x="-60.00" y="-90.25" name="Drift pivot">
+            <Node name="Drift art">
+                <Shape x="60" y="90.25" name="path">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-80" y="-6.25" outRotation="-0.610726" outDistance="8.1377"/>
+                        <CubicMirroredVertex x="-60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="-20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="0" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="20" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="40" y="-6.25" rotation="-0.610726" distance="8.1377"/>
+                        <CubicMirroredVertex x="60" y="-6.25" rotation="0.610726" distance="8.1377"/>
+                        <CubicDetachedVertex x="80" y="-6.25" inRotation="2.53087" inDistance="8.13771"/>
+                        <StraightVertex x="80" y="9.75"/>
+                        <StraightVertex x="-80" y="9.75"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FF2A63C9" name="Color"/>
+                    </Fill>
+                </Shape>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="61.00" y="88.00" name="Grow" id="8:2">
+        <Node x="-61.00" y="-88.00" name="Grow pivot">
+            <Node name="Grow art">
+                <Node name="Group">
+                    <Shape x="60" y="74.5" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="24" y="3.5" outRotation="-1.35213" outDistance="6.14636"/>
+                            <CubicDetachedVertex x="32" y="-6.5" inRotation="2.97644" inDistance="4.05517" outRotation="1.71269" outDistance="4.71404"/>
+                            <CubicDetachedVertex x="28" y="3.5" inRotation="-0.785398" inDistance="2.82843"/>
+                        </PointsPath>
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-22" y="5.5" outRotation="-2.19105" outDistance="5.73488"/>
+                            <CubicDetachedVertex x="-32" y="-0.5" inRotation="-0.197395" inDistance="3.39935" outRotation="1.03038" outDistance="3.8873"/>
+                            <CubicDetachedVertex x="-24" y="6.5" inRotation="-2.76109" inDistance="3.59011"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF4FBF7B" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="48.00" y="68.00" name="Sway" id="8:5">
+                        <Node x="-48.00" y="-68.00" name="Sway pivot">
+                            <Node name="Sway art">
+                                <Node name="Group">
+                                    <Shape x="70" y="36" name="circle">
+                                        <Ellipse originX="0.5" originY="0.5" width="7" height="7" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF7A4A1E" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="64" y="35" name="circle">
+                                        <Ellipse originX="0.5" originY="0.5" width="7" height="7" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF7A4A1E" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="66" y="22.8726" name="path">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <CubicDetachedVertex x="0" y="7.12742" outRotation="-2.35619" outDistance="16.9706"/>
+                                            <CubicDetachedVertex x="-30" y="5.12742" inRotation="-0.927295" inDistance="10" outRotation="-0.165149" outDistance="12.1655"/>
+                                            <CubicDetachedVertex x="0" y="9.12742" inRotation="-2.67795" inDistance="8.94427" outRotation="-1.71269" outDistance="14.1421"/>
+                                            <CubicDetachedVertex x="20" y="-12.8726" inRotation="-2.97644" inDistance="12.1655" outRotation="2.49809" outDistance="10"/>
+                                            <CubicDetachedVertex x="2" y="9.12742" inRotation="-1.10715" inDistance="8.94427" outRotation="-0.674741" outDistance="12.8062"/>
+                                            <CubicDetachedVertex x="30" y="13.1274" inRotation="-1.9513" inDistance="10.7703" outRotation="-2.76109" outDistance="10.7703"/>
+                                            <CubicDetachedVertex x="0" y="9.12742" inRotation="0" inDistance="10"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF4FBF7B" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="62.625" y="49" name="path">
+                                        <PointsPath name="Path">
+                                            <CubicDetachedVertex x="-2.625" y="19" outRotation="-1.69515" outDistance="16.1245"/>
+                                            <CubicDetachedVertex x="3.375" y="-19" inRotation="2.11122" inDistance="11.6619"/>
+                                        </PointsPath>
+                                        <Stroke thickness="6" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFA5652C" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Shape x="61" y="74.3688" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-27" y="5.63124" inRotation="-0.358771" inDistance="17.088" outRotation="-0.950547" outDistance="17.2047"/>
+                            <CubicDetachedVertex x="27" y="5.63124" inRotation="-2.1294" inDistance="18.868" outRotation="-2.81984" outDistance="18.9737"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF6FCF72" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="61" y="74.8197" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-37" y="13.1803" outRotation="-1.30454" outDistance="22.8035"/>
+                            <CubicDetachedVertex x="1" y="-12.8197" inRotation="-2.9997" inDistance="14.1421" outRotation="0.110657" outDistance="18.1108"/>
+                            <CubicDetachedVertex x="37" y="13.1803" inRotation="-1.81577" inDistance="16.4924"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFE2C078" name="Color"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="8:11">
+            <StateMachineLayer name="Grow">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="8:4"/></EntryState>
+                <AnimationState x="200" animationId="8:3" id="8:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Sway">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="8:7"/></EntryState>
+                <AnimationState x="200" animationId="8:6" id="8:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Drift">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="8:10"/></EntryState>
+                <AnimationState x="200" animationId="8:9" id="8:10"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="300" name="Grow" id="8:3">
+            <KeyedObject objectId="8:2">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.8000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="120"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="300"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.8000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="120"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="300"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="216" name="Sway" id="8:6">
+            <KeyedObject objectId="8:5">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.0524" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0698" interpolationType="cubic" frame="108"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.0524" interpolationType="linear" frame="216"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="180" name="Drift" id="8:9">
+            <KeyedObject objectId="8:8">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="60.0000" interpolationType="linear" frame="0"/>
+                    <KeyFrameDouble value="80.0000" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="9:11" x="0" y="280" width="120" height="100" name="Anglerfish" id="9:1">
+    <Node x="108.50" y="54.50" name="Bubbles" id="9:8">
+        <Node x="-108.50" y="-54.50" name="Bubbles pivot">
+            <Node name="Bubbles art">
+                <Node name="Group">
+                    <Shape x="112" y="48" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+                        <Stroke thickness="2" name="Stroke">
+                            <SolidColor colorValue="FF56D9FF" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="106" y="60" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+                        <Stroke thickness="2" name="Stroke">
+                            <SolidColor colorValue="FF56D9FF" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="57.00" y="47.77" name="Bob" id="9:2">
+        <Node x="-57.00" y="-47.77" name="Bob pivot">
+            <Node name="Bob art">
+                <Node name="Group">
+                    <Shape x="40.4286" y="69" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-0.428574" y="-7" outRotation="2.76109" outDistance="7.18022"/>
+                            <CubicDetachedVertex x="-6.42857" y="7" inRotation="-1.9513" inDistance="7.18022" outRotation="-0.197396" outDistance="6.79869"/>
+                            <CubicDetachedVertex x="7.57143" y="-3" inRotation="2.03444" inDistance="5.96285"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF7A5FB0" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="69.5" y="48" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="6.6" height="6.6" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="68" y="48" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="12" height="12" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="81" y="68" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="11" y="-9"/>
+                            <StraightVertex x="8" y="-1"/>
+                            <StraightVertex x="3" y="-7"/>
+                            <StraightVertex x="0" y="1"/>
+                            <StraightVertex x="-5" y="-4"/>
+                            <StraightVertex x="-7" y="3"/>
+                            <StraightVertex x="-11" y="0"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="7" y="8"/>
+                            <StraightVertex x="4" y="2"/>
+                            <StraightVertex x="0" y="9"/>
+                            <StraightVertex x="-4" y="3"/>
+                            <StraightVertex x="-7" y="9"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="80" y="68.1547" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="16" y="-10.1547" inRotation="1.5708" inDistance="6" outRotation="2.9997" outDistance="14.1421"/>
+                            <CubicDetachedVertex x="-16" y="7.8453" inRotation="-1.03038" inDistance="11.6619" outRotation="0.380506" outDistance="10.7703"/>
+                            <CubicDetachedVertex x="8" y="7.8453" inRotation="2.67795" inDistance="4.47214" outRotation="-0.785398" outDistance="8.48528"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF23143F" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="54.2014" y="58.5098" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-40.2014" y="-0.509781" inRotation="1.1659" inDistance="30.4631" outRotation="-1.2723" outDistance="27.2029"/>
+                            <CubicDetachedVertex x="29.7986" y="-16.5098" inRotation="-2.45586" inDistance="28.4253" outRotation="0.588003" outDistance="14.4222"/>
+                            <CubicDetachedVertex x="33.7986" y="17.4902" inRotation="-0.785398" inDistance="14.1421" outRotation="2.5128" outDistance="27.2029"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF5C458F" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="12" y="59" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="8" y="-1"/>
+                            <StraightVertex x="-8" y="-15"/>
+                            <StraightVertex x="-8" y="15"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF7A5FB0" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="95" y="27" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="12" height="12" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFE9A8" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Node x="95.00" y="27.00" name="Glow" id="9:5">
+                        <Node x="-95.00" y="-27.00" name="Glow pivot">
+                            <Node name="Glow art">
+                                <Shape x="95" y="27" opacity="0.35" name="circle">
+                                    <Ellipse originX="0.5" originY="0.5" width="30" height="30" name="Path"/>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFFFC651" name="Color"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Shape x="76.8174" y="21.4068" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-16.8174" y="10.5932" outRotation="-1.73594" outDistance="24.3311"/>
+                            <CubicDetachedVertex x="17.1826" y="0.593174" inRotation="-1.98902" inDistance="19.6977"/>
+                        </PointsPath>
+                        <Stroke thickness="3.5" name="Stroke">
+                            <SolidColor colorValue="FF7A5FB0" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="9:11">
+            <StateMachineLayer name="Bob">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="9:4"/></EntryState>
+                <AnimationState x="200" animationId="9:3" id="9:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Glow">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="9:7"/></EntryState>
+                <AnimationState x="200" animationId="9:6" id="9:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Bubbles">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="9:10"/></EntryState>
+                <AnimationState x="200" animationId="9:9" id="9:10"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="204" name="Bob" id="9:3">
+            <KeyedObject objectId="9:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="47.7705" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="51.7705" interpolationType="cubic" frame="102"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="47.7705" interpolationType="linear" frame="204"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="120" name="Glow" id="9:6">
+            <KeyedObject objectId="9:5">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2500" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.2500" interpolationType="cubic" frame="60"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="120"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="156" name="Bubbles" id="9:9">
+            <KeyedObject objectId="9:8">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="70.5000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="20.5000" interpolationType="linear" frame="156"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="47"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="156"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="10:5" x="160" y="280" width="120" height="100" name="Clam" id="10:1">
+    <Node x="60.00" y="72.00" name="Lid" id="10:2">
+        <Node x="-60.00" y="-72.00" name="Lid pivot">
+            <Node name="Lid art">
+                <Node name="Group">
+                    <Shape x="69" y="48" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="68" y="48" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="51" y="48" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="50" y="48" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="45" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="0" y="-21"/>
+                            <StraightVertex x="0" y="21"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="-16" y="-17"/>
+                            <StraightVertex x="-21" y="21"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="16" y="-17"/>
+                            <StraightVertex x="21" y="21"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="-29" y="-7"/>
+                            <StraightVertex x="-37" y="21"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="29" y="-7"/>
+                            <StraightVertex x="37" y="21"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="2.5" name="Stroke">
+                            <SolidColor colorValue="FFC4699A" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="46" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-42" y="26" inRotation="-0.674741" inDistance="8.5375" outRotation="-1.67567" outDistance="38.2099"/>
+                            <CubicMirroredVertex x="0" y="-26" rotation="0" distance="20"/>
+                            <CubicDetachedVertex x="42" y="26" inRotation="-1.46592" inDistance="38.2099" outRotation="-2.46685" outDistance="8.5375"/>
+                            <CubicDetachedVertex x="21" y="26" inRotation="-0.628796" inDistance="9.06765" outRotation="-2.5128" outDistance="9.06765"/>
+                            <CubicDetachedVertex x="0" y="26" inRotation="-0.674741" inDistance="8.5375" outRotation="-2.46685" outDistance="8.5375"/>
+                            <CubicDetachedVertex x="-21" y="26" inRotation="-0.628797" inDistance="9.06765" outRotation="-2.5128" outDistance="9.06765"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFF0A6CD" name="Color"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Shape x="56" y="64" name="circle">
+        <Ellipse originX="0.5" originY="0.5" width="7" height="7" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="68" name="circle">
+        <Ellipse originX="0.5" originY="0.5" width="22" height="22" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFFDF6FF" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="79.5" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-42" y="-7.5" outRotation="1.3734" outDistance="20.3961"/>
+            <CubicDetachedVertex x="42" y="-7.5" inRotation="1.76819" inDistance="20.3961"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFD987B5" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="93.7143" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-60" y="-1.71429" outRotation="-0.260603" outDistance="20.6989"/>
+            <CubicMirroredVertex x="0" y="-3.71429" rotation="0.197396" distance="20.3961"/>
+            <CubicDetachedVertex x="60" y="-5.71429" inRotation="2.88099" inDistance="20.6989"/>
+            <StraightVertex x="60" y="6.28571"/>
+            <StraightVertex x="-60" y="6.28571"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFC9A769" name="Color"/>
+        </Fill>
+    </Shape>
+    <StateMachine name="Alive" id="10:5">
+            <StateMachineLayer name="Lid">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="10:4"/></EntryState>
+                <AnimationState x="200" animationId="10:3" id="10:4"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="240" name="Lid" id="10:3">
+            <KeyedObject objectId="10:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="72.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="72.0000" interpolationType="cubic" frame="96"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="58.0000" interpolationType="cubic" frame="132"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="58.0000" interpolationType="cubic" frame="204"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="72.0000" interpolationType="linear" frame="240"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="96"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.9200" interpolationType="cubic" frame="132"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.9200" interpolationType="cubic" frame="204"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="240"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="11:11" x="320" y="280" width="120" height="100" name="Jellyfish" id="11:1">
+    <Node x="60.00" y="50.00" name="Float" id="11:2">
+        <Node x="-60.00" y="-50.00" name="Float pivot">
+            <Node name="Float art">
+                <Node name="Group">
+                    <Shape x="59" y="42" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-4" y="-1" outRotation="0.785398" outDistance="3.77124"/>
+                            <CubicDetachedVertex x="4" y="-1" inRotation="2.35619" inDistance="3.77124"/>
+                        </PointsPath>
+                        <Stroke thickness="2.5" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF7A2553" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="69" y="34" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="68" y="34" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="51" y="34" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="50" y="34" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="45" y="19" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-11" y="9" outRotation="-1.24905" outDistance="12.6491"/>
+                            <CubicDetachedVertex x="11" y="-9" inRotation="3.01724" inDistance="8.06226"/>
+                        </PointsPath>
+                        <Stroke thickness="4" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFFFD0E8" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Node x="60.00" y="49.00" name="Pulse" id="11:8">
+                        <Node x="-60.00" y="-49.00" name="Pulse pivot">
+                            <Node name="Pulse art">
+                                <Shape x="60" y="26.5" name="path">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <CubicDetachedVertex x="-38" y="21.5" inRotation="-0.643501" inDistance="6.66667" outRotation="-1.63322" outDistance="32.0624"/>
+                                        <CubicMirroredVertex x="0" y="-22.5" rotation="0" distance="18"/>
+                                        <CubicDetachedVertex x="38" y="21.5" inRotation="-1.50838" inDistance="32.0624" outRotation="-2.49809" outDistance="6.66667"/>
+                                        <CubicDetachedVertex x="22" y="22.5" inRotation="-0.71883" inDistance="7.08677" outRotation="-2.42276" outDistance="7.08677"/>
+                                        <CubicDetachedVertex x="7" y="22.5" inRotation="-0.785399" inDistance="6.59966" outRotation="-2.35619" outDistance="6.59967"/>
+                                        <CubicDetachedVertex x="-7" y="22.5" inRotation="-0.785398" inDistance="6.59967" outRotation="-2.35619" outDistance="6.59967"/>
+                                        <CubicDetachedVertex x="-22" y="22.5" inRotation="-0.71883" inDistance="7.08676" outRotation="-2.42276" outDistance="7.08676"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFFF7DB8" name="Color"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
+                        </Node>
+                    </Node>
+                    <Node x="60.84" y="48.00" name="Trail" id="11:5">
+                        <Node x="-60.84" y="-48.00" name="Trail pivot">
+                            <Node name="Trail art">
+                                <Node name="Group">
+                                    <Shape x="85.6776" y="69" name="path">
+                                        <PointsPath name="Path">
+                                            <CubicDetachedVertex x="-1.67757" y="-21" outRotation="0.982794" outDistance="14.4222"/>
+                                            <CubicDetachedVertex x="2.32243" y="21" inRotation="-2.11122" inDistance="23.3238"/>
+                                        </PointsPath>
+                                        <Stroke thickness="4" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFFF9FD0" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="70" y="73" name="path">
+                                        <PointsPath name="Path">
+                                            <CubicDetachedVertex x="-2" y="-23" outRotation="1.05165" outDistance="16.1245"/>
+                                            <CubicDetachedVertex x="2" y="23" inRotation="-1.99742" inDistance="24.1661"/>
+                                        </PointsPath>
+                                        <Stroke thickness="4" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFFF9FD0" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="51.8605" y="73" name="path">
+                                        <PointsPath name="Path">
+                                            <CubicDetachedVertex x="0.139454" y="-23" outRotation="1.97569" outDistance="15.2315"/>
+                                            <CubicDetachedVertex x="-1.86055" y="23" inRotation="-1.14417" inDistance="24.1661"/>
+                                        </PointsPath>
+                                        <Stroke thickness="4" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFFF9FD0" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="35.5392" y="69" name="path">
+                                        <PointsPath name="Path">
+                                            <CubicDetachedVertex x="0.4608" y="-21" outRotation="2.1588" outDistance="14.4222"/>
+                                            <CubicDetachedVertex x="-1.5392" y="21" inRotation="-1.10715" inDistance="22.3607"/>
+                                        </PointsPath>
+                                        <Stroke thickness="4" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FFFF9FD0" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                </Node>
+                            </Node>
+                        </Node>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="11:11">
+            <StateMachineLayer name="Float">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="11:4"/></EntryState>
+                <AnimationState x="200" animationId="11:3" id="11:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Trail">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="11:7"/></EntryState>
+                <AnimationState x="200" animationId="11:6" id="11:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Pulse">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="11:10"/></EntryState>
+                <AnimationState x="200" animationId="11:9" id="11:10"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="180" name="Float" id="11:3">
+            <KeyedObject objectId="11:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="50.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="54.0000" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="50.0000" interpolationType="linear" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="90" name="Trail" id="11:6">
+            <KeyedObject objectId="11:5">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0800" interpolationType="cubic" frame="45"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="90"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="90" name="Pulse" id="11:9">
+            <KeyedObject objectId="11:8">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0600" interpolationType="cubic" frame="45"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="90"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.9200" interpolationType="cubic" frame="45"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="90"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="12:11" x="480" y="280" width="120" height="100" name="TreasureChest" id="12:1">
+    <Shape x="60" y="61" name="circle">
+        <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF6D4220" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="62" name="rect">
+        <Rectangle originX="0.5" originY="0.5" width="14" height="14" cornerRadiusTL="2" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFFFC651" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="74" name="path">
+        <PointsPath name="Path">
+            <StraightVertex x="-18" y="-14"/>
+            <StraightVertex x="-18" y="14"/>
+        </PointsPath>
+        <PointsPath name="Path">
+            <StraightVertex x="18" y="-14"/>
+            <StraightVertex x="18" y="14"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF000000" name="Color"/>
+        </Fill>
+        <Stroke thickness="5" name="Stroke">
+            <SolidColor colorValue="FFFFC651" name="Color"/>
+        </Stroke>
+    </Shape>
+    <Node x="28.00" y="58.00" name="Chest" id="12:8">
+        <Node x="-28.00" y="-58.00" name="Chest pivot">
+            <Node name="Chest art">
+                <Node name="Group">
+                    <Shape x="60" y="50" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-18" y="8"/>
+                            <StraightVertex x="-18" y="-8"/>
+                        </PointsPath>
+                        <PointsPath name="Path">
+                            <StraightVertex x="18" y="8"/>
+                            <StraightVertex x="18" y="-8"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="5" name="Stroke">
+                            <SolidColor colorValue="FFFFC651" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="49" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-32" y="9" outRotation="-1.5708" outDistance="24"/>
+                            <CubicDetachedVertex x="32" y="9" inRotation="-1.5708" inDistance="24"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFC98A4B" name="Color"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="60.00" y="54.25" name="Glint" id="12:5">
+        <Node x="-60.00" y="-54.25" name="Glint pivot">
+            <Node name="Glint art">
+                <Shape x="60" y="54.25" name="path">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-26" y="3.75" outRotation="-1.03038" outDistance="11.6619"/>
+                        <CubicDetachedVertex x="26" y="3.75" inRotation="-2.11122" inDistance="11.6619"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FFFFC651" name="Color"/>
+                    </Fill>
+                </Shape>
+            </Node>
+        </Node>
+    </Node>
+    <Shape x="60" y="73" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-30" y="-15"/>
+            <StraightVertex x="30" y="-15"/>
+            <StraightVertex x="30" y="15"/>
+            <StraightVertex x="-30" y="15"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFA5652C" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="93.7143" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-60" y="-1.71429" outRotation="-0.260603" outDistance="20.6989"/>
+            <CubicMirroredVertex x="0" y="-3.71429" rotation="0.197396" distance="20.3961"/>
+            <CubicDetachedVertex x="60" y="-5.71429" inRotation="2.88099" inDistance="20.6989"/>
+            <StraightVertex x="60" y="6.28571"/>
+            <StraightVertex x="-60" y="6.28571"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFC9A769" name="Color"/>
+        </Fill>
+    </Shape>
+    <Node x="60.00" y="92.00" name="Kelp" id="12:2">
+        <Node x="-60.00" y="-92.00" name="Kelp pivot">
+            <Node name="Kelp art">
+                <Node name="Group">
+                    <Shape x="108" y="59" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="0" y="33" outRotation="-1.10715" outDistance="17.8885"/>
+                            <CubicDetachedVertex x="0" y="-13" inRotation="1.98902" inDistance="19.6977" outRotation="-1.10715" outDistance="8.94427"/>
+                            <CubicDetachedVertex x="0" y="-33" inRotation="1.89255" inDistance="6.32456"/>
+                        </PointsPath>
+                        <Stroke thickness="6" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF3F9E63" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="12" y="55" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="0" y="37" outRotation="-1.98902" outDistance="19.6977"/>
+                            <CubicAsymmetricVertex x="0" y="-13" rotation="-1.9513" inDistance="21.5407" outDistance="10.7703"/>
+                            <CubicDetachedVertex x="2" y="-37" inRotation="1.5708" inDistance="6"/>
+                        </PointsPath>
+                        <Stroke thickness="6" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF3F9E63" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <StateMachine name="Alive" id="12:11">
+            <StateMachineLayer name="Kelp">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="12:4"/></EntryState>
+                <AnimationState x="200" animationId="12:3" id="12:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Glint">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="12:7"/></EntryState>
+                <AnimationState x="200" animationId="12:6" id="12:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Chest">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="12:10"/></EntryState>
+                <AnimationState x="200" animationId="12:9" id="12:10"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="264" name="Kelp" id="12:3">
+            <KeyedObject objectId="12:2">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.0524" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0698" interpolationType="cubic" frame="132"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.0524" interpolationType="linear" frame="264"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="84" name="Glint" id="12:6">
+            <KeyedObject objectId="12:5">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.6000" interpolationType="cubic" frame="42"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="linear" frame="84"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="300" name="Chest" id="12:9">
+            <KeyedObject objectId="12:8">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="90"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.2793" interpolationType="cubic" frame="135"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.2793" interpolationType="cubic" frame="240"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="300"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="13:11" x="0" y="420" width="120" height="100" name="Parrot" id="13:1">
+    <Node x="105.00" y="18.62" name="Ask" id="13:8">
+        <Node x="-105.00" y="-18.62" name="Ask pivot">
+            <Node name="Ask art">
+                <Node name="Group">
+                    <Shape x="105" y="28" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFC4F04F" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="105" y="14.375" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-6" y="-2.375" outRotation="-1.5708" outDistance="7"/>
+                            <CubicAsymmetricVertex x="6" y="-2.375" rotation="1.5708" inDistance="7" outDistance="5"/>
+                            <CubicDetachedVertex x="0" y="7.625" inRotation="-1.5708" inDistance="5"/>
+                        </PointsPath>
+                        <Stroke thickness="4" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFC4F04F" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="66.79" y="52.00" name="Nod" id="13:5">
+        <Node x="-66.79" y="-52.00" name="Nod pivot">
+            <Node name="Nod art">
+                <Node name="Group">
+                    <Shape x="65.7308" y="15" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-3.73083" y="9" outRotation="-2.03444" outDistance="13.4164"/>
+                            <CubicDetachedVertex x="0.269173" y="-9" inRotation="2.67795" inDistance="4.47214" outRotation="1.5708" outDistance="8"/>
+                            <CubicDetachedVertex x="6.26917" y="7" inRotation="-1.89255" inDistance="6.32456"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFC4F04F" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="76" y="36" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="7" height="7" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="74" y="36" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="16" height="16" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="88.0562" y="42.9031" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-6.05619" y="-8.90309" outRotation="-0.124355" outDistance="16.1245"/>
+                            <CubicDetachedVertex x="1.94381" y="9.09691" inRotation="-0.54042" inDistance="11.6619" outRotation="-1.5708" outDistance="8"/>
+                            <CubicDetachedVertex x="-8.05619" y="1.09691" inRotation="-0.321751" inDistance="6.32456"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFE0A0" name="Color"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="64.25" y="84.00" name="Flap" id="13:2">
+        <Node x="-64.25" y="-84.00" name="Flap pivot">
+            <Node name="Flap art">
+                <Shape x="53.1048" y="65" name="path">
+                    <PointsPath isClosed="true" name="Path">
+                        <CubicDetachedVertex x="-9.10482" y="17" outRotation="-1.81577" outDistance="24.7386"/>
+                        <CubicDetachedVertex x="4.89518" y="-19" inRotation="3.14159" inDistance="12" outRotation="0.54042" outDistance="11.6619"/>
+                        <CubicDetachedVertex x="-1.10482" y="19" inRotation="-0.708626" inDistance="18.4391"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FFFFC651" name="Color"/>
+                    </Fill>
+                </Shape>
+            </Node>
+        </Node>
+    </Node>
+    <Shape x="63.6451" y="55" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-19.6451" y="31" outRotation="-1.84174" outDistance="37.3631"/>
+            <CubicAsymmetricVertex x="4.3549" y="-33" rotation="0" inDistance="20" outDistance="18"/>
+            <CubicDetachedVertex x="20.3549" y="3" inRotation="-1.24905" inDistance="18.9737" outRotation="1.81577" outDistance="16.4924"/>
+            <CubicDetachedVertex x="-5.6451" y="33" inRotation="-0.165149" inDistance="12.1655"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFE8483F" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="44" y="91" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="2" y="-7"/>
+            <StraightVertex x="-10" y="7"/>
+            <StraightVertex x="10" y="3"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF3A86D8" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="88" name="path">
+        <PointsPath name="Path">
+            <StraightVertex x="-46" y="0"/>
+            <StraightVertex x="46" y="0"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF000000" name="Color"/>
+        </Fill>
+        <Stroke thickness="7" cap="round" name="Stroke">
+            <SolidColor colorValue="FFA5652C" name="Color"/>
+        </Stroke>
+    </Shape>
+    <StateMachine name="Alive" id="13:11">
+            <StateMachineLayer name="Flap">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="13:4"/></EntryState>
+                <AnimationState x="200" animationId="13:3" id="13:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Nod">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="13:7"/></EntryState>
+                <AnimationState x="200" animationId="13:6" id="13:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Ask">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="13:10"/></EntryState>
+                <AnimationState x="200" animationId="13:9" id="13:10"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="54" name="Flap" id="13:3">
+            <KeyedObject objectId="13:2">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.2793" interpolationType="cubic" frame="27"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="54"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="168" name="Nod" id="13:6">
+            <KeyedObject objectId="13:5">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.1222" interpolationType="cubic" frame="84"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="168"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="84" name="Ask" id="13:9">
+            <KeyedObject objectId="13:8">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="18.6250" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="22.6250" interpolationType="cubic" frame="42"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="18.6250" interpolationType="linear" frame="84"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="14:8" x="160" y="420" width="120" height="100" name="Seal" id="14:1">
+    <Node x="95.50" y="90.00" name="Ink" id="14:5">
+        <Node x="-95.50" y="-90.00" name="Ink pivot">
+            <Node name="Ink art">
+                <Shape x="95.5" y="90" name="path">
+                    <PointsPath name="Path">
+                        <StraightVertex x="-11.5" y="0"/>
+                        <StraightVertex x="11.5" y="0"/>
+                    </PointsPath>
+                    <Fill name="Fill">
+                        <SolidColor colorValue="FF000000" name="Color"/>
+                    </Fill>
+                    <Stroke thickness="5" name="Stroke">
+                        <SolidColor colorValue="FFFF7D6E" name="Color"/>
+                    </Stroke>
+                </Shape>
+            </Node>
+        </Node>
+    </Node>
+    <Node x="66.00" y="64.50" name="Stamp" id="14:2">
+        <Node x="-66.00" y="-64.50" name="Stamp pivot">
+            <Node name="Stamp art">
+                <Node name="Group">
+                    <Shape x="95.5" y="73" name="rect">
+                        <Rectangle originX="0.5" originY="0.5" width="23" height="8" cornerRadiusTL="2" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFC651" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="95.5" y="61" name="rect">
+                        <Rectangle originX="0.5" originY="0.5" width="9" height="18" cornerRadiusTL="4" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFA5652C" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="81" y="67.6077" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-15" y="-5.60769" outRotation="-0.165149" outDistance="12.1655"/>
+                            <CubicDetachedVertex x="15" y="-1.60769" inRotation="-2.67795" inDistance="8.94427"/>
+                            <CubicDetachedVertex x="11" y="4.39231" outRotation="-2.9442" outDistance="10.198"/>
+                            <CubicDetachedVertex x="-15" y="6.39231" inRotation="-0.244979" inDistance="8.24621"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF7B8FB8" name="Color"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Shape x="79" y="48.5" name="path">
+        <PointsPath name="Path">
+            <StraightVertex x="5" y="-4.5"/>
+            <StraightVertex x="-5" y="-0.5"/>
+        </PointsPath>
+        <PointsPath name="Path">
+            <StraightVertex x="5" y="-2.5"/>
+            <StraightVertex x="-3" y="4.5"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF000000" name="Color"/>
+        </Fill>
+        <Stroke thickness="1.5" name="Stroke">
+            <SolidColor colorValue="FF27345C" name="Color"/>
+        </Stroke>
+    </Shape>
+    <Shape x="92" y="40" name="ellipse">
+        <Ellipse originX="0.5" originY="0.5" width="8" height="6" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF27345C" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="77" y="34" name="circle">
+        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF101B3D" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="76" y="34" name="circle">
+        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="65.8934" y="71" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-11.8934" y="17" outRotation="-1.5708" outDistance="22"/>
+            <CubicDetachedVertex x="8.10661" y="-19" inRotation="2.86329" inDistance="14.5602" outRotation="1.2925" outDistance="14.5602"/>
+            <CubicDetachedVertex x="8.10661" y="19" inRotation="-1.03038" inDistance="11.6619"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFDBE4F7" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="53.3241" y="54.851" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-37.3241" y="31.149" outRotation="-0.404892" outDistance="15.2315"/>
+            <CubicDetachedVertex x="-7.32415" y="-8.85099" inRotation="1.86225" inDistance="20.8806" outRotation="-1.3734" outDistance="20.3961"/>
+            <CubicDetachedVertex x="20.6759" y="-34.851" inRotation="-2.97644" inDistance="12.1655" outRotation="0.124355" outDistance="16.1245"/>
+            <CubicDetachedVertex x="34.6759" y="-8.85099" inRotation="-1.03038" inDistance="11.6619" outRotation="1.8491" outDistance="14.5602"/>
+            <CubicDetachedVertex x="22.6759" y="35.149" inRotation="-0.876058" inDistance="15.6205"/>
+            <StraightVertex x="-23.3241" y="35.149"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF93A8D3" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="12" y="82.6077" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="6" y="5.39231" outRotation="-2.35619" outDistance="11.3137"/>
+            <CubicDetachedVertex x="-10" y="-4.60769" inRotation="0.982794" inDistance="7.2111" outRotation="-0.244979" outDistance="8.24621"/>
+            <CubicDetachedVertex x="10" y="-0.607689" inRotation="-2.55359" inDistance="7.2111"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF7B8FB8" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="93.7143" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-60" y="-1.71429" outRotation="-0.260603" outDistance="20.6989"/>
+            <CubicMirroredVertex x="0" y="-3.71429" rotation="0.197396" distance="20.3961"/>
+            <CubicDetachedVertex x="60" y="-5.71429" inRotation="2.88099" inDistance="20.6989"/>
+            <StraightVertex x="60" y="6.28571"/>
+            <StraightVertex x="-60" y="6.28571"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFC9A769" name="Color"/>
+        </Fill>
+    </Shape>
+    <StateMachine name="Alive" id="14:8">
+            <StateMachineLayer name="Stamp">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="14:4"/></EntryState>
+                <AnimationState x="200" animationId="14:3" id="14:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Ink">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="14:7"/></EntryState>
+                <AnimationState x="200" animationId="14:6" id="14:7"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="132" name="Stamp" id="14:3">
+            <KeyedObject objectId="14:2">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="50.5000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="50.5000" interpolationType="cubic" frame="53"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="76.5000" interpolationType="cubic" frame="73"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="76.5000" interpolationType="cubic" frame="92"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="50.5000" interpolationType="linear" frame="132"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="132" name="Ink" id="14:6">
+            <KeyedObject objectId="14:5">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0.0000" interpolationType="hold" frame="0"/>
+                    <KeyFrameDouble value="1.0000" interpolationType="hold" frame="73"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="15:17" x="320" y="420" width="120" height="100" name="TreasureMap" id="15:1">
+    <Node x="60.00" y="54.00" name="Lock" id="15:14">
+        <Node x="-60.00" y="-54.00" name="Lock pivot">
+            <Node name="Lock art">
+                <Node name="Group">
+                    <Shape x="60" y="83" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="0" y="-4"/>
+                            <StraightVertex x="0" y="4"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="3.6" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF4A2D12" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="78" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="7.6" height="7.6" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF4A2D12" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="91" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="-16" y="-3"/>
+                            <StraightVertex x="16" y="-3"/>
+                            <CubicDetachedVertex x="16" y="-2" outRotation="1.5708" outDistance="2.76142"/>
+                            <CubicDetachedVertex x="11" y="3" inRotation="0" inDistance="2.76142"/>
+                            <CubicDetachedVertex x="-11" y="3" outRotation="3.14159" outDistance="2.76143"/>
+                            <CubicDetachedVertex x="-16" y="-2" inRotation="1.5708" inDistance="2.76142"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFD99A2B" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="81.5" name="rect">
+                        <Rectangle originX="0.5" originY="0.5" width="32" height="25" cornerRadiusTL="5" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFC651" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="63" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-9" y="9"/>
+                            <CubicDetachedVertex x="-9" y="0" outRotation="-1.5708" outDistance="12"/>
+                            <CubicDetachedVertex x="9" y="0" inRotation="-1.5708" inDistance="12"/>
+                            <StraightVertex x="9" y="9"/>
+                        </PointsPath>
+                        <Stroke thickness="5" name="Stroke">
+                            <SolidColor colorValue="FFB8C4E0" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Node opacity="0" name="Group">
+        <Shape x="94" y="48" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="10" height="10" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFC651" name="Color"/>
+            </Fill>
+            <Stroke thickness="1.5" name="Stroke">
+                <SolidColor colorValue="FFB9772C" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="94" y="48" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="10" height="10" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFC651" name="Color"/>
+            </Fill>
+            <Stroke thickness="1.5" name="Stroke">
+                <SolidColor colorValue="FFB9772C" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="94" y="48" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="10" height="10" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFC651" name="Color"/>
+            </Fill>
+            <Stroke thickness="1.5" name="Stroke">
+                <SolidColor colorValue="FFB9772C" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="94" y="48" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="10" height="10" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFC651" name="Color"/>
+            </Fill>
+            <Stroke thickness="1.5" name="Stroke">
+                <SolidColor colorValue="FFB9772C" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="94" y="48" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="10" height="10" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFC651" name="Color"/>
+            </Fill>
+            <Stroke thickness="1.5" name="Stroke">
+                <SolidColor colorValue="FFB9772C" name="Color"/>
+            </Stroke>
+        </Shape>
+    </Node>
+    <Node name="Group">
+        <Shape x="108.5" y="48" name="path">
+            <PointsPath name="Path">
+                <StraightVertex x="0" y="-40"/>
+                <StraightVertex x="0" y="-35"/>
+            </PointsPath>
+            <PointsPath name="Path">
+                <StraightVertex x="0" y="34"/>
+                <StraightVertex x="0" y="40"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF000000" name="Color"/>
+            </Fill>
+            <Stroke thickness="6" cap="round" name="Stroke">
+                <SolidColor colorValue="FFA5652C" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="108.5" y="47.5" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="11" height="71" cornerRadiusTL="5.5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFD2B06F" name="Color"/>
+            </Fill>
+        </Shape>
+    </Node>
+    <Node name="Group">
+        <Shape x="11.5" y="48" name="path">
+            <PointsPath name="Path">
+                <StraightVertex x="0" y="-40"/>
+                <StraightVertex x="0" y="-35"/>
+            </PointsPath>
+            <PointsPath name="Path">
+                <StraightVertex x="0" y="34"/>
+                <StraightVertex x="0" y="40"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF000000" name="Color"/>
+            </Fill>
+            <Stroke thickness="6" cap="round" name="Stroke">
+                <SolidColor colorValue="FFA5652C" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="11.5" y="47.5" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="11" height="71" cornerRadiusTL="5.5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFD2B06F" name="Color"/>
+            </Fill>
+        </Shape>
+    </Node>
+    <Node name="Group">
+        <Node x="94.00" y="50.00" name="Mark" id="15:11">
+            <Node x="-94.00" y="-50.00" name="Mark pivot">
+                <Node name="Mark art">
+                    <Node name="Group">
+                        <Shape x="94" y="50" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="-7" y="-8"/>
+                                <StraightVertex x="7" y="8"/>
+                            </PointsPath>
+                            <PointsPath name="Path">
+                                <StraightVertex x="7" y="-8"/>
+                                <StraightVertex x="-7" y="8"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="6" cap="round" name="Stroke">
+                                <SolidColor colorValue="FFD8392F" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+        <Node x="73.00" y="47.50" name="Step-c" id="15:8">
+            <Node x="-73.00" y="-47.50" name="Step-c pivot">
+                <Node name="Step-c art">
+                    <Node name="Group">
+                        <Shape x="73" y="47.5" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="-8" y="-4.5"/>
+                                <StraightVertex x="-3" y="-0.5"/>
+                            </PointsPath>
+                            <PointsPath name="Path">
+                                <StraightVertex x="2" y="3.5"/>
+                                <StraightVertex x="8" y="4.5"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="3.4" cap="round" name="Stroke">
+                                <SolidColor colorValue="FF7A4A22" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+        <Node x="52.00" y="44.00" name="Step-b" id="15:5">
+            <Node x="-52.00" y="-44.00" name="Step-b pivot">
+                <Node name="Step-b art">
+                    <Node name="Group">
+                        <Shape x="52" y="44" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="-8" y="3"/>
+                                <StraightVertex x="-3" y="-1"/>
+                            </PointsPath>
+                            <PointsPath name="Path">
+                                <StraightVertex x="2" y="-3"/>
+                                <StraightVertex x="8" y="-3"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="3.4" cap="round" name="Stroke">
+                                <SolidColor colorValue="FF7A4A22" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+        <Node x="30.50" y="48.50" name="Step-a" id="15:2">
+            <Node x="-30.50" y="-48.50" name="Step-a pivot">
+                <Node name="Step-a art">
+                    <Node name="Group">
+                        <Shape x="30.5" y="48.5" name="path">
+                            <PointsPath name="Path">
+                                <StraightVertex x="-8.5" y="-2.5"/>
+                                <StraightVertex x="-2.5" y="0.5"/>
+                            </PointsPath>
+                            <PointsPath name="Path">
+                                <StraightVertex x="2.5" y="2.5"/>
+                                <StraightVertex x="8.5" y="1.5"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF000000" name="Color"/>
+                            </Fill>
+                            <Stroke thickness="3.4" cap="round" name="Stroke">
+                                <SolidColor colorValue="FF7A4A22" name="Color"/>
+                            </Stroke>
+                        </Shape>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+        <Shape x="68" y="23.5" name="path">
+            <PointsPath name="Path">
+                <CubicDetachedVertex x="-2" y="8.5" outRotation="-1.76819" outDistance="5.09902"/>
+                <CubicDetachedVertex x="0" y="-2.5" inRotation="1.89255" inDistance="3.16228"/>
+            </PointsPath>
+            <PointsPath name="Path">
+                <CubicDetachedVertex x="0" y="-2.5" outRotation="-2.67795" outDistance="4.47214"/>
+                <CubicDetachedVertex x="-9" y="-0.5" inRotation="-1.03038" inDistance="3.8873"/>
+            </PointsPath>
+            <PointsPath name="Path">
+                <CubicDetachedVertex x="0" y="-2.5" outRotation="-0.463648" outDistance="4.47214"/>
+                <CubicDetachedVertex x="9" y="-0.5" inRotation="-2.11122" inDistance="3.8873"/>
+            </PointsPath>
+            <PointsPath name="Path">
+                <CubicDetachedVertex x="0" y="-2.5" outRotation="-1.81577" outDistance="2.74874"/>
+                <CubicDetachedVertex x="3" y="-8.5" inRotation="2.67794" inDistance="2.98142"/>
+            </PointsPath>
+            <Stroke thickness="2.6" cap="round" name="Stroke">
+                <SolidColor colorValue="FF2F7D53" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="39.5" y="29.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-9.5" y="4.5"/>
+                <StraightVertex x="-3.5" y="-5.5"/>
+                <StraightVertex x="2.5" y="4.5"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-0.5" y="5.5"/>
+                <StraightVertex x="4.5" y="-2.5"/>
+                <StraightVertex x="9.5" y="5.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFB98A4A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="43" y="49.5" name="path">
+            <PointsPath name="Path">
+                <StraightVertex x="-31" y="-27.5"/>
+                <StraightVertex x="-24" y="-23.5"/>
+                <StraightVertex x="-29" y="-18.5"/>
+            </PointsPath>
+            <PointsPath name="Path">
+                <StraightVertex x="23" y="27.5"/>
+                <StraightVertex x="26" y="21.5"/>
+                <StraightVertex x="31" y="26.5"/>
+            </PointsPath>
+            <Stroke thickness="2" name="Stroke">
+                <SolidColor colorValue="FFC9A769" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="94.8571" y="24.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <CubicDetachedVertex x="-12.8571" y="-6.5" inRotation="0.0713074" inDistance="9.35711" outRotation="1.76819" outDistance="6.79869"/>
+                <CubicMirroredVertex x="-2.85714" y="2.5" rotation="-0.0831412" distance="8.02773"/>
+                <CubicDetachedVertex x="13.1429" y="7.5" inRotation="-2.1588" inDistance="4.8074"/>
+                <CubicDetachedVertex x="13.1429" y="-7.5" outRotation="2.97644" outDistance="8.11035"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF9CC4C9" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="33" y="70.4" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <CubicDetachedVertex x="-21" y="-4.39999" outRotation="-0.588003" outDistance="9.6148"/>
+                <CubicMirroredVertex x="1" y="-4.39999" rotation="0.674741" distance="8.5375"/>
+                <CubicDetachedVertex x="21" y="-0.399994" inRotation="2.76109" inDistance="7.18022"/>
+                <CubicDetachedVertex x="19" y="7.60001" outRotation="3.05093" outDistance="14.7271"/>
+                <CubicDetachedVertex x="-21" y="6.60001" inRotation="0.165149" inDistance="12.1655"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF9CC4C9" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="60" y="47.9957" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <CubicDetachedVertex x="-48" y="-29.9957" outRotation="-0.270947" outDistance="12.4544"/>
+                <CubicMirroredVertex x="-12" y="-29.9957" rotation="0.270947" distance="12.4544"/>
+                <CubicMirroredVertex x="24" y="-29.9957" rotation="-0.270947" distance="12.4544"/>
+                <CubicDetachedVertex x="48" y="-30.9957" inRotation="-2.55359" inDistance="4.8074"/>
+                <CubicDetachedVertex x="48" y="29.0043" outRotation="2.83871" outDistance="11.1754"/>
+                <CubicMirroredVertex x="16" y="29.0043" rotation="-2.83871" distance="11.1754"/>
+                <CubicMirroredVertex x="-20" y="30.0043" rotation="2.85014" distance="13.9204"/>
+                <CubicDetachedVertex x="-48" y="29.0043" inRotation="0.71883" inDistance="7.08676"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFECD6A0" name="Color"/>
+            </Fill>
+        </Shape>
+    </Node>
+    <StateMachine name="Alive" id="15:17">
+            <StateMachineLayer name="Step-a">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="15:4"/></EntryState>
+                <AnimationState x="200" animationId="15:3" id="15:4"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Step-b">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="15:7"/></EntryState>
+                <AnimationState x="200" animationId="15:6" id="15:7"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Step-c">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="15:10"/></EntryState>
+                <AnimationState x="200" animationId="15:9" id="15:10"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Mark">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="15:13"/></EntryState>
+                <AnimationState x="200" animationId="15:12" id="15:13"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Lock">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="15:16"/></EntryState>
+                <AnimationState x="200" animationId="15:15" id="15:16"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="360" name="Step-a" id="15:3">
+            <KeyedObject objectId="15:2">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="79"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="97"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="342"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="360"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="360" name="Step-b" id="15:6">
+            <KeyedObject objectId="15:5">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="115"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="133"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="342"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="360"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="360" name="Step-c" id="15:9">
+            <KeyedObject objectId="15:8">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="151"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="169"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="342"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="360"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="360" name="Mark" id="15:12">
+            <KeyedObject objectId="15:11">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="180"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.4000" interpolationType="cubic" frame="202"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="223"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="342"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="360"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="180"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.4000" interpolationType="cubic" frame="202"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="223"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0000" interpolationType="cubic" frame="342"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="360"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="360" name="Lock" id="15:15">
+            <KeyedObject objectId="15:14">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="238"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.1571" interpolationType="cubic" frame="252"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.1571" interpolationType="cubic" frame="266"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.1571" interpolationType="cubic" frame="281"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.1571" interpolationType="cubic" frame="292"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="302"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="360"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <Artboard isComponent="true" defaultStateMachineId="16:5" x="480" y="420" width="120" height="100" name="Captain" id="16:1">
+    <Node x="40.48" y="95.00" name="Nod" id="16:2">
+        <Node x="-40.48" y="-95.00" name="Nod pivot">
+            <Node name="Nod art">
+                <Node name="Group">
+                    <Shape x="100.444" y="16" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-12.4444" y="8" outRotation="-1.0122" outDistance="18.868"/>
+                            <CubicDetachedVertex x="11.5556" y="-14" inRotation="1.81577" inDistance="8.24621" outRotation="1.32582" outDistance="16.4924"/>
+                            <CubicDetachedVertex x="-8.4444" y="14" inRotation="-0.141897" inDistance="14.1421"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFF7D6E" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="61.5" y="21" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="4.5" y="-7"/>
+                            <StraightVertex x="-4.5" y="7"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="2.4" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFC4F04F" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="21" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-11" y="0"/>
+                            <StraightVertex x="11" y="0"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="2.6" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFE9B06C" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="26" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-10" y="-5" inRotation="1.5708" inDistance="8"/>
+                            <CubicDetachedVertex x="10" y="-5" outRotation="1.5708" outDistance="8"/>
+                            <CubicMirroredVertex x="0" y="5" rotation="3.14159" distance="6"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFC98A4B" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="38.625" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-36" y="3.375" outRotation="-0.463648" outDistance="20.1246"/>
+                            <CubicDetachedVertex x="36" y="3.375" inRotation="-2.67795" inDistance="20.1246"/>
+                        </PointsPath>
+                        <Stroke thickness="3.4" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFFFC651" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="26.25" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-36" y="15.75" inRotation="-0.463648" inDistance="20.1246" outRotation="-1.92957" outDistance="17.088"/>
+                            <CubicDetachedVertex x="-22" y="-8.25" inRotation="2.35619" inDistance="11.3137" outRotation="-0.896055" outDistance="12.8062"/>
+                            <CubicDetachedVertex x="22" y="-8.25" inRotation="-2.24554" inDistance="12.8062" outRotation="0.785398" outDistance="11.3137"/>
+                            <CubicDetachedVertex x="36" y="15.75" inRotation="-1.21203" inDistance="17.088" outRotation="-2.67795" outDistance="20.1246"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF1F2A55" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="36" y="66" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+                        <Stroke thickness="2.2" name="Stroke">
+                            <SolidColor colorValue="FFFFC651" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="49.5" y="51.5" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-7.5" y="-6.5" inRotation="1.68145" inDistance="9.05539"/>
+                            <CubicDetachedVertex x="7.5" y="-6.5" outRotation="1.46014" outDistance="9.05539"/>
+                            <CubicMirroredVertex x="0" y="6.5" rotation="3.14159" distance="4.5"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF1A2038" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="45.5" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-23" y="-3.5"/>
+                            <StraightVertex x="23" y="3.5"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="2" name="Stroke">
+                            <SolidColor colorValue="FF1A2038" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="71" y="43.5" name="path">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-6" y="0.5"/>
+                            <StraightVertex x="6" y="-0.5"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF000000" name="Color"/>
+                        </Fill>
+                        <Stroke thickness="3" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF4A2D1A" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="72.15" y="51" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="5.06" height="5.06" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF101B3D" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="71" y="51" name="circle">
+                        <Ellipse originX="0.5" originY="0.5" width="9.2" height="9.2" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60.5" y="56.0417" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-3.5" y="-2.04167" outRotation="1.1659" outDistance="5.07718"/>
+                            <CubicDetachedVertex x="3.5" y="-0.0416679" inRotation="2.24554" inDistance="4.26875"/>
+                        </PointsPath>
+                        <Stroke thickness="2.6" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFC98F63" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="73" name="path">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-6" y="-1" outRotation="0.588002" outDistance="4.8074"/>
+                            <CubicDetachedVertex x="6" y="-1" inRotation="2.55359" inDistance="4.8074"/>
+                        </PointsPath>
+                        <Stroke thickness="2.6" cap="round" name="Stroke">
+                            <SolidColor colorValue="FFF4EAD2" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="64.9069" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-13" y="0.0931396" inRotation="0.674741" inDistance="6.40312" outRotation="-0.785398" outDistance="7.07107"/>
+                            <CubicDetachedVertex x="0" y="-0.90686" inRotation="-2.35619" inDistance="4.24264" outRotation="-0.785398" outDistance="4.24264"/>
+                            <CubicDetachedVertex x="13" y="0.0931396" inRotation="-2.35619" inDistance="7.07107" outRotation="2.46685" outDistance="6.40312"/>
+                            <CubicDetachedVertex x="0" y="2.09314" inRotation="0.588003" inDistance="3.60555" outRotation="2.55359" outDistance="3.60555"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF7A4E2E" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="77.5" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-22" y="-17.5" inRotation="1.5708" inDistance="18" outRotation="0.927295" outDistance="10"/>
+                            <CubicMirroredVertex x="0" y="-13.5" rotation="0" distance="10"/>
+                            <CubicDetachedVertex x="22" y="-17.5" inRotation="2.2143" inDistance="10" outRotation="1.5708" outDistance="18"/>
+                            <CubicDetachedVertex x="0" y="17.5" inRotation="-0.244979" inDistance="12.3693" outRotation="-2.89661" outDistance="12.3693"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF5D3A22" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="61" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="-22" y="-21"/>
+                            <StraightVertex x="22" y="-21"/>
+                            <CubicDetachedVertex x="22" y="-1" outRotation="1.5708" outDistance="14"/>
+                            <CubicMirroredVertex x="0" y="21" rotation="3.14159" distance="12"/>
+                            <CubicDetachedVertex x="-22" y="-1" inRotation="1.5708" inDistance="14"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFEEBD92" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="60" y="61" name="path">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="-26" y="-17" outRotation="1.81577" outDistance="16.4924"/>
+                            <CubicDetachedVertex x="-22" y="17" inRotation="-2.26553" inDistance="7.81025"/>
+                            <StraightVertex x="-16" y="-1"/>
+                        </PointsPath>
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicDetachedVertex x="26" y="-17" outRotation="1.32582" outDistance="16.4924"/>
+                            <CubicDetachedVertex x="22" y="17" inRotation="-0.876058" inDistance="7.81025"/>
+                            <StraightVertex x="16" y="-1"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF4A2D1A" name="Color"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+            </Node>
+        </Node>
+    </Node>
+    <Shape x="78" y="92" name="circle">
+        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFFFC651" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="42" y="92" name="circle">
+        <Ellipse originX="0.5" originY="0.5" width="4.4" height="4.4" name="Path"/>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFFFC651" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="100" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-30" y="-14"/>
+            <StraightVertex x="-16" y="-20"/>
+            <StraightVertex x="-2" y="20"/>
+            <StraightVertex x="-22" y="20"/>
+        </PointsPath>
+        <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="30" y="-14"/>
+            <StraightVertex x="16" y="-20"/>
+            <StraightVertex x="2" y="20"/>
+            <StraightVertex x="22" y="20"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FF8D1B24" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="88" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-10" y="-10"/>
+            <StraightVertex x="0" y="10"/>
+            <StraightVertex x="10" y="-10"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFF4EAD2" name="Color"/>
+        </Fill>
+    </Shape>
+    <Shape x="60" y="99" name="path">
+        <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-42" y="21"/>
+            <CubicDetachedVertex x="-42" y="1" outRotation="-1.21203" outDistance="17.088"/>
+            <CubicMirroredVertex x="0" y="-21" rotation="0" distance="20"/>
+            <CubicDetachedVertex x="42" y="1" inRotation="-1.92957" inDistance="17.088"/>
+            <StraightVertex x="42" y="21"/>
+        </PointsPath>
+        <Fill name="Fill">
+            <SolidColor colorValue="FFB3262E" name="Color"/>
+        </Fill>
+    </Shape>
+    <StateMachine name="Alive" id="16:5">
+            <StateMachineLayer name="Nod">
+                <AnyState x="0" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="16:4"/></EntryState>
+                <AnimationState x="200" animationId="16:3" id="16:4"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" duration="168" name="Nod" id="16:3">
+            <KeyedObject objectId="16:2">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0.0000" interpolationType="cubic" frame="0"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.1222" interpolationType="cubic" frame="84"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.0000" interpolationType="linear" frame="168"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

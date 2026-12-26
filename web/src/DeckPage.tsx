@@ -1,0 +1,276 @@
+// One deck: its cards, and everything you can do to them.
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { api, type Card, type CardFields, type Deck, type ExamSummary, type Format, type ImportResult, type Level } from "./api";
+import { CardEditor } from "./CardEditor";
+import { download } from "./download";
+import { Button, ChargeBar, Panel, wait } from "./hud";
+import { toneOf } from "./levels.ts";
+import { Markdown } from "./Markdown";
+import { Sprite } from "./Sprites";
+
+const SHOW = 40;
+
+export function describe(r: ImportResult): string {
+  const parts = [
+    r.added && `${r.added} added`,
+    r.updated && `${r.updated} updated`,
+    r.kept_yours && `${r.kept_yours} left as you edited them`,
+    r.unchanged && `${r.unchanged} already up to date`,
+  ].filter(Boolean);
+  return parts.length ? `${parts.join(", ")}.` : "No cards found in that file.";
+}
+
+function status(card: Card): string {
+  if (card.suspended) return "set aside";
+  if (card.state === "new") return "new";
+  if (!card.due) return card.state;
+  const minutes = (new Date(card.due).getTime() - Date.now()) / 60_000;
+  return minutes <= 0 ? "due now" : `due in ${wait(minutes)}`;
+}
+
+export function DeckPage({ id, go }: { id: number; go: (to: string) => void }) {
+  const [deck, setDeck] = useState<Deck | null>(null);
+  const [cards, setCards] = useState<Card[]>([]);
+  const [levels, setLevels] = useState<Level[]>([]);
+  const [exam, setExam] = useState<ExamSummary>();
+  const [level, setLevel] = useState(0);
+  const [tag, setTag] = useState("");
+  const [search, setSearch] = useState("");
+  const [limit, setLimit] = useState(SHOW);
+  const [editing, setEditing] = useState<Card | "new" | null>(null);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    const [d, c] = await Promise.all([api.deck(id), api.cards(id)]);
+    setDeck(d);
+    setCards(c);
+    setLevels(await api.levels(id));
+    if (d.library_slug) setExam((await api.exams()).find((e) => e.slug === d.library_slug));
+  }, [id]);
+  useEffect(() => {
+    load().catch((e: Error) => setError(e.message));
+  }, [load]);
+
+  const tags = useMemo(() => [...new Set(cards.map((c) => c.tag).filter(Boolean))], [cards]);
+  const found = useMemo(() => {
+    const words = search.toLowerCase();
+    return cards.filter((c) => (!level || c.level === level) && (!tag || c.tag === tag) && (!words || `${c.front} ${c.back} ${c.answers}`.toLowerCase().includes(words)));
+  }, [cards, tag, level, search]);
+
+  /** Runs an action, then shows what happened and reloads. */
+  async function act(action: () => Promise<string | void>) {
+    setError("");
+    setMessage("");
+    try {
+      setMessage((await action()) ?? "");
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "That didn't work");
+    }
+  }
+
+  async function save(fields: CardFields) {
+    if (editing && editing !== "new") {
+      await api.updateCard(editing, fields);
+      setEditing(null);
+    } else {
+      await api.createCard(id, fields);
+    }
+    await load();
+  }
+
+  const importFile = (file: File) =>
+    act(async () => {
+      const extension = file.name.split(".").pop()?.toLowerCase();
+      const format: Format = extension === "md" ? "md" : extension === "csv" ? "csv" : "tsv";
+      const result = await api.importCards(id, format, await file.text());
+      return `${describe(result)} ${result.problems.slice(0, 3).join(" ")}`;
+    });
+
+  if (!deck) return <p className="muted">{error || "Loading…"}</p>;
+  const query = `deck=${id}${tag ? `&tag=${encodeURIComponent(tag)}` : ""}${level ? `&level=${level}` : ""}`;
+
+  return (
+    <>
+      <div className="page-head">
+        <Sprite slug={deck.library_slug} size={120} />
+        <div className="grow">
+          <h1>{deck.name}</h1>
+          <p className="muted">{deck.description || `${deck.card_count} cards`}</p>
+        </div>
+        <div className="row">
+          <Button className="primary" onClick={() => go(`/study?${query}`)}>
+            Study
+          </Button>
+          <Button onClick={() => go(`/study?${query}&practice=all`)} title="Doesn't affect your schedule">
+            Practise
+          </Button>
+          <Button onClick={() => setEditing("new")}>Add cards</Button>
+        </div>
+      </div>
+
+      {levels.length > 0 && (
+        <ol className="ladder compact">
+          {levels.map((l) => (
+            <li key={l.level}>
+              <Panel tone={toneOf(l.level)}>
+                <strong>Level {l.level}</strong>
+                <span>{l.name}</span>
+                <ChargeBar value={l.learned} max={l.cards} label={`${l.learned} of ${l.cards} cards learned`} cells={12} />
+                <div className="deck-foot">
+                  <span className="muted">
+                    {l.cleared ? <b className="ok">✔ cleared</b> : `${l.learned} of ${l.cards} learned`}
+                  </span>
+                  <Button aria-label={`Study level ${l.level}`} onClick={() => go(`/study?deck=${id}&level=${l.level}`)}>
+                    Study
+                  </Button>
+                </div>
+              </Panel>
+            </li>
+          ))}
+          {exam && (
+            <li>
+              <Panel tone="amber">
+                <strong>Master exam</strong>
+                <span>
+                  {exam.questions} questions, {exam.minutes} minutes
+                </span>
+                <p className="muted">
+                  {exam.passed ? "Mastered. The badge is yours." : levels.every((l) => l.cleared) ? "You're ready for this." : "Best once all three levels are cleared."}
+                </p>
+                <div className="deck-foot">
+                  <span className="muted">{exam.best_percent !== null && `Best ${exam.best_percent}%`}</span>
+                  <Button onClick={() => go(`/exam/${exam.slug}`)}>{exam.passed ? "Take it again" : "Take it"}</Button>
+                </div>
+              </Panel>
+            </li>
+          )}
+        </ol>
+      )}
+      {deck.library_slug && cards.length > 0 && levels.length === 0 && (
+        <p className="ok">This deck now has levels. Press Update next to it in the Library; your progress stays.</p>
+      )}
+
+      <div className="row filters">
+        <input aria-label="Search cards" type="search" placeholder="Search cards" value={search} onChange={(e) => setSearch(e.target.value)} />
+        {tags.length > 0 && (
+          <select aria-label="Topic" value={tag} onChange={(e) => setTag(e.target.value)}>
+            <option value="">All topics</option>
+            {tags.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        )}
+        {levels.length > 0 && (
+          <select aria-label="Level" value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+            <option value={0}>All levels</option>
+            {levels.map((l) => (
+              <option key={l.level} value={l.level}>
+                Level {l.level}
+              </option>
+            ))}
+          </select>
+        )}
+        <span className="muted">
+          {found.length} of {cards.length}
+        </span>
+      </div>
+      {message && <p className="ok">{message}</p>}
+      {error && <p className="error">{error}</p>}
+
+      <ul className="cards">
+        {found.slice(0, limit).map((c) => (
+          <li key={c.id} className={c.suspended ? "aside" : ""}>
+            <details>
+              <summary>
+                <Markdown text={c.front} />
+                <span className="status">
+                  {c.level > 0 && <span className={`chip lvl ${toneOf(c.level)}`}>{c.level}</span>} {c.check_mode && <span className="chip">typed</span>} {status(c)}
+                </span>
+              </summary>
+              <div className="answer">
+                {c.answers && <pre className="accepted">{c.answers}</pre>}
+                <Markdown text={c.back} />
+                {c.objective && <p className="muted objective">{c.objective}</p>}
+                <div className="row">
+                  <Button onClick={() => setEditing(c)}>Edit</Button>
+                  <Button className="quiet" onClick={() => act(async () => void (await api.updateCard(c, { suspended: !c.suspended })))}>
+                    {c.suspended ? "Bring back" : "Set aside"}
+                  </Button>
+                  <Button
+                    className="quiet danger"
+                    onClick={() => window.confirm("Delete this card?") && act(() => api.deleteCard(c))}
+                  >
+                    Delete
+                  </Button>
+                </div>
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+      {found.length > limit && <Button onClick={() => setLimit(limit + SHOW)}>Show more</Button>}
+      {cards.length === 0 && <p className="muted">No cards yet. Add some, or import a file below.</p>}
+
+      <Panel className="tools">
+        <h2>Deck settings</h2>
+        <div className="row">
+          <Button
+            onClick={() => {
+              const name = window.prompt("Deck name", deck.name)?.trim();
+              if (name) void act(async () => void (await api.updateDeck(id, { name })));
+            }}
+          >
+            Rename
+          </Button>
+          <label className="btn">
+            Import a file
+            <input
+              type="file"
+              accept=".md,.csv,.tsv,.txt"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) void importFile(file);
+              }}
+            />
+          </label>
+          {(["md", "csv", "tsv"] as const).map((f) => (
+            <Button key={f} onClick={() => act(async () => download(`${deck.name}.${f === "tsv" ? "txt" : f}`, await api.exportCards(id, f)))}>
+              {{ md: "Export Markdown", csv: "Export CSV", tsv: "Export for Anki" }[f]}
+            </Button>
+          ))}
+          <Button
+            className="danger"
+            onClick={() =>
+              window.confirm(`Delete "${deck.name}" and its ${deck.card_count} cards?`) &&
+              api.deleteDeck(id).then(
+                () => go("/"),
+                (e: Error) => setError(e.message),
+              )
+            }
+          >
+            Delete deck
+          </Button>
+        </div>
+        <label className="inline">
+          Read answers aloud in
+          <select value={deck.language} onChange={(e) => act(async () => void (await api.updateDeck(id, { language: e.target.value })))}>
+            <option value="">(off)</option>
+            <option value="zh-CN">Mandarin</option>
+            <option value="en-GB">English</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+            <option value="es-ES">Spanish</option>
+            <option value="ja-JP">Japanese</option>
+          </select>
+        </label>
+        <p className="muted">
+          Importing the same file again updates its cards and keeps your progress. Cards you've edited here stay as you wrote them.
+        </p>
+      </Panel>
+      {editing && <CardEditor card={editing === "new" ? undefined : editing} tags={tags} onSave={save} onClose={() => setEditing(null)} />}
+    </>
+  );
+}

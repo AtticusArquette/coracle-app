@@ -1,0 +1,24 @@
+# Puts Coracle on your own Tailscale network, with HTTPS.
+# Tailscale Serve terminates HTTPS at https://coracle.<tailnet>.ts.net and forwards to web.
+services:
+  tailscale:
+    image: tailscale/tailscale:stable
+    hostname: coracle
+    restart: unless-stopped
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:?set TS_AUTHKEY in .env}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+    volumes:
+      - ts_state:/var/lib/tailscale
+      - ./tailscale:/config:ro
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+
+  web:
+    ports: !reset []  # no published port on the VM: reachable only through the tailnet
+
+volumes:
+  ts_state:
