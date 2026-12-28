@@ -1,4 +1,5 @@
 // What Coracle keeps about you. If you change what is stored, change this page too.
+import { SITE } from "../site/url.ts";
 import { Panel } from "./hud";
 
 export function PrivacyPage() {
@@ -7,7 +8,7 @@ export function PrivacyPage() {
       <h1>Privacy</h1>
       <p className="lede">Coracle wants to know as little about you as it can. No email address, no adverts, no tracking, and nothing is sold or passed on for marketing.</p>
       <p className="muted">
-        Last changed on 26 December 2026. This is about the copy of Coracle at coracle-production.up.railway.app, which Nathaniel (
+        Last changed on 28 December 2026. This is about the copy of Coracle at {new URL(SITE).host}, which Nathaniel (
         <a href="https://github.com/AtticusArquette" target="_blank" rel="noreferrer">
           AtticusArquette on GitHub
         </a>
@@ -16,6 +17,10 @@ export function PrivacyPage() {
       <Panel>
         <h2>What is kept</h2>
         <ul>
+          <li>
+            <strong>If you skip login</strong>, only what you do: your decks, reviews and exam results, under a made-up name. You can delete it at once in Settings. Otherwise it is
+            deleted after about a day, unless you make an account to keep it.
+          </li>
           <li>
             <strong>Your username</strong>, and a display name if you add one. They don't have to be your real name. Accounts made before version 1.8 may still have an
             email address as their username: you can change it in Settings.
@@ -41,7 +46,8 @@ export function PrivacyPage() {
       </Panel>
       <Panel>
         <h2>In your browser</h2>
-        <p>There are no cookies. Your browser keeps your login, how many times you've logged in, your sound setting and which terminal jobs you've finished. What you type in the practice terminal stays in your browser.</p>
+        <p>There are no cookies. Your browser keeps your login, how many times you've logged in, your sound setting and which terminal jobs you've finished. If you skip login, your browser forgets it all when you close the tab. What you type in the practice terminal stays in your browser.</p>
+        <p>The front page has a video from YouTube. Nothing is sent to YouTube unless you press play.</p>
       </Panel>
       <Panel>
         <h2>Where, and for how long</h2>

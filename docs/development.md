@@ -19,7 +19,7 @@ With `docker compose up`, the API reloads when you save a file in `api/app/`.
 
 ```
 api/            FastAPI app (app/) and tests (tests/)
-web/            React app (src/), drill tests (tests/), Caddyfile, Dockerfile
+web/            React app (src/), public pages (site/), tests (tests/), Caddyfile, Dockerfile
 rive/           the optional animated boat
 compose.yaml    the stack; compose.override.yaml adds dev ports; compose.tailnet.yaml adds Tailscale
 scripts/        backup.sh (Postgres dump + .env, gpg-encrypted)
@@ -43,6 +43,16 @@ $ kubectl get pods -A
 `run$` lines are run and judged by their result. `$` lines are compared as text. After changing a file,
 press **Update** in the Library: your progress stays, and so do cards you edited yourself. The same
 format works for **Import a file** on any deck.
+
+## The public pages
+
+The front page, the page for each deck, `/privacy` and the 404 page are in `web/site/`. The build turns them
+into plain HTML, so they work without JavaScript; the app itself is at `/app`. `npm run dev` serves both.
+
+- **After changing a deck**, run `npm run samples` in `web/`. The pages show some of its cards, from a copy
+  in `site/samples.json`, and `npm test` fails if the copy is out of date.
+- **A new deck** needs an entry in `site/decks.ts`: its address, and the words people search for.
+- **A new address for the site** goes in `site/url.ts`. Links for search engines and link previews use it.
 
 ## Levels and master exams
 

@@ -12,7 +12,7 @@ import time
 from collections import deque
 
 from fastapi import HTTPException, Request, status
-from sqlmodel import Session, func, select
+from sqlmodel import Session, col, func, select
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
@@ -53,11 +53,12 @@ class RateLimiter:
 
 requests = RateLimiter(300, MINUTE)  # per address. Studying fast is about 60 a minute
 signups = RateLimiter(10, 60 * MINUTE)  # per address, so the invite code can't be guessed
+guests = RateLimiter(10, 60 * MINUTE)  # new guests, per address
 wrong_here = RateLimiter(5, 15 * MINUTE)  # wrong passwords, per address and account
 wrong_address = RateLimiter(20, 15 * MINUTE)  # per address, over all accounts
 wrong_account = RateLimiter(50, 60 * MINUTE)  # per account, over all addresses
 wrong_keys = RateLimiter(10, 60 * MINUTE)  # per account, so the Hidden Booty key can't be guessed
-ALL = (requests, signups, wrong_here, wrong_address, wrong_account, wrong_keys)
+ALL = (requests, signups, guests, wrong_here, wrong_address, wrong_account, wrong_keys)
 
 
 def client_address(scope: Scope) -> str:
@@ -124,9 +125,22 @@ def check_can_sign_up(request: Request, session: Session, code: str) -> None:
     if mode == "code" and not hmac.compare_digest(code.encode(), settings.signup_code.encode()):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "That invite code isn't right")
     if settings.public:
-        accounts = session.exec(select(func.count()).select_from(User)).one()
+        accounts = session.exec(
+            select(func.count()).select_from(User).where(~col(User.guest))
+        ).one()
         if accounts >= settings.max_accounts:
             raise HTTPException(status.HTTP_403_FORBIDDEN, "Coracle is full at the moment")
+
+
+def check_can_be_guest(request: Request) -> None:
+    # Only where any stranger could make an account anyway.
+    if signup_mode() != "open":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You need an account here")
+    if get_settings().public:
+        address = client_address(request.scope)
+        if guests.blocked(address):
+            raise _too_many("Too many attempts. Try again in an hour.")
+        guests.add(address)
 
 
 # ---------- the locked deck ----------

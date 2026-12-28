@@ -5,6 +5,7 @@ export type User = {
   id: number;
   username: string;
   has_recovery_code: boolean;
+  guest: boolean; // skipped login
   name: string;
   plan: "free" | "pro";
   created_at: string;
@@ -108,20 +109,22 @@ export type Format = "csv" | "tsv" | "md";
 
 const TOKEN_KEY = "coracle.token";
 
+// A guest's login is kept in sessionStorage, so it ends when the tab closes.
 // localStorage can throw (private browsing, blocked storage), so every use is guarded:
 // at worst you are asked to log in again.
 export function getToken(): string | null {
   try {
-    return localStorage.getItem(TOKEN_KEY);
+    return sessionStorage.getItem(TOKEN_KEY) ?? localStorage.getItem(TOKEN_KEY);
   } catch {
     return null;
   }
 }
 
-export function setToken(token: string | null): void {
+export function setToken(token: string | null, guest = false): void {
   try {
-    if (token) localStorage.setItem(TOKEN_KEY, token);
-    else localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    if (token) (guest ? sessionStorage : localStorage).setItem(TOKEN_KEY, token);
   } catch {
     /* storage unavailable: the session lasts until the tab closes */
   }
@@ -173,6 +176,13 @@ export type Scope = { deck_id?: number; tag?: string; level?: number };
 export const api = {
   register: (username: string, password: string, code: string) =>
     send<User & { recovery_code: string }>("POST", "/auth/register", { username, password, code }),
+  /** Skip login: a temporary account for this tab. */
+  skipLogin: async () => {
+    setToken((await send<{ access_token: string }>("POST", "/auth/guest")).access_token, true);
+  },
+  /** Turns a guest into an account, with everything they have done. */
+  keep: (username: string, password: string, code: string) => send<User & { recovery_code: string }>("POST", "/auth/keep", { username, password, code }),
+  leave: () => send<void>("DELETE", "/auth/guest"),
   /** A new password for the recovery code. Logs you in, and gives you the next code. */
   recover: async (username: string, recovery_code: string, new_password: string) => {
     const r = await send<{ access_token: string; recovery_code: string }>("POST", "/auth/recover", { username, recovery_code, new_password });

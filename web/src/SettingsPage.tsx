@@ -1,8 +1,8 @@
 // Study settings, sound, the Claude connector, and your account.
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
-import { api, type ApiKey, setToken, type Settings, type User } from "./api";
+import { api, type ApiKey, type Settings, type User } from "./api";
 import { download } from "./download";
-import { blip, BugLink, Button, CodeCard, GithubLink, KofiLink, Panel, setSound, soundOn, YouTubeLink } from "./hud";
+import { blip, BugLink, Button, CodeCard, GithubLink, KofiLink, logOut, Panel, setSound, soundOn, YouTubeLink } from "./hud";
 
 function Section({ title, children, run }: { title: string; children: (act: (a: () => Promise<string>) => void) => ReactNode; run?: string }) {
   const [message, setMessage] = useState(run ?? "");
@@ -32,9 +32,9 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
 
   const loadKeys = useCallback(() => api.keys().then(setKeys), []);
   useEffect(() => {
-    loadKeys().catch(() => {});
+    if (!user.guest) loadKeys().catch(() => {});
     api.version().then((v) => setVersion(`Coracle ${v.version}, ${v.edition} edition`), () => {});
-  }, [loadKeys]);
+  }, [loadKeys, user.guest]);
 
   const save = (changes: Partial<Settings>) => async () => {
     setUser(await api.settings(changes));
@@ -52,7 +52,7 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
             <input
               maxLength={40}
               defaultValue={user.name}
-              placeholder={user.username.split("@")[0]}
+              placeholder={user.guest ? "Guest" : user.username.split("@")[0]}
               onBlur={(e) => {
                 const wanted = e.target.value.trim();
                 if (wanted !== user.name) act(save({ name: wanted }));
@@ -123,6 +123,8 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
         )}
       </Section>
 
+      {!user.guest && (
+        <>
       <Section title="Connect Claude">
         {(act) => (
           <>
@@ -263,6 +265,8 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
           </form>
         )}
       </Section>
+        </>
+      )}
 
       <Panel>
         <h2>Support Coracle</h2>
@@ -279,7 +283,7 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
         {(act) => (
           <>
             <p className="muted">
-              {user.username}. {version}. <a href="#/privacy">What Coracle keeps about you</a>
+              {user.guest ? "Guest" : user.username}. {version}. <a href="#/privacy">What Coracle keeps about you</a>
             </p>
             <div className="row">
               <Button
@@ -293,15 +297,12 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
                 Download everything
               </Button>
               <Button
-                onClick={() => {
-                  setToken(null);
-                  setUser(null);
-                  location.hash = "/";
-                }}
+                onClick={() => logOut(user, setUser)}
               >
-                Log out
+                {user.guest ? "Delete it all and leave" : "Log out"}
               </Button>
             </div>
+            {!user.guest && (
             <form
               className="row"
               onSubmit={(e: FormEvent<HTMLFormElement>) => {
@@ -320,6 +321,7 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
                 Delete account
               </Button>
             </form>
+            )}
           </>
         )}
       </Section>

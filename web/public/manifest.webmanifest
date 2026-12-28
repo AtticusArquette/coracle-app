@@ -5,7 +5,7 @@
   "description": "Free flashcards for DevOps, with answers you type into a Bash shell. Decks for Bash, Docker, Kubernetes, Terraform, AWS and more, with levels, master exams and a practice terminal.",
   "lang": "en-GB",
   "dir": "ltr",
-  "start_url": "/",
+  "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#070e24",
@@ -18,8 +18,8 @@
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Study", "description": "Today's cards", "url": "/#/study", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Terminal", "description": "Practise in the shell", "url": "/#/terminal", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    { "name": "Study", "description": "Today's cards", "url": "/app#/study", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Terminal", "description": "Practise in the shell", "url": "/app#/terminal", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ],
   "screenshots": [
     { "src": "/screenshots/study.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Type the answer: Bash commands really run" },

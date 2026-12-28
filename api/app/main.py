@@ -4,6 +4,7 @@ Routes live under /api (Caddy sends /api/* here and everything else to the React
 /metrics is outside /api on purpose: Caddy never exposes it, only Prometheus reaches it.
 """
 
+import asyncio
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -20,6 +21,7 @@ from app import __version__
 from app.config import get_settings
 from app.db import get_engine, migrate
 from app.guardrails import Guard, signup_mode
+from app.guests import clean_up_hourly
 from app.mcp_server import build_mcp
 from app.mcp_server import endpoint as mcp_endpoint
 from app.metrics import metrics_response, record_metrics
@@ -32,7 +34,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     server, web = build_mcp()
     async with server.session_manager.run():
         mcp_endpoint.app = web
+        cleaning = asyncio.create_task(clean_up_hourly())
         yield
+        cleaning.cancel()
         mcp_endpoint.app = None
 
 

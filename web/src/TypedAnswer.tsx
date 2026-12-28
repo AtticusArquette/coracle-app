@@ -7,7 +7,14 @@ import { matches } from "./match.ts";
 export type TypedResult = { solved: boolean; tries: number };
 type Line = { kind: "in" | "out" | "err" | "note"; text: string };
 
-export function TypedAnswer({ card, revealed, onSolved }: { card: QueueCard; revealed: boolean; onSolved: (r: TypedResult) => void }) {
+type Props = {
+  card: Pick<QueueCard, "answers" | "check_mode">;
+  revealed: boolean;
+  onSolved: (r: TypedResult) => void;
+  calm?: boolean; // on a page with other things on it: wait to be clicked before taking the keyboard, or fetching Bash
+};
+
+export function TypedAnswer({ card, revealed, onSolved, calm = false }: Props) {
   const [lines, setLines] = useState<Line[]>([]);
   const [value, setValue] = useState("");
   const [tries, setTries] = useState(0);
@@ -21,14 +28,14 @@ export function TypedAnswer({ card, revealed, onSolved }: { card: QueueCard; rev
 
   // Braces matter in these: an effect must return nothing, or a clean-up function.
   useEffect(() => {
-    input.current?.focus();
-  }, [revealed]);
+    if (!calm || revealed) input.current?.focus();
+  }, [revealed, calm]);
   useEffect(() => {
     void screen.current?.scrollTo(0, screen.current.scrollHeight);
   }, [lines]);
   useEffect(() => {
-    if (runs) void import("./sandbox.ts"); // fetch the interpreter while you read the question
-  }, [runs]);
+    if (runs && !calm) void import("./sandbox.ts"); // fetch the interpreter while you read the question
+  }, [runs, calm]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -82,12 +89,13 @@ export function TypedAnswer({ card, revealed, onSolved }: { card: QueueCard; rev
               ref={input}
               value={value}
               onChange={(e) => setValue(e.target.value)}
+              onFocus={() => runs && void import("./sandbox.ts")}
               onKeyDown={(e) => {
                 if (e.key === "Escape") e.currentTarget.blur();
                 if (e.key === "ArrowUp" && !value) setValue(lines.findLast((l) => l.kind === "in")?.text ?? "");
               }}
               aria-label="Type your answer"
-              placeholder={revealed ? "now type it once yourself" : ""}
+              placeholder={revealed ? "now type it once yourself" : calm && lines.length === 0 ? "type your command here" : ""}
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"

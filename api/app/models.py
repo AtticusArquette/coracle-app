@@ -59,6 +59,7 @@ class User(SQLModel, table=True):
     # Goes into every login token; adding 1 (on a password change) logs out all devices.
     token_version: int = 0
     onboarded: bool = False  # has finished or skipped the walkthrough
+    guest: bool = False  # pressed Skip login (app/guests.py)
     # Study settings
     timezone: str = Field(default="Europe/London", max_length=64)
     new_per_day: int = 20
@@ -89,6 +90,7 @@ class UserRead(SQLModel):
     id: int
     username: str
     has_recovery_code: bool = False
+    guest: bool = False
     name: str
     plan: Plan
     created_at: datetime

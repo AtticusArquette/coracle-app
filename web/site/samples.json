@@ -1,0 +1,1503 @@
+{
+ "decks": [
+  {
+   "slug": "bash",
+   "name": "Bash",
+   "description": "The shell you use on every server: moving around, text tools, pipes and scripts. Half of it is typed, in a real Bash.",
+   "levels": [
+    "Linux Essentials",
+    "LPIC-1",
+    "LFCS and real scripts"
+   ],
+   "fronts": [
+    "Show where you are",
+    "List everything here, including hidden files, in long format",
+    "Show the first 3 lines of `app.log`",
+    "Show the last 5 lines of `app.log`",
+    "Create the folder `backups/2026/dec` in one go",
+    "Copy the whole `scripts` folder to `scripts.bak`",
+    "Rename `notes.txt` to `todo.txt`",
+    "What is the difference between an absolute and a relative path?",
+    "Show the lines in `app.log` that contain `ERROR`",
+    "Count the `ERROR` lines in `app.log`",
+    "Show lines in `app.log` that do NOT contain `INFO`",
+    "Search every file under this folder for `TODO`, showing line numbers",
+    "Find every file ending in `.log`, at any depth",
+    "Find `.log` files and delete them, in one command",
+    "`grep` exits with 1 in your script. Is that an error?",
+    "Print the first column of `servers.csv` (comma-separated)",
+    "List the unique client addresses in `access.log` (first field), sorted",
+    "Count the requests per client address in `access.log`, busiest first",
+    "Print `config.json`'s `database.host` value, without quotes",
+    "Print `app.log` with every `ERROR` changed to `FAIL` (don't change the file)",
+    "Change `staging` to `production` everywhere in `deploy.yaml`, in the file itself",
+    "Add up the `cpu` column (4th) of `servers.csv`, skipping the header",
+    "When would you use `grep`, `sed` or `awk`?",
+    "Save the `ERROR` lines of `app.log` into `errors.txt`",
+    "Add the line `done` to the end of `notes.txt`",
+    "What does `cmd > out.txt 2>&1` do, and why does the order matter?",
+    "Print a message to standard error",
+    "What does `set -o pipefail` change?",
+    "What does `tee` do?",
+    "What goes at the top of a safe Bash script?",
+    "Loop over the `.log` files in `logs/` and print each name",
+    "Why should you nearly always write `\"$file\"` and not `$file`?",
+    "Print `yes` if `config.json` exists, otherwise `no`",
+    "What do `$?`, `$#`, `$1` and `\"$@\"` mean?",
+    "What do `&&` and `||` do between two commands?",
+    "What does `${PORT:-8080}` give you?",
+    "Store the number of lines in `app.log` in a variable `n`, then print it",
+    "What is `trap 'rm -rf \"$tmp\"' EXIT` for?",
+    "What is the difference between `source script.sh` and `./script.sh`?",
+    "Make `scripts/deploy.sh` executable",
+    "Make `.env.example` readable and writable by its owner only",
+    "What do the numbers in `chmod 754` mean?",
+    "What is the difference between `kill` and `kill -9`?",
+    "Find which process is listening on port 8080",
+    "A disk is full. How do you find what is using it?",
+    "Show the last 50 lines of the `nginx` service's log, and keep following",
+    "How do you run a long job on a server and safely log out?",
+    "Start the `nginx` service now, and at every boot",
+    "Add the user `sam` to the `docker` group, keeping their other groups",
+    "You added a disk to `/etc/fstab`. How do you check the line before rebooting?",
+    "Show this machine's IP addresses, and its default route"
+   ],
+   "samples": [
+    {
+     "front": "Show where you are",
+     "back": "`pwd`: print working directory.",
+     "answers": "pwd",
+     "check_mode": "run",
+     "level": 1,
+     "objective": "Linux Essentials 012.3: Files, Directories and Paths"
+    },
+    {
+     "front": "Copy the whole `scripts` folder to `scripts.bak`",
+     "back": "`-r` copies folders with everything in them. `-a` does the same and also keeps permissions, owners and times.",
+     "answers": "cp -r scripts scripts.bak\ncp -a scripts scripts.bak",
+     "check_mode": "run",
+     "level": 1,
+     "objective": "Linux Essentials 012.4: File and Directory Management"
+    },
+    {
+     "front": "Save the `ERROR` lines of `app.log` into `errors.txt`",
+     "back": "`>` creates the file, or empties it first if it exists.",
+     "answers": "grep ERROR app.log > errors.txt",
+     "check_mode": "run",
+     "level": 1,
+     "objective": "Linux Essentials 013.2: Redirections and String Processing"
+    },
+    {
+     "front": "Show lines in `app.log` that do NOT contain `INFO`",
+     "back": "`-v` inverts the match.",
+     "answers": "grep -v INFO app.log",
+     "check_mode": "run",
+     "level": 2,
+     "objective": "LPIC-1 103.7: Search text files using regular expressions"
+    },
+    {
+     "front": "Print `app.log` with every `ERROR` changed to `FAIL` (don't change the file)",
+     "back": "`s/old/new/` replaces the first match on each line; a `g` on the end replaces them all. Adding `-i` would edit the file itself.",
+     "answers": "sed 's/ERROR/FAIL/' app.log\nsed 's/ERROR/FAIL/g' app.log",
+     "check_mode": "run",
+     "level": 2,
+     "objective": "LPIC-1 103.2: Process text streams using filters"
+    },
+    {
+     "front": "What do `$?`, `$#`, `$1` and `\"$@\"` mean?",
+     "back": "- `$?`: the exit code of the last command\n- `$#`: how many arguments the script was given\n- `$1`: the first argument\n- `\"$@\"`: all the arguments, each kept whole. Always quote it.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "LPIC-1 105.2: Customize or write simple scripts"
+    },
+    {
+     "front": "Print `config.json`'s `database.host` value, without quotes",
+     "back": "`-r` means raw: a string comes out without its quotes, ready to use in a script.",
+     "answers": "jq -r .database.host config.json\njq -r '.database.host' config.json",
+     "check_mode": "run",
+     "level": 3,
+     "objective": "Not in the exam spec"
+    },
+    {
+     "front": "What goes at the top of a safe Bash script?",
+     "back": "```bash\n#!/usr/bin/env bash\nset -euo pipefail\n```\n\n- `-e` stops at the first failing command.\n- `-u` makes an unset variable an error, so `rm -rf \"$DIR/\"` can't become `rm -rf /`.\n- `pipefail` lets a failure anywhere in a pipe count.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Not in the exam spec"
+    },
+    {
+     "front": "Start the `nginx` service now, and at every boot",
+     "back": "`enable` alone only affects the next boot, and `start` alone is forgotten by it. `--now` does both.",
+     "answers": "sudo systemctl enable --now nginx\nsystemctl enable --now nginx",
+     "check_mode": "match",
+     "level": 3,
+     "objective": "LFCS: Operations Deployment"
+    }
+   ]
+  },
+  {
+   "slug": "python",
+   "name": "Python",
+   "description": "Python for people who already script in something else: the parts that behave differently, and the ones you use for tooling.",
+   "levels": [
+    "PCEP: entry level",
+    "PCAP: associate",
+    "PCPP1: professional"
+   ],
+   "fronts": [
+    "What does `b = a` do when `a` is a list?",
+    "What is the difference between `==` and `is`?",
+    "Which values count as false in an `if`?",
+    "Which built-in types can be changed in place, and which can't?",
+    "What's wrong with `def add(item, items=[])`?",
+    "What does an f-string's `=` do, as in `f\"{x=}\"`?",
+    "Write a list of the squares of 0 to 9 in one line",
+    "`d[\"key\"]` or `d.get(\"key\")`?",
+    "Loop over a list with the position as well as the item",
+    "When would you use a `set`?",
+    "What is the difference between `[...]` and `(...)` around a comprehension?",
+    "What do `items[-1]`, `items[:3]` and `items[::-1]` give?",
+    "What does `a, *rest = items` do?",
+    "What do `*args` and `**kwargs` collect?",
+    "What is a decorator?",
+    "What does `@dataclass` write for you?",
+    "What is `self`?",
+    "What does a `with` block guarantee?",
+    "Do type hints change what the program does?",
+    "What is a `Protocol`?",
+    "Catch only a missing file, and carry on for anything else going wrong",
+    "When do `else` and `finally` run in a `try`?",
+    "What does `raise NewError(...) from err` add?",
+    "How do you read a traceback?",
+    "Create a virtual environment in `.venv`",
+    "Why `python -m pytest` rather than `pytest`?",
+    "What does `if __name__ == \"__main__\":` do?",
+    "What are `ruff`, `mypy` and `pytest` each for?",
+    "Why pin `fastapi==0.168.0` instead of leaving out the version?",
+    "Run a command and raise an error if it fails",
+    "Read and parse the JSON file `config.json` in one line",
+    "How do you read an environment variable, and what if it is missing?",
+    "What should a script do to signal failure to CI?",
+    "`print` or `logging`?",
+    "A script calls an API over the network. What must every call have?",
+    "What is the GIL, and when does it matter?",
+    "What does `async def` give you?",
+    "What does a pytest fixture do?",
+    "Run one test, with the same code and several inputs",
+    "Why isn't 100% test coverage proof that the tests are good?"
+   ],
+   "samples": [
+    {
+     "front": "What does `b = a` do when `a` is a list?",
+     "back": "It makes a second name for the same list, not a copy. Append through `b` and `a` shows it too. TypeScript arrays work the same way. For a copy use `a.copy()` or `list(a)`; for nested data, `copy.deepcopy(a)`.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "PCEP 3.1: Lists"
+    },
+    {
+     "front": "What does an f-string's `=` do, as in `f\"{x=}\"`?",
+     "back": "It prints the name as well as the value: `x=5`. Handy for quick debugging. Format codes go after a colon: `f\"{price:.2f}\"`, `f\"{n:,}\"`.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "PCEP 3.5: Strings"
+    },
+    {
+     "front": "What do `items[-1]`, `items[:3]` and `items[::-1]` give?",
+     "back": "The last item, the first three, and a reversed copy. A slice is `start:stop:step`, and `stop` is not included. Slices never raise an error for being out of range, but `items[99]` does.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "PCEP 3.1: Lists"
+    },
+    {
+     "front": "What is the difference between `==` and `is`?",
+     "back": "`==` asks whether the values are equal. `is` asks whether they are the same object in memory. Use `is` for `None`, `True`, `False` and enum members, and `==` for everything else. `x is 5` may happen to work and then fail for bigger numbers.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "PCAP 4.5: Type and identity checks"
+    },
+    {
+     "front": "When do `else` and `finally` run in a `try`?",
+     "back": "`else` runs only if nothing was raised. `finally` runs whatever happens. Putting the \"success\" code in `else` keeps the `try` small, so you don't accidentally catch errors from somewhere else.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "PCAP 2.1: Flow control with else and finally"
+    },
+    {
+     "front": "Why pin `fastapi==0.168.0` instead of leaving out the version?",
+     "back": "So today's build and next month's install the same thing. Unpinned, a release overnight can break a build when you changed nothing. Let Dependabot raise the version in a PR, where the tests judge it.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "PCAP 1.3: External package management"
+    },
+    {
+     "front": "What is a decorator?",
+     "back": "A function that takes a function and returns a replacement. `@app.get(\"/x\")` above a function means \"pass this function to `app.get(\"/x\")` and use what comes back\". `@lru_cache` wraps yours so repeated calls return the saved answer.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "PCPP1 1.2: Decorators"
+    },
+    {
+     "front": "What is a `Protocol`?",
+     "back": "Python's nearest thing to a TypeScript interface. Any class with the right methods fits, without inheriting from it. The type checker does the comparing; nothing is checked at run time.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "PCPP1 3.4: Type hints and annotations"
+    },
+    {
+     "front": "`print` or `logging`?",
+     "back": "`print` for a small command-line tool's real output. `logging` for anything that runs as a service: it has levels, timestamps, and a setting to turn detail up without touching the code. In containers, log to stdout or stderr and let the platform collect it.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "PCPP1 6.5: Application logging"
+    }
+   ]
+  },
+  {
+   "slug": "go",
+   "name": "Go",
+   "description": "The language Docker, Kubernetes, Terraform and Prometheus are written in. Enough to read their code and write your own tools.",
+   "levels": [
+    "Reading Go",
+    "Writing Go",
+    "Running Go services"
+   ],
+   "fronts": [
+    "Why is so much infrastructure software written in Go?",
+    "What is the difference between `var x int = 5` and `x := 5`?",
+    "What is a zero value?",
+    "How does Go decide whether a name is public?",
+    "Why won't the program compile when you import a package you don't use?",
+    "Which loops does Go have?",
+    "How does Go handle errors?",
+    "Return an error with context, keeping the original inside it",
+    "What are `errors.Is` and `errors.As` for?",
+    "When should you use `panic`?",
+    "What does `defer` do?",
+    "What is the difference between an array and a slice?",
+    "Why do you write `s = append(s, x)` and not just `append(s, x)`?",
+    "What happens when you write to a `nil` map?",
+    "Check whether the key `k` is in the map `m`",
+    "How does a type implement an interface in Go?",
+    "Pointer receiver or value receiver?",
+    "How do you get JSON names like `created_at` onto a struct?",
+    "What does Go use instead of classes and inheritance?",
+    "Start `work()` in a new goroutine",
+    "What is a channel?",
+    "Who should close a channel?",
+    "What does `select` do?",
+    "How do you wait for a group of goroutines to finish?",
+    "What is `context.Context` for?",
+    "How do you find data races?",
+    "Start a new module called `github.com/me/tool`",
+    "Tidy `go.mod` so it matches what the code imports",
+    "Run every test in the module",
+    "Build a static Linux binary, whatever machine you are on",
+    "What do `go fmt`, `go vet` and `golangci-lint` each do?",
+    "What is a table-driven test?",
+    "What must you do with `resp.Body` after `http.Get`?",
+    "What's wrong with using `http.Get` in production?",
+    "How does a Go server shut down cleanly in Kubernetes?",
+    "Expose Prometheus metrics from a Go service"
+   ],
+   "samples": [
+    {
+     "front": "Why is so much infrastructure software written in Go?",
+     "back": "It compiles to a single binary with no runtime to install, so a container image can be a few megabytes. It builds for other platforms easily, starts at once, and concurrency is part of the language. The language is also small, which makes other people's code quick to read.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": ""
+    },
+    {
+     "front": "Why won't the program compile when you import a package you don't use?",
+     "back": "Unused imports and unused local variables are errors in Go, not warnings. `gopls` tidies imports when you save. To keep an import only for its side effects, write `import _ \"embed\"`.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": ""
+    },
+    {
+     "front": "Check whether the key `k` is in the map `m`",
+     "back": "The second value says whether it was there. Without it you can't tell a stored `0` from a missing key.",
+     "answers": "v, ok := m[k]\n_, ok := m[k]\nif v, ok := m[k]; ok {\nif _, ok := m[k]; ok {",
+     "check_mode": "match",
+     "level": 1,
+     "objective": ""
+    },
+    {
+     "front": "Return an error with context, keeping the original inside it",
+     "back": "`%w` wraps, so callers can still ask what it was. `%v` would only paste in its text.",
+     "answers": "return fmt.Errorf(\"open config: %w\", err)",
+     "check_mode": "match",
+     "level": 2,
+     "objective": ""
+    },
+    {
+     "front": "Pointer receiver or value receiver?",
+     "back": "`func (s *Server) Start()` works on the original, so it can change it, and nothing is copied. `func (p Point) Dist()` gets a copy. If any method needs a pointer, use pointers for all of them, to keep things consistent.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": ""
+    },
+    {
+     "front": "Build a static Linux binary, whatever machine you are on",
+     "back": "`GOOS` and `GOARCH` pick the target. `CGO_ENABLED=0` avoids linking to the C library, so the result runs in a `scratch` or distroless image.",
+     "answers": "CGO_ENABLED=0 GOOS=linux go build\nCGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build\nGOOS=linux CGO_ENABLED=0 go build\nCGO_ENABLED=0 GOOS=linux go build .",
+     "check_mode": "match",
+     "level": 2,
+     "objective": ""
+    },
+    {
+     "front": "When should you use `panic`?",
+     "back": "For bugs that should be impossible, or when the program can't start at all. Not for ordinary failures such as a missing file: return an error. A panic in any goroutine that isn't recovered takes down the whole program.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": ""
+    },
+    {
+     "front": "What does `select` do?",
+     "back": "Waits on several channel operations and does whichever is ready first. With `case <-ctx.Done():` it is how you add a timeout or cancel to anything.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": ""
+    },
+    {
+     "front": "How do you find data races?",
+     "back": "`go test -race ./...`. It watches memory as the tests run, and reports two goroutines touching the same data without a lock when at least one is writing. It only sees code that actually runs, so test the concurrent parts.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": ""
+    }
+   ]
+  },
+  {
+   "slug": "docker",
+   "name": "Docker",
+   "description": "Images, containers, networks and Compose, as you meet them when something is broken.",
+   "levels": [
+    "First containers",
+    "Docker Certified Associate",
+    "Harder and beyond"
+   ],
+   "fronts": [
+    "What is a container, really?",
+    "Run nginx in the background, with host port 8080 going to its port 80",
+    "Open a shell in the running container `web`",
+    "Follow the last 100 lines of the container `api`'s logs",
+    "A container exits as soon as it starts. How do you find out why?",
+    "What do exit codes 137, 143, 126 and 127 mean?",
+    "What happens to files written inside a container when it is removed?",
+    "How does `docker stop` work?",
+    "What is an image layer?",
+    "Why copy `requirements.txt` before the rest of the code?",
+    "What is a multi-stage build for?",
+    "`CMD` or `ENTRYPOINT`?",
+    "Why write `CMD [\"app\", \"--port\", \"80\"]` and not `CMD app --port 80`?",
+    "Build the image `app:1.0` from the Dockerfile here",
+    "What is the difference between `COPY` and `ADD`?",
+    "Why is deploying `:latest` a bad idea?",
+    "How do you get a secret into a build without leaving it in the image?",
+    "How do you make a container safer with little effort?",
+    "Volume or bind mount?",
+    "How do containers find each other by name?",
+    "The API container can't reach Postgres at `localhost:5432`. Why?",
+    "Do you need to publish a port for one container to reach another?",
+    "What is the difference between `EXPOSE 80` and `-p 80:80`?",
+    "You changed `POSTGRES_PASSWORD` and now the login fails. Why?",
+    "Start the Compose stack in the background, rebuilding images",
+    "Stop and remove the stack's containers, keeping its data",
+    "`depends_on` is set, but the API still starts before the database is ready. Why?",
+    "Where does Compose read `.env`, and what is it for?",
+    "What does `compose.override.yaml` do?",
+    "See what Docker is using the disk for",
+    "Show live CPU and memory use for each container",
+    "Print only the IP address of the container `web`",
+    "An image built on your laptop fails on the server with `exec format error`. Why?",
+    "What do containerd and runc do?",
+    "What is Docker Swarm, and what do you type to start one?",
+    "Scale the Swarm service `web` to 5 copies",
+    "In Swarm, what is the difference between a replicated and a global service?",
+    "How many of 5 Swarm managers can you lose?"
+   ],
+   "samples": [
+    {
+     "front": "What is a container, really?",
+     "back": "A normal Linux process with a restricted view. Namespaces limit what it can see (its own processes, network, files) and cgroups limit what it can use (CPU, memory). It shares the host's kernel, which is why it starts in milliseconds and why it is a weaker wall than a virtual machine.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "DCA: Installation and Configuration"
+    },
+    {
+     "front": "What happens to files written inside a container when it is removed?",
+     "back": "They go too. They were in its writable layer, which belongs to that one container. Stopping and starting keeps them; removing doesn't. Anything that matters goes in a volume.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "DCA: Storage and Volumes"
+    },
+    {
+     "front": "Volume or bind mount?",
+     "back": "A named volume is managed by Docker and suits data such as a database. A bind mount maps a folder of yours, which suits editing code during development. With a bind mount, the file owner's numeric id must make sense both inside and outside.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "DCA: Storage and Volumes"
+    },
+    {
+     "front": "A container exits as soon as it starts. How do you find out why?",
+     "back": "`docker ps -a` shows it and its exit code, and `docker logs NAME` shows what it said. If that isn't enough, start the same image with a shell instead: `docker run -it --entrypoint sh IMAGE`. A container lives exactly as long as its main process, so a server that puts itself in the background makes the container exit.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "Not in the exam spec"
+    },
+    {
+     "front": "`CMD` or `ENTRYPOINT`?",
+     "back": "`ENTRYPOINT` is the program; `CMD` is its default arguments, or the whole command if there is no entrypoint. Arguments after the image name in `docker run` replace `CMD` and are added to `ENTRYPOINT`.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "DCA: Image Creation, Management, and Registry"
+    },
+    {
+     "front": "The API container can't reach Postgres at `localhost:5432`. Why?",
+     "back": "Inside a container, `localhost` is that container. Use the service name, `db:5432`. To reach something on the host itself, use `host.docker.internal` (on Linux, add `--add-host=host.docker.internal:host-gateway`).",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "DCA: Networking"
+    },
+    {
+     "front": "What do exit codes 137, 143, 126 and 127 mean?",
+     "back": "- `137` = 128 + 9: killed with SIGKILL, often for running out of memory. `docker inspect` shows `OOMKilled`.\n- `143` = 128 + 15: stopped by SIGTERM, a normal stop.\n- `126`: the command was found but isn't executable.\n- `127`: command not found.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Not in the exam spec"
+    },
+    {
+     "front": "`depends_on` is set, but the API still starts before the database is ready. Why?",
+     "back": "By default it only waits for the container to start. Give the database a `healthcheck`, and use `condition: service_healthy`. The app should still retry: databases also restart later on.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Not in the exam spec"
+    },
+    {
+     "front": "What is Docker Swarm, and what do you type to start one?",
+     "back": "Docker's own orchestrator: several machines acting as one, running services with a set number of copies. `docker swarm init` makes this machine a manager and prints a `docker swarm join` command for the others. Few places choose it now, but it is the largest part of the DCA exam (25%).",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DCA: Orchestration"
+    }
+   ]
+  },
+  {
+   "slug": "kubernetes",
+   "name": "Kubernetes",
+   "description": "Running workloads on a real cluster: what each object is for, and what to check when it isn't working.",
+   "levels": [
+    "KCNA",
+    "CKA and CKAD",
+    "CKS: security"
+   ],
+   "fronts": [
+    "What does it mean that Kubernetes is declarative?",
+    "What are the control plane's main parts?",
+    "What happens after `kubectl apply -f deploy.yaml`?",
+    "What is a Pod?",
+    "If etcd is lost and there is no backup, what have you lost?",
+    "Deployment, StatefulSet or DaemonSet?",
+    "What are requests and limits?",
+    "What is the difference between liveness, readiness and startup probes?",
+    "Change the image of the Deployment `web`, container `app`, to `app:2.0`",
+    "Roll the Deployment `web` back to its previous version",
+    "Restart every pod of the Deployment `web`, with no downtime",
+    "What do `maxSurge` and `maxUnavailable` control?",
+    "Why do you need a Service in front of pods?",
+    "ClusterIP, NodePort or LoadBalancer?",
+    "What is a Service's full DNS name?",
+    "An Ingress exists but does nothing. What is missing?",
+    "What does a NetworkPolicy do, and what is the catch?",
+    "Is a Secret encrypted?",
+    "You changed a ConfigMap and the pods still use the old value. Why?",
+    "What are a PV, a PVC and a StorageClass?",
+    "What does ReadWriteOnce mean?",
+    "List the pods in every namespace",
+    "See why the pod `web-1` won't start",
+    "Show the logs from the crashed container before this one, in the pod `web-1`",
+    "A pod is stuck in `Pending`. What are the usual reasons?",
+    "What does `CrashLoopBackOff` mean?",
+    "`ImagePullBackOff`: what do you check?",
+    "A Service gives connection refused. How do you narrow it down?",
+    "Forward local port 8080 to port 80 of the Service `web`",
+    "Get a shell in the pod `web-1`",
+    "Show recent events, oldest first",
+    "What are the four RBAC objects?",
+    "Check whether the service account `ci` in the namespace `dev` can delete pods",
+    "Empty the node `n1` safely before maintenance",
+    "What is the difference between a taint and a node selector?",
+    "What does a PodDisruptionBudget protect against?",
+    "What does the HorizontalPodAutoscaler need to work?",
+    "What do the three Pod Security Standards allow?",
+    "Why set `automountServiceAccountToken: false`?",
+    "What does `seccompProfile: {type: RuntimeDefault}` do?",
+    "How do you stop unsigned or unknown images from running in a cluster?",
+    "What do Kubernetes audit logs tell you that pod logs don't?",
+    "What does kube-bench check?"
+   ],
+   "samples": [
+    {
+     "front": "What does it mean that Kubernetes is declarative?",
+     "back": "You store the state you want, and controllers keep comparing it with what exists and closing the gap. You don't say \"start a pod\"; you say \"there should be three\". Delete one and another appears, because the wanted number never changed.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "KCNA: Kubernetes Fundamentals"
+    },
+    {
+     "front": "Deployment, StatefulSet or DaemonSet?",
+     "back": "- **Deployment**: identical, replaceable pods. Web apps and APIs.\n- **StatefulSet**: stable names (`db-0`, `db-1`) and a disk each that follows them. Databases.\n- **DaemonSet**: one pod per node. Log collectors, node exporters.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "KCNA: Kubernetes Fundamentals"
+    },
+    {
+     "front": "List the pods in every namespace",
+     "back": "",
+     "answers": "kubectl get pods -A\nkubectl get pods --all-namespaces\nkubectl get po -A",
+     "check_mode": "match",
+     "level": 1,
+     "objective": "KCNA: Kubernetes Fundamentals"
+    },
+    {
+     "front": "What happens after `kubectl apply -f deploy.yaml`?",
+     "back": "The API server checks and stores the Deployment. The Deployment controller makes a ReplicaSet, and that makes Pods with no node. The scheduler gives each one a node, and that node's kubelet pulls the image and starts it. Each step only watches the API server; none calls the next.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "CKA: Cluster Architecture, Installation and Configuration"
+    },
+    {
+     "front": "What do `maxSurge` and `maxUnavailable` control?",
+     "back": "During a rolling update, how many extra pods may exist and how many may be missing. `maxUnavailable: 0` with `maxSurge: 1` never drops below full strength, but needs room for one more pod.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "CKAD: Application Deployment"
+    },
+    {
+     "front": "A Service gives connection refused. How do you narrow it down?",
+     "back": "1. `kubectl get endpointslices`: are there any addresses? None means the selector doesn't match, or no pod is ready.\n2. Compare the Service's `targetPort` with the port the app really listens on.\n3. `kubectl port-forward` straight to the pod, to test the app without the Service.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "CKA: Troubleshooting"
+    },
+    {
+     "front": "What does a NetworkPolicy do, and what is the catch?",
+     "back": "It limits which pods can talk to each other. With none, everything can reach everything. Once any policy selects a pod, only what the policies allow gets through. The catch: the network plugin has to support it; if it doesn't, the policy is accepted and quietly ignored.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "CKS: Cluster Setup"
+    },
+    {
+     "front": "What do the three Pod Security Standards allow?",
+     "back": "`privileged` allows everything. `baseline` blocks the known ways out, such as privileged containers and host networking. `restricted` also requires running as non-root, dropping all capabilities and a seccomp profile. You turn one on per namespace with a label: `pod-security.kubernetes.io/enforce: restricted`.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "CKS: Minimize Microservice Vulnerabilities"
+    },
+    {
+     "front": "How do you stop unsigned or unknown images from running in a cluster?",
+     "back": "Check at the door: an admission policy (Kyverno, Gatekeeper or a ValidatingAdmissionPolicy) can require images from your registry, by digest, and Kyverno can also verify a Cosign signature. Sign in CI, straight after the scan. Scanning alone only tells you about a problem; admission refuses it.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "CKS: Supply Chain Security"
+    }
+   ]
+  },
+  {
+   "slug": "gitops",
+   "name": "GitOps",
+   "description": "Letting git decide what runs, whichever tool you use: the principles, the patterns, and what real teams run into.",
+   "levels": [
+    "CGOA: the ideas",
+    "CGOA: patterns and tools",
+    "Running it for real"
+   ],
+   "fronts": [
+    "What are the four GitOps principles?",
+    "Desired state and actual state: which is where?",
+    "What is drift?",
+    "What does \"reconciliation\" mean?",
+    "What is a state store?",
+    "Your pipeline runs `kubectl apply` after every merge. Is that GitOps?",
+    "Why is pulling safer than pushing?",
+    "How do you roll back with GitOps?",
+    "Undo the last commit without rewriting history",
+    "Where does CI end and CD begin, in GitOps?",
+    "Infrastructure as code and GitOps: the same thing?",
+    "Argo CD or Flux?",
+    "One repository or two: app code and configuration?",
+    "Folders or branches for dev, staging and production?",
+    "What does progressive delivery add to a normal rolling update?",
+    "Helm or Kustomize for your manifests?",
+    "You can't put a Secret in git. What are the three usual answers?",
+    "Pull or event-driven: do you have to choose?",
+    "Can the agent run outside the cluster it looks after?",
+    "How does a new image tag get into git?",
+    "What are Flux's main objects?",
+    "Tell Flux to fetch git and apply the Kustomization `apps` right now",
+    "How do you hear about a failed deployment, if no pipeline goes red?",
+    "Why refer to an image by digest and not by tag, in a GitOps repository?",
+    "Turn `secret.yaml` into a SealedSecret in `sealed.yaml`",
+    "It is 3 a.m. and production is down. May you use `kubectl`?",
+    "A pull request changes one Helm value. How can a reviewer see what it really does?",
+    "The cluster is gone. What does GitOps give you back, and what not?",
+    "How do you promote a release from staging to production?",
+    "Who can deploy to production, once you use GitOps?",
+    "A bad commit is merged, and the agent deploys it everywhere within minutes. How do you limit that?",
+    "What is \"secret zero\"?"
+   ],
+   "samples": [
+    {
+     "front": "What are the four GitOps principles?",
+     "back": "1. **Declarative:** you describe the result you want, not the steps.\n2. **Versioned and immutable:** that description is stored with its whole history.\n3. **Pulled automatically:** software agents fetch it; nobody pushes it at them.\n4. **Continuously reconciled:** the agents keep comparing, and keep correcting.\n\nThey come from the OpenGitOps project. Git isn't in the list by name, only what git gives you.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CGOA: GitOps Principles"
+    },
+    {
+     "front": "What is a state store?",
+     "back": "Wherever the desired state is kept, with its versions. Usually a git repository, but an OCI registry or a bucket with versioning can do it too. It has to be immutable per version and keep its history.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CGOA: GitOps Terminology"
+    },
+    {
+     "front": "Undo the last commit without rewriting history",
+     "back": "`revert` makes a new commit that does the opposite. `reset` would remove the old one, which breaks everyone else's copy and the agent's record of what it deployed.",
+     "answers": "git revert HEAD\ngit revert --no-edit HEAD",
+     "check_mode": "match",
+     "level": 1,
+     "objective": "CGOA: GitOps Terminology"
+    },
+    {
+     "front": "One repository or two: app code and configuration?",
+     "back": "Usually two. With one, a changed replica count builds and tests the whole app again, and CI writing a new tag into the repository can set itself off in a loop. Two also lets you decide separately who may change code and who may change production.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "CGOA: GitOps Patterns"
+    },
+    {
+     "front": "You can't put a Secret in git. What are the three usual answers?",
+     "back": "- **Sealed Secrets:** encrypt it for one cluster, commit the result.\n- **SOPS:** encrypt the values in the file with a key from KMS or age.\n- **External Secrets:** commit only a reference; the value stays in a secret store.\n\nThe first two need nothing else running. The third makes changing a password one action in one place.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "Not in the exam spec"
+    },
+    {
+     "front": "What are Flux's main objects?",
+     "back": "A **source** says where to look: `GitRepository`, `OCIRepository` or `HelmRepository`. A **Kustomization** says which folder of it to apply, and how often. A **HelmRelease** installs a chart. Each has its own controller, and you install only the ones you need.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "CGOA: Tooling"
+    },
+    {
+     "front": "Turn `secret.yaml` into a SealedSecret in `sealed.yaml`",
+     "back": "`kubeseal` encrypts with the cluster's public certificate; only the controller in the cluster can undo it. Commit `sealed.yaml`, and never `secret.yaml`. Back up the controller's private key, or a new cluster can't read any of them.",
+     "answers": "kubeseal --format yaml < secret.yaml > sealed.yaml\nkubeseal -o yaml < secret.yaml > sealed.yaml\nkubeseal --format=yaml < secret.yaml > sealed.yaml\nkubeseal -f secret.yaml -w sealed.yaml\nkubeseal -f secret.yaml -w sealed.yaml --format yaml",
+     "check_mode": "match",
+     "level": 3,
+     "objective": "Not in the exam spec"
+    },
+    {
+     "front": "A pull request changes one Helm value. How can a reviewer see what it really does?",
+     "back": "Show the rendered YAML, not the value. CI can render both versions and post the difference on the pull request. The stricter form is the rendered manifests pattern: a branch holds the finished YAML, and that is what gets deployed.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "CGOA: GitOps Patterns"
+    },
+    {
+     "front": "Who can deploy to production, once you use GitOps?",
+     "back": "Whoever can merge to that branch. Your git permissions have become your production permissions. So protect the branch, ask for a review, use CODEOWNERS for the production folder, and look at who has admin rights on the repository.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "CGOA: GitOps Principles"
+    }
+   ]
+  },
+  {
+   "slug": "argo",
+   "name": "Argo",
+   "description": "The Argo family on Kubernetes: Argo CD, Rollouts, Workflows and Events, up to running them for a team.",
+   "levels": [
+    "Argo CD first",
+    "CAPA: the whole family",
+    "Running Argo for real"
+   ],
+   "fronts": [
+    "What are the four Argo projects, in one line each?",
+    "What is in an Argo CD `Application`?",
+    "Sync status and health status: what does each tell you?",
+    "Sync the Argo CD application `web` from the command line",
+    "See what a sync of `web` would change, without doing it",
+    "What do `automated`, `selfHeal` and `prune` each switch on?",
+    "You merged a minute ago and nothing has happened. Is Argo CD broken?",
+    "How do you run a database migration before the new version starts?",
+    "How does Argo CD know how to turn a folder into manifests?",
+    "List every application that Argo CD manages",
+    "What does Argo Rollouts replace?",
+    "What is Argo Workflows, and when is it the right tool?",
+    "What are sync waves for?",
+    "One app, twelve clusters. How do you avoid twelve copies of the `Application`?",
+    "What is an `AppProject` for?",
+    "What is \"app of apps\"?",
+    "Set the Argo CD application `web` to sync by itself",
+    "A canary of the rollout `web` is paused at 20%, and looks good. Let it continue",
+    "What do `AnalysisTemplate` and `AnalysisRun` do?",
+    "Canary or blue/green, in Argo Rollouts?",
+    "Your canary says 5%, and you have 4 pods and no traffic router. What really happens?",
+    "Steps or a DAG, in an Argo workflow?",
+    "How does one step of an Argo workflow hand something to the next?",
+    "`WorkflowTemplate`, `ClusterWorkflowTemplate`, `CronWorkflow`?",
+    "What do `entrypoint` and `templates` mean in a workflow's spec?",
+    "Submit `etl.yaml` to Argo Workflows and watch it run",
+    "How do you run the same step once for each of 50 files?",
+    "A step in a workflow fails now and then because of the network. What do you add?",
+    "Finished workflows are filling up the cluster. Which settings clean up what?",
+    "A workflow runs its container, and then fails with a \"forbidden\" error. What is missing?",
+    "What are the parts of Argo Events?",
+    "A new file in S3 should start a processing workflow. Which pieces do you need?",
+    "What if the Sensor is down when an event comes in?",
+    "`argocd app rollback` refuses to run. Why?",
+    "You delete an `Application`. What happens to what it deployed?",
+    "An autoscaler and Argo CD keep fighting over `replicas`. How do you stop it?",
+    "One Argo CD for all clusters, or one in each?",
+    "An application is OutOfSync again straight after every sync. What are the usual causes?",
+    "Argo CD manages itself. What do you do before upgrading it?",
+    "How should people log in to Argo CD?"
+   ],
+   "samples": [
+    {
+     "front": "What are the four Argo projects, in one line each?",
+     "back": "- **Argo CD** keeps a cluster equal to git.\n- **Argo Rollouts** releases a new version a little at a time.\n- **Argo Workflows** runs jobs made of several steps.\n- **Argo Events** starts things when something happens.\n\nThey work together, but each can be installed alone.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CAPA"
+    },
+    {
+     "front": "See what a sync of `web` would change, without doing it",
+     "back": "It compares the live objects with git, and exits with 1 when they differ, so a script can use it.",
+     "answers": "argocd app diff web",
+     "check_mode": "match",
+     "level": 1,
+     "objective": "CAPA: Argo CD"
+    },
+    {
+     "front": "How does Argo CD know how to turn a folder into manifests?",
+     "back": "It looks at what is there. A `Chart.yaml` means Helm, a `kustomization.yaml` means Kustomize, and otherwise it takes the plain YAML files. It renders Helm charts itself and applies the result, which is why `helm list` shows nothing.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CAPA: Argo CD"
+    },
+    {
+     "front": "What are sync waves for?",
+     "back": "Order within a sync. Each object can carry a number in `argocd.argoproj.io/sync-wave`; lower numbers go first, and each wave has to be healthy before the next begins. Namespaces and CRDs at -1, the things that use them at 0.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "CAPA: Argo CD"
+    },
+    {
+     "front": "A canary of the rollout `web` is paused at 20%, and looks good. Let it continue",
+     "back": "It moves on to the next step. `--full` skips the remaining ones. To go back instead, use `abort`.",
+     "answers": "kubectl argo rollouts promote web",
+     "check_mode": "match",
+     "level": 2,
+     "objective": "CAPA: Argo Rollouts"
+    },
+    {
+     "front": "What do `entrypoint` and `templates` mean in a workflow's spec?",
+     "back": "`templates` is the list of things the workflow can do: run a container, run a script, create an object, wait, or call other templates as `steps` or a `dag`. `entrypoint` names the one to start with. If the name matches none of them, the workflow is refused.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "CAPA: Argo Workflows"
+    },
+    {
+     "front": "Your canary says 5%, and you have 4 pods and no traffic router. What really happens?",
+     "back": "One pod of the new version, so far more than 5% of the traffic. Without a router, Rollouts can only shape traffic by counting pods. For a true 5% it has to control an ingress controller, a service mesh or the Gateway API.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "CAPA: Argo Rollouts"
+    },
+    {
+     "front": "What if the Sensor is down when an event comes in?",
+     "back": "That is what the EventBus is for. It sits between the two and, with a persistent one such as JetStream, holds the event until the Sensor is back. An event can then arrive twice, so what it triggers should cope with a repeat.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "CAPA: Argo Events"
+    },
+    {
+     "front": "One Argo CD for all clusters, or one in each?",
+     "back": "One central instance gives a single view and one place to upgrade, but it holds the keys to every cluster, and its failure stops all deployments. One in each keeps failures and credentials apart, at the price of many to look after. A common middle way is one for production and one for the rest.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Not in the exam spec"
+    }
+   ]
+  },
+  {
+   "slug": "terraform",
+   "name": "Terraform",
+   "description": "Infrastructure as code: state, plans, modules, and what to do when they disagree.",
+   "levels": [
+    "Associate (004)",
+    "Infrastructure Engineer Professional",
+    "Authoring and Operations Advanced"
+   ],
+   "fronts": [
+    "What does Terraform compare when it plans?",
+    "What is the state file for?",
+    "Prepare a new working folder",
+    "Preview changes and save the plan to `tfplan`",
+    "What do `+`, `-`, `~` and `-/+` mean in a plan?",
+    "Which commands belong in every pull request check?",
+    "What is `.terraform.lock.hcl`, and should you commit it?",
+    "What does the version constraint `~> 6.2` allow?",
+    "Variable, local or output?",
+    "`count` or `for_each`?",
+    "What is the difference between a `resource` and a `data` source?",
+    "When do you need `depends_on`?",
+    "What do the `lifecycle` settings do?",
+    "In what order do variable values win?",
+    "Does `sensitive = true` keep a password out of the state?",
+    "How do you write one block several times inside a resource?",
+    "Why keep state in S3 rather than on your laptop?",
+    "How does the S3 backend lock the state?",
+    "A crashed run left the state locked. What do you do?",
+    "List everything in the state",
+    "You renamed a resource in code, and the plan wants to destroy and recreate it. How do you avoid that?",
+    "How do you bring an existing bucket under Terraform?",
+    "How do you stop managing something without deleting it?",
+    "What is drift, and how do you find it?",
+    "The apply failed halfway. What state are you in?",
+    "What makes something a module?",
+    "How should you separate dev and production?",
+    "What are the risks of one huge state file?",
+    "How does one configuration use another's outputs?",
+    "Why shouldn't you use `-target` as a habit?",
+    "Force one server to be rebuilt on the next apply",
+    "How should GitHub Actions log in to AWS to run Terraform?",
+    "How can you test Terraform code?",
+    "Tear everything down",
+    "What is OpenTofu?",
+    "Why does a security group sometimes refuse to be deleted, hanging the destroy?"
+   ],
+   "samples": [
+    {
+     "front": "What does Terraform compare when it plans?",
+     "back": "Three things: your configuration (what you want), the state (what it made last time), and the real infrastructure, read during the refresh. The plan is the set of changes that brings the last in line with the first.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "Associate 3d: Generate and review a plan"
+    },
+    {
+     "front": "What does the version constraint `~> 6.2` allow?",
+     "back": "6.2 and any later 6.x, but not 7.0. Written `~> 6.2.0`, it allows only 6.2.x. The rule: only the last number given may go up.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "Associate 2a: Install and version providers"
+    },
+    {
+     "front": "How does the S3 backend lock the state?",
+     "back": "`use_lockfile = true` puts a small `.tflock` object next to the state, using S3's conditional writes. It replaced the older method, which needed a DynamoDB table and is now deprecated.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "Associate 6b: State locking"
+    },
+    {
+     "front": "Which commands belong in every pull request check?",
+     "back": "`terraform fmt -check`, `terraform validate`, a linter or scanner such as `tflint` or Checkov, and `terraform plan` with the result posted on the PR. `validate` checks the code alone; only `plan` compares it with the real account.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "Professional 4a: CI/CD pipelines"
+    },
+    {
+     "front": "How do you write one block several times inside a resource?",
+     "back": "A `dynamic` block, which loops over a collection, for example to make several `ingress` rules. Use it sparingly: ten written-out lines are often easier to read.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "Professional 1f: Advanced configurations"
+    },
+    {
+     "front": "How should you separate dev and production?",
+     "back": "Separate folders or repos, each with its own state, and ideally separate AWS accounts, all calling the same modules. A mistake in dev then can't reach production's state. CLI workspaces share one backend and set of credentials, so they suit short-lived copies, not production.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "Professional 3f: Multiple environments"
+    },
+    {
+     "front": "What do the `lifecycle` settings do?",
+     "back": "- `create_before_destroy`: make the replacement first.\n- `prevent_destroy`: a plan that would destroy it fails.\n- `ignore_changes`: leave these attributes alone, because something else (an autoscaler, say) changes them.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Advanced 2d: Meta-arguments"
+    },
+    {
+     "front": "How do you stop managing something without deleting it?",
+     "back": "A `removed` block with `lifecycle { destroy = false }`, or `terraform state rm ADDRESS`. Deleting the code alone makes Terraform destroy the real thing.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Advanced 1e: Manage state"
+    },
+    {
+     "front": "Why shouldn't you use `-target` as a habit?",
+     "back": "It applies part of the graph and ignores the rest, so state and code drift apart. It is for getting out of trouble. If you always need it, the state is too big.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Advanced 1b: terraform plan and its options"
+    }
+   ]
+  },
+  {
+   "slug": "prometheus",
+   "name": "Prometheus",
+   "description": "Metrics, PromQL and alerts: how to ask a running system what is wrong with it.",
+   "levels": [
+    "PCA: the ideas",
+    "PCA: working knowledge",
+    "PCA and beyond: the hard parts"
+   ],
+   "fronts": [
+    "Does Prometheus pull or push?",
+    "What identifies a time series?",
+    "What is high cardinality, and why does it hurt?",
+    "What are the four metric types?",
+    "What does `up == 0` tell you?",
+    "What do service discovery and relabelling do?",
+    "How long does Prometheus keep data?",
+    "Requests per second over the last 5 minutes, from the counter `http_requests_total`",
+    "Total requests per second for each `route`",
+    "The share of requests failing with a 5xx `status`",
+    "The 95th percentile latency, from the histogram `http_request_duration_seconds`",
+    "`rate`, `irate` or `increase`?",
+    "Why should a `rate` window be at least four times the scrape interval?",
+    "What is the difference between an instant vector and a range vector?",
+    "The 5 pods using the most memory, by `container_memory_working_set_bytes`",
+    "Will the disk fill up within 4 hours, going by the last 6 hours of `node_filesystem_avail_bytes`?",
+    "How do you alert on a metric that has disappeared?",
+    "Why does dividing two metrics sometimes return nothing?",
+    "What are RED and USE?",
+    "What is an exporter?",
+    "node_exporter, cAdvisor and kube-state-metrics: who tells you what?",
+    "How should you name a metric?",
+    "What is a ServiceMonitor?",
+    "What does `for: 10m` do in an alert rule?",
+    "Who does what: Prometheus or Alertmanager?",
+    "What is the difference between a silence and an inhibition?",
+    "What makes an alert worth waking someone up for?",
+    "What is an error budget?",
+    "What are recording rules for?",
+    "Check the rules file `alerts.yml` before loading it",
+    "Prometheus keeps getting OOMKilled. Where do you look?",
+    "How do you make Prometheus highly available?",
+    "When is Prometheus the wrong tool?"
+   ],
+   "samples": [
+    {
+     "front": "Does Prometheus pull or push?",
+     "back": "It pulls. Every so often (15 to 60 seconds, commonly) it fetches `/metrics` from each target. So it knows straight away when a target is gone, and you can look at the same page in a browser. Jobs too short to be scraped use the Pushgateway.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "PCA: Observability Concepts"
+    },
+    {
+     "front": "How long does Prometheus keep data?",
+     "back": "15 days by default, on its own disk (`--storage.tsdb.retention.time`). For longer, or for many clusters in one place, send it on with `remote_write` to something like Mimir, Thanos or VictoriaMetrics.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "PCA: Prometheus Fundamentals"
+    },
+    {
+     "front": "What is an exporter?",
+     "back": "A small program that turns something else's figures into the Prometheus format: `node_exporter` for Linux, `postgres_exporter` for Postgres. `blackbox_exporter` tests from outside: does this URL answer, and when does the certificate expire?",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "PCA: Instrumentation and Exporters"
+    },
+    {
+     "front": "What is high cardinality, and why does it hurt?",
+     "back": "Too many different label values, and so too many series. A `user_id` label with 100,000 users makes 100,000 series per metric, each taking memory. Label by things with few values: the route **template**, not the URL.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "PCA: Prometheus Fundamentals"
+    },
+    {
+     "front": "The 95th percentile latency, from the histogram `http_request_duration_seconds`",
+     "back": "Keep the `le` label (the bucket's upper edge) when you sum, or there is nothing left to work with. The answer is an estimate, as good as your buckets.",
+     "answers": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))\nhistogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))",
+     "check_mode": "match",
+     "level": 2,
+     "objective": "PCA: PromQL"
+    },
+    {
+     "front": "What is the difference between a silence and an inhibition?",
+     "back": "A silence is made by a person, for a set time: \"ignore this during tonight's upgrade\". An inhibition is a standing rule: if the whole cluster is down, don't also page about each service in it.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "PCA: Alerting & Dashboarding"
+    },
+    {
+     "front": "Why should a `rate` window be at least four times the scrape interval?",
+     "back": "`rate` needs two points at the very least. With a 30s scrape and `[1m]`, one missed scrape leaves a gap. Grafana's `$__rate_interval` works out a safe window for you.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "PCA: PromQL"
+    },
+    {
+     "front": "How do you alert on a metric that has disappeared?",
+     "back": "`absent(up{job=\"api\"})` gives 1 when nothing matches. An ordinary expression over a missing series gives nothing at all, so the alert stays silent just when you need it.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "PCA: PromQL"
+    },
+    {
+     "front": "What is a ServiceMonitor?",
+     "back": "An object from the Prometheus Operator that says \"scrape the Services with these labels, on this port\". If nothing is scraped, check that its own labels match the Prometheus's `serviceMonitorSelector`, and that it names the Service's port correctly.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Not in the exam spec"
+    }
+   ]
+  },
+  {
+   "slug": "aws-identity",
+   "name": "AWS 1: Identity, security and cost",
+   "description": "Accounts, IAM, keys and the bill: who can do what, and what it will cost you.",
+   "levels": [
+    "Cloud Practitioner",
+    "Solutions Architect and CloudOps, Associate",
+    "DevOps Engineer, Professional"
+   ],
+   "fronts": [
+    "Who is responsible for what on AWS?",
+    "Why use several AWS accounts instead of one?",
+    "What should you do with a new account's root user?",
+    "What is a Region, and what is an Availability Zone?",
+    "Which AWS services are global?",
+    "What are users, groups, roles and policies?",
+    "In what order does IAM decide?",
+    "What two policies does a role have?",
+    "See which identity your commands are running as",
+    "How should code on EC2, Lambda or EKS get its credentials?",
+    "What is the difference between an identity policy and a resource policy?",
+    "How do you write a least-privilege policy without guessing?",
+    "What does `iam:PassRole` control, and why is it dangerous?",
+    "What is IMDSv2, and why insist on it?",
+    "Service control policy or permissions boundary?",
+    "What is an external ID for, when another company assumes your role?",
+    "What does KMS do?",
+    "You can read the bucket but still get AccessDenied on an object. What else could it be?",
+    "Secrets Manager or SSM Parameter Store?",
+    "An access key has been pushed to a public GitHub repo. What do you do, in order?",
+    "What does CloudTrail record?",
+    "GuardDuty, Security Hub, Inspector, Config: one line each?",
+    "A security group is opened to the world. How do you have it closed again without a person?",
+    "What is the first thing to set up in a new account, before building anything?",
+    "Which small things quietly cost money in a lab?",
+    "On-Demand, Savings Plan, Reserved or Spot?",
+    "Where does data transfer cost money?",
+    "How do you find out what is costing the most?",
+    "List every resource you tagged `Project=lab`, in one command"
+   ],
+   "samples": [
+    {
+     "front": "Who is responsible for what on AWS?",
+     "back": "AWS secures the cloud: buildings, hardware, the hypervisor. You secure what you put in it: your data, IAM, network rules, and the operating system on EC2. The more managed the service, the less is yours: with Lambda you don't patch anything, but your code and its permissions are still on you.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Security and Compliance"
+    },
+    {
+     "front": "Which AWS services are global?",
+     "back": "IAM, Route 53, CloudFront and Organizations are the main ones. Nearly everything else lives in one Region, so an \"empty\" console often just means you are looking at the wrong Region.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Cloud Technology and Services"
+    },
+    {
+     "front": "GuardDuty, Security Hub, Inspector, Config: one line each?",
+     "back": "- **GuardDuty**: spots suspicious behaviour in your logs.\n- **Inspector**: scans EC2, images and Lambda for known vulnerabilities.\n- **Config**: records settings over time and checks them against rules.\n- **Security Hub**: gathers the findings in one place.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Security and Compliance"
+    },
+    {
+     "front": "Why use several AWS accounts instead of one?",
+     "back": "An account is the strongest wall AWS has. A mistake or a break-in in dev can't reach production, limits are separate, and so is the bill. AWS Organizations groups them, and IAM Identity Center gives people one login for all.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "SAA-C03: Design Secure Architectures"
+    },
+    {
+     "front": "How should code on EC2, Lambda or EKS get its credentials?",
+     "back": "From a role: an instance profile on EC2, the execution role in Lambda, and EKS Pod Identity or IRSA in EKS. The SDK finds them on its own, and they change by themselves. Never put access keys in the code or the image.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "SAA-C03: Design Secure Architectures"
+    },
+    {
+     "front": "You can read the bucket but still get AccessDenied on an object. What else could it be?",
+     "back": "The key. If the object is encrypted with a customer-managed KMS key, you need `kms:Decrypt` on that key too, and its key policy must allow it.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "SOA-C03: Security and Compliance"
+    },
+    {
+     "front": "How do you write a least-privilege policy without guessing?",
+     "back": "Start small, run the thing, and add what the AccessDenied messages name. IAM Access Analyzer can write a policy from what CloudTrail saw being used. Narrow the `Resource` as well as the `Action`.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DOP-C02: Security and Compliance"
+    },
+    {
+     "front": "Service control policy or permissions boundary?",
+     "back": "An SCP limits a whole account, or a group of them, from AWS Organizations: even its administrators can't go past it. A permissions boundary limits one user or role, so you can let a team create roles without letting them make one stronger than themselves. Neither grants anything; they only cap what other policies grant.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DOP-C02: Security and Compliance"
+    },
+    {
+     "front": "An access key has been pushed to a public GitHub repo. What do you do, in order?",
+     "back": "1. Deactivate the key now, before anything else.\n2. Look in CloudTrail for what it did, in **every** Region.\n3. Remove anything it created, then delete the key.\n4. Clean the git history last. Rewriting history first wastes the minutes that matter: bots find keys within minutes.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DOP-C02: Incident and Event Response"
+    }
+   ]
+  },
+  {
+   "slug": "aws-network-compute",
+   "name": "AWS 2: Networking and compute",
+   "description": "VPCs, EC2, load balancers, containers and Lambda: where things run, and how traffic gets to them.",
+   "levels": [
+    "Cloud Practitioner",
+    "Solutions Architect and CloudOps, Associate",
+    "DevOps Engineer, Professional"
+   ],
+   "fronts": [
+    "What makes a subnet public?",
+    "How does something in a private subnet reach the internet?",
+    "Is a subnet spread over Availability Zones?",
+    "How many usable addresses are there in a /24 subnet on AWS?",
+    "Security group or network ACL?",
+    "Why let one security group refer to another, instead of an IP range?",
+    "How can private instances reach S3 without a NAT gateway?",
+    "VPC peering or Transit Gateway?",
+    "A connection to an instance times out. What do you check?",
+    "What do VPC Flow Logs show?",
+    "What does the name `m7g.large` tell you?",
+    "Your `t3` instance was fast and is now slow. Why?",
+    "How should you get a shell on an instance with no SSH port open?",
+    "What is user data?",
+    "What happens to an instance's data when you stop it? And when you terminate it?",
+    "What does an Auto Scaling group give you, even with a size of one?",
+    "How do you roll a new AMI out to an Auto Scaling group without downtime?",
+    "What is an Auto Scaling lifecycle hook for?",
+    "ALB or NLB?",
+    "The load balancer returns 502, 503 or 504. What does each suggest?",
+    "Targets are `unhealthy` but the app works from your laptop. What do you check?",
+    "What is a Route 53 alias record?",
+    "ECS or EKS?",
+    "What is Fargate?",
+    "What does AWS look after in EKS, and what do you?",
+    "Point `kubectl` at the EKS cluster `lab` in `eu-west-2`",
+    "How does a pod in EKS get an IP address, and what goes wrong?",
+    "What are Lambda's main limits?",
+    "What is a cold start?",
+    "Blue/green or canary, on Lambda or ECS?"
+   ],
+   "samples": [
+    {
+     "front": "What makes a subnet public?",
+     "back": "Its route table sends `0.0.0.0/0` to an internet gateway. That is all; \"public\" isn't a setting. An instance in it also needs a public IP to be reached.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Cloud Technology and Services"
+    },
+    {
+     "front": "Security group or network ACL?",
+     "back": "- **Security group**: on the instance's network interface, **stateful** (replies are allowed automatically), only has allow rules.\n- **Network ACL**: on the subnet, **stateless** (you must allow the replies too), has allow and deny rules, read in number order.\n\nDo the real work in security groups.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Security and Compliance"
+    },
+    {
+     "front": "ECS or EKS?",
+     "back": "ECS is AWS's own scheduler: simpler, nothing to pay for the control plane, tied to AWS. EKS is managed Kubernetes: more to learn, an hourly charge per cluster, but standard tools and skills that move with you. Either can run on EC2 or Fargate.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Cloud Technology and Services"
+    },
+    {
+     "front": "How does something in a private subnet reach the internet?",
+     "back": "Through a NAT gateway that sits in a **public** subnet, with the private route table sending `0.0.0.0/0` to it. Connections go out only. It is charged by the hour and by the gigabyte.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "SAA-C03: Design Secure Architectures"
+    },
+    {
+     "front": "A connection to an instance times out. What do you check?",
+     "back": "A timeout means packets are being dropped, so, in order: the security group's inbound rule, the route table, whether there is a public IP, the network ACL in both directions, and then a firewall on the host. \"Connection refused\" is different: you got there, and nothing is listening.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "SOA-C03: Networking and Content Delivery"
+    },
+    {
+     "front": "What does an Auto Scaling group give you, even with a size of one?",
+     "back": "Self-repair. If the instance fails its health check or its AZ goes down, a new one is launched from the launch template. Use ELB health checks as well as EC2's, or an instance that is running but has a dead app stays in service.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "SAA-C03: Design Resilient Architectures"
+    },
+    {
+     "front": "How do you roll a new AMI out to an Auto Scaling group without downtime?",
+     "back": "Make a new launch template version, then start an instance refresh. It replaces instances in batches, waits for each to be healthy, and keeps the share you set (say 90%) in service. Checkpoints let it pause part-way, and it can roll back on a CloudWatch alarm.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DOP-C02: SDLC Automation"
+    },
+    {
+     "front": "The load balancer returns 502, 503 or 504. What does each suggest?",
+     "back": "- `502`: the target answered badly or closed the connection. The app crashed, or its keep-alive is shorter than the load balancer's.\n- `503`: no healthy targets.\n- `504`: the target took too long.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DOP-C02: Incident and Event Response"
+    },
+    {
+     "front": "How does a pod in EKS get an IP address, and what goes wrong?",
+     "back": "By default the VPC CNI gives every pod a real address from your subnet. Small subnets run out, and pods stick in `ContainerCreating`. Use bigger subnets, a secondary range, or prefix delegation. Small instance types also limit the number of pods.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "Not in the exam spec"
+    }
+   ]
+  },
+  {
+   "slug": "aws-storage-operations",
+   "name": "AWS 3: Storage, data and operations",
+   "description": "S3, EBS, databases, monitoring, messaging and recovery: keeping data safe and knowing when it isn't.",
+   "levels": [
+    "Cloud Practitioner",
+    "Solutions Architect and CloudOps, Associate",
+    "DevOps Engineer, Professional"
+   ],
+   "fronts": [
+    "Is S3 a file system?",
+    "What does S3's \"11 nines\" promise, and what doesn't it?",
+    "What happens when you delete an object in a versioned bucket?",
+    "How do you make sure a bucket is never public?",
+    "What is a presigned URL?",
+    "Copy the folder `site` to the bucket `my-bucket`, sending only what changed",
+    "Which S3 storage class for which data?",
+    "Why does a rule for `arn:aws:s3:::my-bucket` not let you read its objects?",
+    "EBS, EFS or instance store?",
+    "How do you move an EBS volume to another AZ?",
+    "Why is `gp3` usually better than `gp2`?",
+    "You enlarged an EBS volume, but the server still shows the old size. Why?",
+    "RDS Multi-AZ or a read replica?",
+    "What does RDS look after, and what is still yours?",
+    "How do you restore an RDS database to 10 minutes ago?",
+    "When does DynamoDB fit, and when doesn't it?",
+    "What is ElastiCache for?",
+    "What does CloudWatch not collect from EC2 by default?",
+    "Follow the CloudWatch log group `/aws/lambda/api` live",
+    "What should you change on every new log group?",
+    "CloudWatch, CloudTrail or Config: which answers which question?",
+    "What is EventBridge used for?",
+    "How do you make one alert out of five alarms that always fire together?",
+    "SQS or SNS?",
+    "What is the visibility timeout in SQS?",
+    "What is a dead-letter queue?",
+    "Why must a queue consumer be idempotent?",
+    "What do RTO and RPO mean?",
+    "Put the four disaster recovery strategies in order, cheapest first",
+    "What makes a backup trustworthy?",
+    "What are the pillars of the Well-Architected Framework?",
+    "CloudFormation, CDK or Terraform?",
+    "Someone changed a CloudFormation resource by hand. How do you find out what?"
+   ],
+   "samples": [
+    {
+     "front": "Is S3 a file system?",
+     "back": "No. It stores whole objects under keys, and folders are only a naming habit with `/`. You can't append to an ordinary object or edit part of one; you replace it. Reads after a write are strongly consistent.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Cloud Technology and Services"
+    },
+    {
+     "front": "Which S3 storage class for which data?",
+     "back": "- **Standard**: used often.\n- **Intelligent-Tiering**: you don't know. It moves objects for you.\n- **Standard-IA**: rarely read, but needed at once. There is a fee to read.\n- **Glacier** classes: archives. Deep Archive takes hours to restore.\n\nColder classes have minimum storage times, so don't use them for files you soon delete.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Cloud Technology and Services"
+    },
+    {
+     "front": "What is ElastiCache for?",
+     "back": "Keeping answers in memory (Valkey, Redis or Memcached) so the database isn't asked the same thing repeatedly. The difficult part is knowing when to throw an answer away. The app must still work, more slowly, when the cache is empty.",
+     "answers": "",
+     "check_mode": "",
+     "level": 1,
+     "objective": "CLF-C02: Cloud Technology and Services"
+    },
+    {
+     "front": "What happens when you delete an object in a versioned bucket?",
+     "back": "It gets a delete marker and disappears from view; the old versions remain, and you still pay for them. Remove the marker to get it back. Add a lifecycle rule to expire old versions.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "SOA-C03: Reliability and Business Continuity"
+    },
+    {
+     "front": "Why is `gp3` usually better than `gp2`?",
+     "back": "`gp3` gives you 3,000 IOPS whatever its size, costs less per gigabyte, and lets you buy speed separately from space. With `gp2`, speed depended on size, so people paid for big empty disks.",
+     "answers": "",
+     "check_mode": "",
+     "level": 2,
+     "objective": "SAA-C03: Design Cost-Optimized Architectures"
+    },
+    {
+     "front": "Follow the CloudWatch log group `/aws/lambda/api` live",
+     "back": "",
+     "answers": "aws logs tail /aws/lambda/api --follow\naws logs tail --follow /aws/lambda/api",
+     "check_mode": "match",
+     "level": 2,
+     "objective": "SOA-C03: Monitoring, Logging and Performance"
+    },
+    {
+     "front": "What is EventBridge used for?",
+     "back": "Reacting to events and running things on a schedule. \"An instance changed state\" or \"every night at 2\" can start a Lambda, a queue or a workflow. EventBridge Scheduler is the modern replacement for a cron box.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DOP-C02: Incident and Event Response"
+    },
+    {
+     "front": "Why must a queue consumer be idempotent?",
+     "back": "Standard queues deliver **at least** once, so the same message can arrive twice, and in a different order. Doing the work twice must be harmless, for example by recording each message's ID when it is done.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DOP-C02: Resilient Cloud Solutions"
+    },
+    {
+     "front": "CloudFormation, CDK or Terraform?",
+     "back": "CloudFormation is AWS's own: YAML or JSON, state kept by AWS, rolls back when a change fails. CDK writes CloudFormation from TypeScript or Python. Terraform works across many providers, keeps its own state, and doesn't roll back.",
+     "answers": "",
+     "check_mode": "",
+     "level": 3,
+     "objective": "DOP-C02: Configuration Management and IaC"
+    }
+   ]
+  }
+ ],
+ "drills": [
+  {
+   "front": "Count the `ERROR` lines in `app.log`",
+   "back": "`-c` counts matching lines, so there is no need to pipe into `wc -l`.",
+   "answers": "grep -c ERROR app.log\ngrep ERROR app.log | wc -l",
+   "check_mode": "run",
+   "level": 1,
+   "objective": "Linux Essentials 013.2: Redirections and String Processing"
+  },
+  {
+   "front": "Print `config.json`'s `database.host` value, without quotes",
+   "back": "`-r` means raw: a string comes out without its quotes, ready to use in a script.",
+   "answers": "jq -r .database.host config.json\njq -r '.database.host' config.json",
+   "check_mode": "run",
+   "level": 3,
+   "objective": "Not in the exam spec"
+  },
+  {
+   "front": "Count the requests per client address in `access.log`, busiest first",
+   "back": "The classic pipeline for \"who is hammering this server?\": pull out the field, sort, count, then sort by the count (`-n` numeric, `-r` reversed).",
+   "answers": "awk '{print $1}' access.log | sort | uniq -c | sort -rn\ncut -d' ' -f1 access.log | sort | uniq -c | sort -rn",
+   "check_mode": "run",
+   "level": 2,
+   "objective": "LPIC-1 103.2: Process text streams using filters"
+  }
+ ]
+}

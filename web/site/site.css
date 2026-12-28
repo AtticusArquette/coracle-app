@@ -1,0 +1,91 @@
+/* The public pages. Colours, buttons and panels come from the app's styles.css. */
+html { scroll-behavior: smooth; }
+.site { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.site-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+.site-name { color: var(--ink); font: 700 1.5rem var(--display); text-decoration: none; }
+.site-links { display: flex; align-items: center; gap: 22px; }
+.site-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-family: var(--display); font-weight: 500; text-decoration: none; }
+.site-links a:not(.btn):hover { color: var(--ink); }
+.site main > section { margin-top: 76px; }
+.site main > .hero { margin-top: 28px; }
+.site h2 { margin: 0 0 14px; font-size: 1.7rem; }
+.site .row { gap: 12px 20px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 48px; }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.08; }
+.hero h1 span { display: block; color: var(--amber); }
+.site .lede { margin: 18px 0 24px; max-width: 56ch; font-size: 1.2rem; }
+.hero .muted, .deck-head .muted { margin-top: 18px; }
+
+.drill .boat { width: 150px; margin: 0 0 -11px 30px; position: relative; }
+.drill .hud-in { min-height: 330px; display: flex; flex-direction: column; gap: 14px; }
+.drill .hud-in > .muted { margin: 0; }
+.drill .term-screen { min-height: 110px; max-height: 220px; }
+.drill .hud-in > .row { margin-top: auto; }
+
+.drill .after p, .drill .front p { margin: 0; }
+.drill .accepted { margin-top: 0; }
+
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.three h3 { font-size: 1.15rem; color: var(--cyan); }
+
+.deck-links { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.deck-links a { display: flex; align-items: center; gap: 16px; height: 100%; min-height: 104px; padding: 12px 16px; border-radius: 8px; background: var(--panel); color: var(--ink); text-decoration: none; transition: background 0.15s; }
+.deck-links a:hover { background: var(--raised); }
+.deck-links span { display: grid; gap: 2px; min-width: 0; }
+.deck-links strong { font: 600 1.12rem/1.25 var(--display); }
+
+.watch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 48px; }
+.video { position: relative; display: block; }
+.video img, .watch iframe { display: block; width: 100%; height: auto; border: 0; border-radius: 10px; }
+
+.watch iframe { aspect-ratio: 16 / 9; }
+
+.site .with-sprite { align-items: center; gap: 40px; }
+#help .hud-in { padding: 30px 34px; }
+#help li { margin: 6px 0; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: 48px; }
+.about ul { list-style: none; margin: 0; padding: 0; }
+.about li { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--raised); }
+.about li p { margin: 0; }
+
+.deck-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; margin: 14px 0 56px; }
+.deck-head h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.12; }
+.site main > h2 { margin-top: 56px; }
+.site main > .cards, .site main > section > .cards { max-width: 78ch; }
+.site main > .deck-head ~ section { margin-top: 28px; }
+.site .cards { margin: 6px 0 0; }
+.site .cards summary { justify-content: flex-start; gap: 12px; }
+.site .cards summary::before { content: "+"; flex: none; width: 1ch; color: var(--cyan); font-family: var(--mono); }
+.site .cards [open] summary::before { content: "-"; }
+.site .cards .answer { padding-left: calc(1ch + 16px); }
+.fronts { columns: 2; column-gap: 48px; padding-left: 1.2rem; }
+.fronts li { margin: 0 0 9px; break-inside: avoid; }
+.more a { display: inline-flex; align-items: center; min-height: 36px; }
+
+.missing { text-align: center; padding: 60px 0; }
+.missing .boat { margin: 0 auto 16px; }
+.site footer { margin-top: 84px; }
+.small-print { max-width: 62ch; margin: 18px auto 0; text-align: center; font-size: 0.9rem; }
+
+@media (max-width: 860px) {
+  .hero, .watch, .about { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .three { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .deck-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site main > section { margin-top: 58px; }
+}
+@media (max-width: 560px) {
+  .site { padding: 0 16px; }
+  .site-links { gap: 14px; }
+  .site-links a[href$="#decks"], .site-links a[href$="#about"] { display: none; }
+  .about li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 14px; }
+  .deck-links { gap: 10px; }
+  .deck-links a { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .deck-links .sprite { width: 64px; height: auto; }
+  .deck-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 40px; }
+  .deck-head > .sprite, #help .sprite { display: none; }
+  #help .hud-in { padding: 22px; }
+  .fronts { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

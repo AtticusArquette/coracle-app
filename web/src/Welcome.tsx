@@ -1,11 +1,12 @@
 // The first-run walkthrough: choose decks, choose a pace, learn the four grades, start.
+// `pick` is the deck whose public page you came from: only that one is ticked.
 import { useEffect, useState } from "react";
 import { api, type LibraryDeck, type User } from "./api";
 import { Boat, Button, ChargeBar, GradeOrbs, Panel } from "./hud";
 
 const EXAMPLE = { 1: 1, 2: 6, 3: 10, 4: 11520 };
 
-export function Welcome({ onDone }: { onDone: (u: User, start: boolean) => void }) {
+export function Welcome({ guest, pick, onDone }: { guest: boolean; pick: string | null; onDone: (u: User, start: boolean) => void }) {
   const [step, setStep] = useState(0);
   const [library, setLibrary] = useState<LibraryDeck[]>([]);
   const [chosen, setChosen] = useState<Set<string>>(new Set());
@@ -19,11 +20,12 @@ export function Welcome({ onDone }: { onDone: (u: User, start: boolean) => void 
       (all) => {
         const l = all.filter((d) => !d.locked); // the treasure map is for the Library to show
         setLibrary(l);
-        setChosen(new Set(l.map((d) => d.slug)));
+        const slugs = l.map((d) => d.slug);
+        setChosen(new Set(pick && slugs.includes(pick) ? [pick] : slugs));
       },
       (e: Error) => setError(e.message),
     );
-  }, []);
+  }, []); // once: changing your mind is what the ticks are for
 
   const cards = library.filter((d) => chosen.has(d.slug)).reduce((sum, d) => sum + d.card_count, 0);
 
@@ -129,8 +131,8 @@ export function Welcome({ onDone }: { onDone: (u: User, start: boolean) => void 
             {adding ? `Loading ${adding}…` : step < 2 ? "Next" : "Cast off"}
           </Button>
           {step === 0 && (
-            <Button className="quiet" onClick={() => finish(false)}>
-              Skip, start empty
+            <Button className="quiet" disabled={adding !== "" || (guest && library.length === 0)} onClick={() => finish(guest)}>
+              {guest ? "Skip, load every deck" : "Skip, start empty"}
             </Button>
           )}
         </div>

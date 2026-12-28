@@ -3,6 +3,7 @@ import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from "re
 import { Button, Panel } from "./hud";
 import { toneOf } from "./levels.ts";
 import type { Job, Section } from "./practice/jobs.ts";
+import { finishedJobs, saveJobs } from "./progress.ts";
 import type { Shell } from "./sandbox.ts";
 import { Sprite } from "./Sprites";
 
@@ -11,7 +12,6 @@ type Line = { kind: "in" | "out" | "err" | "note"; text: string; at?: string };
 const Plain = ({ text }: { text: string }) => <>{text.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}</>;
 
 const MAX_LINES = 500;
-const DONE_KEY = "coracle.jobs";
 const TABS = [
   ["bash", "General Bash"],
   ["docker", "Docker"],
@@ -20,20 +20,13 @@ const TABS = [
   ["aws", "AWS"],
 ] as const;
 
-function finishedJobs(): string[] {
-  try {
-    return JSON.parse(localStorage.getItem(DONE_KEY) ?? "[]") as string[];
-  } catch {
-    return [];
-  }
-}
-
-export function Terminal({ go, tab }: { go: (to: string) => void; tab: string }) {
+/** `guest` is someone who skipped login. */
+export function Terminal({ go, tab, guest = false }: { go: (to: string) => void; tab: string; guest?: boolean }) {
   const [section, setSection] = useState<Section | null>(null);
   const [job, setJob] = useState<Job | null>(null);
   const [step, setStep] = useState(0);
   const [hint, setHint] = useState(false);
-  const [finished, setFinished] = useState(finishedJobs);
+  const [finished, setFinished] = useState(() => finishedJobs(guest));
   const [lines, setLines] = useState<Line[]>([]);
   const [value, setValue] = useState("");
   const [cwd, setCwd] = useState("~");
@@ -91,11 +84,7 @@ export function Terminal({ go, tab }: { go: (to: string) => void; tab: string })
       if (last && section) {
         const all = [...new Set([...finished, `${section.id}/${job.id}`])];
         setFinished(all);
-        try {
-          localStorage.setItem(DONE_KEY, JSON.stringify(all));
-        } catch {
-          /* storage unavailable: the tick lasts until the page closes */
-        }
+        saveJobs(guest, all);
       }
     }
     setLines((old) => [...old, ...added].slice(-MAX_LINES));
@@ -147,7 +136,7 @@ export function Terminal({ go, tab }: { go: (to: string) => void; tab: string })
           </p>
         </div>
         <div className="row">
-          <Button onClick={() => go("/study?practice=typed")}>10 typing drills</Button>
+          {!guest && <Button onClick={() => go("/study?practice=typed")}>10 typing drills</Button>}
           <Button onClick={() => void connect(job)}>Start again</Button>
         </div>
       </div>

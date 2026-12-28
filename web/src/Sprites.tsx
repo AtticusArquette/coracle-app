@@ -382,7 +382,7 @@ export function Sprite({ slug, size = 96, still = false, className = "" }: { slu
   const crew = CREW[slug];
   if (!crew) return null;
   return (
-    <svg className={`sprite ${still ? "still" : ""} ${className}`} width={size} height={(size * 100) / 120} viewBox="0 0 120 100" role="img" aria-label={crew.name}>
+    <svg className={`sprite crew-${slug} ${still ? "still" : ""} ${className}`} width={size} height={(size * 100) / 120} viewBox="0 0 120 100" role="img" aria-label={crew.name}>
       {crew.art}
     </svg>
   );
@@ -482,7 +482,7 @@ export function Reef() {
       <path d="M0 96 Q130 78 270 92 T560 88 T820 94 T1000 84 V110 H0Z" fill="#1c2d63" />
       <g fill="none" strokeLinecap="round" strokeWidth="9" stroke="#2f7d53">
         {[40, 66, 330, 610, 636, 940].map((x, i) => (
-          <path key={x} className="s-kelp" style={{ animationDelay: `${i * -0.7}s` }} d={`M${x} 100 c-10 -18 10 -28 0 -46 c-6 -12 4 -20 0 -${26 + (i % 3) * 9}`} />
+          <path key={x} className={`s-kelp k${i}`} d={`M${x} 100 c-10 -18 10 -28 0 -46 c-6 -12 4 -20 0 -${26 + (i % 3) * 9}`} />
         ))}
       </g>
       <g fill="none" strokeLinecap="round" strokeWidth="8" stroke="#ff7d6e">

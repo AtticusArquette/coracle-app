@@ -64,8 +64,9 @@ def check_can_add_cards(session: Session, user: User, deck: Deck, adding: int = 
     settings = get_settings()
     if settings.public:
         mine = select(func.count()).select_from(Card).join(Deck).where(Deck.owner_id == user.id)
-        if session.exec(mine).one() + adding > settings.max_cards_each:
-            raise _server_limit("cards", settings.max_cards_each)
+        most = settings.max_cards_guest if user.guest else settings.max_cards_each
+        if session.exec(mine).one() + adding > most:
+            raise _server_limit("cards", most)
     limit = max_cards_per_deck(user)
     if limit is None:
         return

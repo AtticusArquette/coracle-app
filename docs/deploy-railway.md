@@ -14,7 +14,7 @@ browser --HTTPS--> web (Caddy: the React app) --private network--> api (FastAPI)
 | Public domain | **yes** | **no** | **no** (remove its TCP proxy) |
 | Health check | `/` | `/api/readyz` | |
 | Replicas | 1 | **1** (rate limits are counted in memory) | 1 |
-| Sleeps when idle | yes | yes | no |
+| Sleeps when idle | no | no | no |
 | Memory limit | 0.25 GB | 0.5 GB | 0.5 GB |
 
 Both build from the Dockerfile in their root folder. Migrations run when the API starts.
@@ -30,7 +30,7 @@ Both build from the Dockerfile in their root folder. Migrations run when the API
 | `SIGNUPS_OPEN` | `true` lets anyone make an account |
 | `SIGNUP_CODE` | Instead of that, for people you choose: `openssl rand -hex 12`. With a code set, everyone needs it |
 | `BOOTY_KEY` | `openssl rand -hex 12`. Opens the Hidden Booty deck in the Library. Empty means nobody sees it |
-| `SLEEPS_WHEN_IDLE` | `true` |
+| `SLEEPS_WHEN_IDLE` | `false`, or `true` if you let the API sleep |
 | `EDITION` | `personal` |
 
 **web**
@@ -48,6 +48,8 @@ Railway sets `RAILWAY_ENVIRONMENT_NAME` in every container, and that switches th
 
 - Nobody can make an account until you set `SIGNUPS_OPEN` or `SIGNUP_CODE`, and there can be at most
   50 accounts (`MAX_ACCOUNTS`)
+- With `SIGNUPS_OPEN`, people can also skip login: at most 100 guests at a time (`MAX_GUESTS`), 10 an
+  hour from one address, with 1,500 cards each (`MAX_CARDS_GUEST`). They are deleted after about a day
 - 5 wrong passwords in 15 minutes locks that address out of that account; there are wider limits
   per address and per account
 - 300 requests a minute per address
@@ -71,8 +73,9 @@ Above that, the extra is billed. Memory is most of it, at $10 per GB per month:
 These are estimates from memory measured on a test machine. Check the real figure under
 Workspace > Usage after a day or two.
 
-The price of sleeping is a wait of some seconds on the first visit. `web` keeps trying the API for
-30 seconds, but Railway may answer the very first request with a 502: refresh the page.
+Sleeping (Settings > Deploy > Serverless) saves about $2 a month. Its price is a wait of some
+seconds on the first visit. `web` keeps trying the API for 30 seconds, but Railway may answer the
+very first request with a 502: refresh the page.
 
 Set an email alert in Workspace > Usage. A hard limit is there too, but it takes **all** the
 workspace's projects offline when it is reached.

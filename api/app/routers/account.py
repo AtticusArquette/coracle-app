@@ -5,9 +5,10 @@ import secrets
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request, Response, status
-from sqlmodel import Session, col, delete, select
+from sqlmodel import Session, col, select
 
 from app.guardrails import check_can_try_password, note_wrong_password
+from app.guests import delete_users
 from app.models import (
     ApiKey,
     ApiKeyCreate,
@@ -131,14 +132,8 @@ def delete_account(
     body: PasswordConfirm, request: Request, user: CurrentUser, session: SessionDep
 ) -> Response:
     _check_password(request, user, body.password)
-    mine = select(Deck.id).where(col(Deck.owner_id) == user.id)
-    # Children first: a row can't be deleted while another still points at it.
-    session.exec(delete(ReviewLog).where(col(ReviewLog.user_id) == user.id))
-    session.exec(delete(ExamAttempt).where(col(ExamAttempt.user_id) == user.id))
-    session.exec(delete(ApiKey).where(col(ApiKey.user_id) == user.id))
-    session.exec(delete(Card).where(col(Card.deck_id).in_(mine)))
-    session.exec(delete(Deck).where(col(Deck.owner_id) == user.id))
-    session.delete(user)
+    assert user.id is not None  # noqa: S101
+    delete_users(session, [user.id])
     session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
@@ -174,6 +169,8 @@ def list_keys(user: CurrentUser, session: SessionDep) -> list[ApiKey]:
 @router.post("/keys", response_model=ApiKeyCreated, status_code=status.HTTP_201_CREATED)
 def create_key(body: ApiKeyCreate, user: CurrentUser, session: SessionDep) -> ApiKeyCreated:
     require_pro(user, "The Claude connector")
+    if user.guest:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Make an account first: guests can't")
     assert user.id is not None  # noqa: S101
     key = "coracle_" + secrets.token_urlsafe(32)
     row = ApiKey(user_id=user.id, name=body.name, prefix=key[:14], key_hash=hash_key(key))

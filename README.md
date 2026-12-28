@@ -5,8 +5,12 @@
 Study a little each day, and each card comes back just before you'd forget it. The decks are about
 running things for real: what a tool is for, what breaks, and what to check first.
 
-**[Open Coracle](https://coracle-production.up.railway.app)**: free, and no email address needed. There is
+**[Open Coracle](https://coracleflashcardapp.online)**: free, and no email address needed. There is
 room for 50 people for now.
+
+No account? Press **Try it now** and everything is open to you, but your progress goes when you close
+the tab. Make an account before then and you keep it. There is also a link straight to
+[the terminal](https://coracleflashcardapp.online/app#/terminal).
 
 [![Watch the two-minute video](docs/images/video.jpg)](https://www.youtube.com/watch?v=cOYcOjj4mcs)
 
@@ -29,6 +33,11 @@ room for 50 people for now.
 | The library | The terminal |
 | --- | --- |
 | ![Decks in the library, with their levels](docs/images/library.png) | ![The practice terminal running Bash](docs/images/terminal.png) |
+
+## Help build it
+
+I'd love your help, whether that's a card that needs correcting, a new deck, a terminal job or some code.
+You don't have to be an expert. [How to join in](CONTRIBUTING.md) has everything you need.
 
 ## Get in touch
 

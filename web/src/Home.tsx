@@ -1,7 +1,7 @@
 // The harbour: how today is going, and your decks.
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { api, type Deck, type Stats, type User } from "./api";
-import { Boat, Button, ChargeBar, Gauge, LimitNote, Panel } from "./hud";
+import { Boat, Button, ChargeBar, Gauge, LimitNote, nameOf, Panel } from "./hud";
 import { Badge, type Earned, Reef, Sprite } from "./Sprites";
 
 const RANKS: [number, string][] = [
@@ -60,7 +60,7 @@ export function Home({ go, user, badges }: { go: (to: string) => void; user: Use
         </Gauge>
         <div className="bridge-mid">
           <p className="hello">
-            {user.name || user.username.split("@")[0]}
+            {nameOf(user)}
             {badges.map((b) => (
               <Badge key={b.slug} {...b} size={38} />
             ))}

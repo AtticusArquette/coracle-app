@@ -1,14 +1,15 @@
 // The frame: who is logged in, which page is open, and the navigation.
-import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
-import { api, ApiError, getToken, setToken, type User } from "./api";
+import { type FormEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { api, ApiError, getToken, type User } from "./api";
 import { DeckPage } from "./DeckPage";
 import { Exams } from "./Exams";
 import { Home } from "./Home";
 import { BadgesPage } from "./BadgesPage";
 import { ExamPage } from "./ExamPage";
-import { Boat, BugLink, Button, CodeCard, GithubLink, KofiLink, Panel, ThanksDialog, YouTubeLink } from "./hud";
+import { Boat, BugLink, Button, CodeCard, GithubLink, GuestBar, HomepageLink, KofiLink, logOut, nameOf, Panel, ThanksDialog, YouTubeLink } from "./hud";
 import { Library } from "./Library";
 import { PrivacyPage } from "./PrivacyPage";
+import { keepGuestJobs } from "./progress.ts";
 import { SettingsPage } from "./SettingsPage";
 import { Badge, badgesFrom, type Earned, Reef } from "./Sprites";
 import { Stats } from "./Stats";
@@ -99,27 +100,40 @@ export default function App() {
       </main>
     );
   }
-  if (!user) return (
+  const [path = "/", search = ""] = page.split("?");
+  const params = new URLSearchParams(search);
+  if (!user && path === "/terminal") return <TerminalOnly tab={params.get("in") ?? "bash"} />;
+  // A guest making an account sees the same form, and stays a guest until they have saved their code.
+  if (!user || (user.guest && path === "/register")) {
+    return (
       <Login
+        guest={user?.guest ?? false}
         onLogin={(u) => {
           setUser(u);
+          if (u.guest) return path === "/try" ? undefined : go("/"); // Welcome wants to know which deck
+          keepGuestJobs();
           setThanks(countLogin());
         }}
       />
     );
+  }
   if (!user.onboarded) {
     return (
-      <Welcome
-        onDone={(u, start) => {
-          setUser(u);
-          go(start ? "/study" : "/");
-        }}
-      />
+      <>
+        {user.guest && <GuestBar />}
+        <HomepageLink />
+        <Welcome
+          guest={user.guest}
+          pick={path === "/try" ? params.get("deck") : null}
+          onDone={(u, start) => {
+            setUser(u);
+            go(start && !u.guest ? "/study" : "/"); // a guest sees the harbour first
+          }}
+        />
+      </>
     );
   }
 
-  const [path = "/", search = ""] = page.split("?");
-  const params = new URLSearchParams(search);
   const studying = path === "/study";
 
   return (
@@ -129,7 +143,7 @@ export default function App() {
           Coracle
         </a>
         <a className="whoami" href="#/settings">
-          <span>{user.name || user.username.split("@")[0]}</span>
+          <span>{nameOf(user)}</span>
           {badges.length > 0 && (
             <span className="badges">
               {badges.map((b) => (
@@ -138,6 +152,7 @@ export default function App() {
             </span>
           )}
         </a>
+        <HomepageLink />
         {NAV.map(({ to, label, icon }) => (
           <a key={to} href={`#${to}`} aria-current={path === to ? "page" : undefined}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -150,60 +165,86 @@ export default function App() {
         <YouTubeLink />
         <KofiLink />
         <BugLink />
-        <button
-          className="logout"
-          onClick={() => {
-            setToken(null);
-            setUser(null);
-            go("/");
-          }}
-        >
-          Log out
+        <button className="logout" onClick={() => logOut(user, setUser)}>
+          {user.guest ? "Log in" : "Log out"}
         </button>
       </nav>
       {thanks && !studying && <ThanksDialog onClose={() => setThanks(false)} />}
-      <main className="shell">
-        {studying ? (
-          <Study
-            key={search}
-            scope={{ deck_id: Number(params.get("deck")) || undefined, tag: params.get("tag") ?? undefined, level: Number(params.get("level")) || undefined }}
-            practice={(params.get("practice") as "all" | "typed" | null) ?? undefined}
-            onExit={() => go(params.get("deck") ? `/deck/${params.get("deck")}` : params.get("practice") ? "/terminal" : "/")}
-          />
-        ) : path.startsWith("/deck/") ? (
-          <DeckPage key={path} id={Number(path.slice(6))} go={go} />
-        ) : path === "/library" ? (
-          <Library go={go} />
-        ) : path === "/terminal" ? (
-          <Terminal go={go} tab={params.get("in") ?? "bash"} />
-        ) : path.startsWith("/exam/") ? (
-          <ExamPage key={path} slug={path.slice(6)} go={go} onPassed={loadBadges} />
-        ) : path === "/exams" ? (
-          <Exams go={go} />
-        ) : path === "/badges" ? (
-          <BadgesPage />
-        ) : path === "/stats" ? (
-          <Stats go={go} />
-        ) : path === "/privacy" ? (
-          <PrivacyPage />
-        ) : path === "/settings" ? (
-          <SettingsPage user={user} setUser={setUser} />
-        ) : (
-          <Home go={go} user={user} badges={badges} />
-        )}
-      </main>
+      <div className="page">
+        {user.guest && <GuestBar />}
+        <main className="shell">
+          {path === "/" && <HomepageLink className="narrow-only" />}
+          {studying ? (
+            <Study
+              key={search}
+              scope={{ deck_id: Number(params.get("deck")) || undefined, tag: params.get("tag") ?? undefined, level: Number(params.get("level")) || undefined }}
+              practice={(params.get("practice") as "all" | "typed" | null) ?? undefined}
+              onExit={() => go(params.get("deck") ? `/deck/${params.get("deck")}` : params.get("practice") ? "/terminal" : "/")}
+            />
+          ) : path.startsWith("/deck/") ? (
+            <DeckPage key={path} id={Number(path.slice(6))} go={go} />
+          ) : path === "/library" ? (
+            <Library go={go} />
+          ) : path === "/terminal" ? (
+            <Terminal go={go} tab={params.get("in") ?? "bash"} guest={user.guest} />
+          ) : path.startsWith("/exam/") ? (
+            <ExamPage key={path} slug={path.slice(6)} go={go} onPassed={loadBadges} />
+          ) : path === "/exams" ? (
+            <Exams go={go} />
+          ) : path === "/badges" ? (
+            <BadgesPage />
+          ) : path === "/stats" ? (
+            <Stats go={go} />
+          ) : path === "/privacy" ? (
+            <PrivacyPage />
+          ) : path === "/settings" ? (
+            <SettingsPage user={user} setUser={setUser} />
+          ) : (
+            <Home go={go} user={user} badges={badges} />
+          )}
+        </main>
+      </div>
     </div>
   );
 }
 
-function Login({ onLogin }: { onLogin: (u: User) => void }) {
-  const [mode, setMode] = useState<"login" | "register" | "recover">("login");
+/** The practice terminal for someone who followed a link to it. It all runs in their browser. */
+function TerminalOnly({ tab }: { tab: string }) {
+  return (
+    <>
+      <GuestBar />
+      <main className="shell">
+        <p className="row">
+          <a className="btn" href="#/">
+            Decks, study and exams
+          </a>
+          <HomepageLink />
+        </p>
+        <Terminal go={go} tab={tab} guest />
+      </main>
+    </>
+  );
+}
+
+/** Logging in, making an account, and finding your way back in. A guest who makes an account keeps their decks. */
+function Login({ onLogin, guest }: { onLogin: (u: User) => void; guest: boolean }) {
+  const [mode, setMode] = useState<"login" | "register" | "recover">(here() === "/register" ? "register" : "login");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [signups, setSignups] = useState("closed");
   const [code, setCode] = useState<{ code: string; username: string } | null>(null); // to be kept before going in
+  const tried = useRef(false);
   useEffect(() => {
-    api.version().then((v) => setSignups(v.signups), () => {});
+    api.version().then(
+      (v) => {
+        setSignups(v.signups);
+        // "Try it now" on the front page links to /app#/try: the same as pressing Skip login.
+        if (!here().startsWith("/try") || tried.current) return;
+        tried.current = true;
+        void skip(v.signups);
+      },
+      () => {},
+    );
   }, []);
   const isNew = mode === "register";
   const lost = mode === "recover";
@@ -219,7 +260,7 @@ function Login({ onLogin }: { onLogin: (u: User) => void }) {
       if (lost) {
         setCode({ code: await api.recover(username, String(data.get("recovery")), password), username });
       } else if (isNew) {
-        const made = await api.register(username, password, String(data.get("code") ?? ""));
+        const made = await (guest ? api.keep : api.register)(username, password, String(data.get("code") ?? ""));
         setCode({ code: made.recovery_code, username: made.username }); // first, in case logging in fails
         await api.login(username, password);
       } else {
@@ -229,6 +270,19 @@ function Login({ onLogin }: { onLogin: (u: User) => void }) {
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Can't reach the server");
     } finally {
+      setBusy(false);
+    }
+  }
+
+  async function skip(open = signups) {
+    if (open !== "open") return go("/terminal"); // strangers can't have an account here, but this needs none
+    setError("");
+    setBusy(true);
+    try {
+      await api.skipLogin();
+      onLogin(await api.me());
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Can't reach the server");
       setBusy(false);
     }
   }
@@ -250,8 +304,10 @@ function Login({ onLogin }: { onLogin: (u: User) => void }) {
 
   return (
     <main className="shell login">
+      <HomepageLink />
       <Boat mood={code ? "happy" : "idle"} charge={0} beat={0} />
       <h1 className="wordmark">Coracle</h1>
+      <p className="tagline">Free DevOps flashcards, with answers you type into a Bash shell in your browser.</p>
       <Panel tone={code ? "amber" : ""}>
         {code ? (
           <form onSubmit={enter}>
@@ -272,6 +328,7 @@ function Login({ onLogin }: { onLogin: (u: User) => void }) {
         ) : (
           <form onSubmit={submit}>
             <h2>{isNew ? "Create an account" : lost ? "Forgot your password" : "Log in"}</h2>
+            {guest && <p>Your decks, reviews and exam results come with you.</p>}
             <label>
               Username {isNew && <small>3 to 30 letters, digits, - or _. It needn't be your real name</small>}
               <input
@@ -304,11 +361,15 @@ function Login({ onLogin }: { onLogin: (u: User) => void }) {
               {isNew ? "Create account" : lost ? "Set new password" : "Log in"}
             </Button>
             {mode !== "login" ? (
-              <Button className="quiet" onClick={change("login")}>
-                Back to log in
+              <Button className="quiet" onClick={guest ? () => go("/") : change("login")}>
+                {guest ? "Not now" : "Back to log in"}
               </Button>
             ) : (
               <>
+                <Button className="wide skip-login" disabled={busy} onClick={() => void skip()}>
+                  Skip login
+                </Button>
+                <p className="skip-note">Your progress will be lost when you close the tab.</p>
                 {signups !== "closed" && (
                   <Button className="quiet" onClick={change("register")}>
                     New here? Create an account

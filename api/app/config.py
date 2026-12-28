@@ -39,8 +39,10 @@ class Settings(BaseSettings):
     signups_open: bool = False
     # When public, ceilings that keep one person, or a crowd, from filling the database.
     max_accounts: int = 50
+    max_guests: int = 100  # people who pressed Skip login, on top of the accounts
     max_decks_each: int = 50
     max_cards_each: int = 5000
+    max_cards_guest: int = 1500  # room for the whole library, and some of their own
     # Keep no database connections open between requests, so Railway can put the API to sleep.
     sleeps_when_idle: bool = False
     # Library decks to leave out for everyone, by slug: "python,go"

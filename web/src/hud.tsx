@@ -1,7 +1,8 @@
 // The instrument panel: gauges, charge bars, orbs, and the little boat.
 import { type ButtonHTMLAttributes, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from "react";
-import type { Grade } from "./api";
+import { api, type Grade, setToken, type User } from "./api";
 import { download } from "./download";
+import { saveJobs } from "./progress.ts";
 import { neverAgain } from "./thanks.ts";
 
 /** A point on a circle, with 0 at the top and going clockwise. */
@@ -97,6 +98,45 @@ export function Panel({ children, className = "", tone = "" }: { children: React
 
 export function Button({ className = "", ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return <button type="button" className={`btn ${className}`} {...rest} />;
+}
+
+/** What to call someone. */
+export const nameOf = (user: User) => user.name || (user.guest ? "Guest" : user.username.split("@")[0]);
+
+/** Log out. A guest can't come back, so what they did is deleted. */
+export function logOut(user: User, setUser: (u: null) => void) {
+  if (user.guest) {
+    if (!window.confirm("You skipped login, so everything you've done here will be deleted. Carry on?")) return;
+    api.leave().catch(() => {}); // the server does it after about a day anyway
+    saveJobs(true, []);
+  }
+  setToken(null);
+  setUser(null);
+  location.hash = "/";
+}
+
+/** Pinned to the top of every page for someone who skipped login. */
+export function GuestBar() {
+  return (
+    <div className="guest-bar" role="note">
+      <span>All progress will be lost unless you create an account.</span>
+      <a className="btn" href="#/register">
+        Create account
+      </a>
+    </div>
+  );
+}
+
+/** Back to the front page. "home" because / alone sends anyone who is logged in to the app. */
+export function HomepageLink({ className = "" }: { className?: string }) {
+  return (
+    <a className={`homepage ${className}`} href="/?home">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 12H5M11 5l-7 7 7 7" />
+      </svg>
+      <span>Homepage</span>
+    </a>
+  );
 }
 
 /** Coracle is free. This is the tip jar. */
@@ -251,7 +291,7 @@ let riveFile: Promise<boolean> | undefined;
 /** Has a hud.riv been published into the site? Asked once; a missing file is normal. */
 function hasRive(): Promise<boolean> {
   riveFile ??= fetch("/hud.riv", { method: "HEAD" })
-    .then((r) => r.ok && !(r.headers.get("Content-Type") ?? "").includes("html")) // html: Caddy's fallback page
+    .then((r) => r.ok && !(r.headers.get("Content-Type") ?? "").includes("html")) // html: a fallback page
     .catch(() => false);
   return riveFile;
 }

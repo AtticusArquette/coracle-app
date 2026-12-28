@@ -2,11 +2,12 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlmodel import Session, select
 
 from app.guardrails import check_can_sign_up, check_can_try_password, note_wrong_password
+from app.guests import delete_users, new_guest
 from app.models import Recover, Recovered, Token, User, UserCreate, UserCreated, UserRead
 from app.plans import effective_plan
 from app.security import (
@@ -51,6 +52,46 @@ def register(body: UserCreate, request: Request, session: SessionDep) -> UserCre
     session.commit()
     session.refresh(user)  # load the id the database just assigned
     return UserCreated(**read_user(user).model_dump(), recovery_code=code)
+
+
+@router.post("/guest", response_model=Token, status_code=status.HTTP_201_CREATED)
+def skip_login(request: Request, session: SessionDep) -> Token:
+    """Skip login: a temporary account, deleted after about a day."""
+    user = new_guest(session, request)
+    assert user.id is not None  # noqa: S101
+    return Token(access_token=create_token(user.id, user.token_version))
+
+
+def _only_guests(user: User) -> None:
+    if not user.guest:
+        raise HTTPException(status.HTTP_409_CONFLICT, "You already have an account")
+
+
+@router.post("/keep", response_model=UserCreated, status_code=status.HTTP_201_CREATED)
+def keep(body: UserCreate, request: Request, user: CurrentUser, session: SessionDep) -> UserCreated:
+    """Turn a guest into an account, with the decks and reviews they already have."""
+    _only_guests(user)
+    check_can_sign_up(request, session, body.code)
+    check_username_is_free(session, body.username)
+    code = new_recovery_code()
+    user.username = body.username
+    user.password_hash = hash_password(body.password)
+    user.recovery_hash = hash_recovery_code(code)
+    user.guest = False
+    session.add(user)
+    session.commit()
+    session.refresh(user)
+    return UserCreated(**read_user(user).model_dump(), recovery_code=code)
+
+
+@router.delete("/guest", status_code=status.HTTP_204_NO_CONTENT)
+def leave(user: CurrentUser, session: SessionDep) -> Response:
+    """A guest is going: delete what they did now, not tomorrow."""
+    _only_guests(user)
+    assert user.id is not None  # noqa: S101
+    delete_users(session, [user.id])
+    session.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.post("/login", response_model=Token)

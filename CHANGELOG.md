@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.14.1 (28 Dec 2026)
+
+- **Homepage:** a link back to the front page, from the app and from each deck's page
+- The crew move on the front page, and react when you point at them. Try the hermit crab. They stay still if
+  your device is set to reduce motion
+
+## 1.14.0 (28 Dec 2026)
+
+- **A front page** that says what Coracle is, with three Bash challenges you can type straight away
+- **A page for every deck**, with nine of its cards to try and a list of the rest, so that people can
+  find them with a search engine
+- **A new address:** https://coracleflashcardapp.online. The Railway one still works, but each address keeps its
+  own login, so you log in once more on the new one
+- **The app is now at `/app`.** Old links, bookmarks and installed copies are sent there, and so is anyone
+  who is logged in. `/?home` always shows the front page
+- **Try it now** goes straight in without an account. From a deck's page, it brings that deck
+- **Help build it:** a guide to contributing, and an invitation on the front page
+- **About Coracle** on the front page, with my GitHub, YouTube and Ko-fi
+- Addresses that don't exist say so (404) instead of opening the app
+- A sitemap and `robots.txt`
+
+## 1.13.1 (28 Dec 2026)
+
+- **Skip login:** the warning that progress will be lost is pinned to the top of every page
+- After the walkthrough, a guest lands on the Harbour
+
+## 1.13.0 (28 Dec 2026)
+
+- **Skip login opens everything:** decks, study, exams, badges and your own cards, not only the
+  terminal. It lasts as long as the tab
+- **Create an account to keep it:** the guest becomes the account, with its decks and reviews
+- Guests don't count towards `MAX_ACCOUNTS`. They have limits of their own (`MAX_GUESTS`,
+  `MAX_CARDS_GUEST`), and are deleted after about a day
+- The database changes (migration 0005), so make a backup before you update
+
+## 1.12.0 (28 Dec 2026)
+
+- **Skip login** opens the practice terminal without an account. Finished jobs are lost when the tab
+  closes, and it says so. Log in from the same tab and they are kept
+- The login page says what Coracle is
+- The Railway guide has sleeping turned off, now that strangers visit
+
 ## 1.11.0 (28 Dec 2026)
 
 - **YouTube:** a link in the menu, on the login page and in Settings, and the video in the README
