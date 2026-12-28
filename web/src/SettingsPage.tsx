@@ -1,6 +1,6 @@
 // Study settings, sound, the Claude connector, and your account.
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
-import { api, type ApiKey, type Settings, type User } from "./api";
+import { api, type ApiKey, setToken, type Settings, type User } from "./api";
 import { download } from "./download";
 import { blip, BugLink, Button, CodeCard, KofiLink, Panel, setSound, soundOn } from "./hud";
 
@@ -289,6 +289,15 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
                 }
               >
                 Download everything
+              </Button>
+              <Button
+                onClick={() => {
+                  setToken(null);
+                  setUser(null);
+                  location.hash = "/";
+                }}
+              >
+                Log out
               </Button>
             </div>
             <form

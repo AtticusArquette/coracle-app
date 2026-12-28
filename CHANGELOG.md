@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.2 (26 Dec 2026)
+
+- **Log out** no longer drops off the bottom of the menu on shorter screens, and phones, which had no
+  way to log out, have it in Settings
+
 ## 1.9.1 (26 Dec 2026)
 
 - **MIT licence**
