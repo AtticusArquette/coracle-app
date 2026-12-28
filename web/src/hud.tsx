@@ -122,6 +122,17 @@ export function GithubLink() {
   );
 }
 
+export function YouTubeLink() {
+  return (
+    <a className="kofi youtube" href="https://www.youtube.com/@AtticusArquette" target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9l5 3-5 3z" />
+      </svg>
+      <span>My YouTube</span>
+    </a>
+  );
+}
+
 /** Bugs go to a repo of their own, with a form. */
 export function BugLink() {
   return (

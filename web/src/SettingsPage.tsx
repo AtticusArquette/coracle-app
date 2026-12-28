@@ -2,7 +2,7 @@
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
 import { api, type ApiKey, setToken, type Settings, type User } from "./api";
 import { download } from "./download";
-import { blip, BugLink, Button, CodeCard, KofiLink, Panel, setSound, soundOn } from "./hud";
+import { blip, BugLink, Button, CodeCard, GithubLink, KofiLink, Panel, setSound, soundOn, YouTubeLink } from "./hud";
 
 function Section({ title, children, run }: { title: string; children: (act: (a: () => Promise<string>) => void) => ReactNode; run?: string }) {
   const [message, setMessage] = useState(run ?? "");
@@ -268,6 +268,8 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
         <h2>Support Coracle</h2>
         <p>Coracle is free. If it helps you, you can buy its maker a coffee.</p>
         <div className="row">
+          <GithubLink />
+          <YouTubeLink />
           <KofiLink />
           <BugLink />
         </div>

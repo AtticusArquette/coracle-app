@@ -1,6 +1,6 @@
 [project]
 name = "coracle-api"
-version = "1.9.2"
+version = "1.11.0"
 requires-python = ">=3.14"
 
 [tool.ruff]

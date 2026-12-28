@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.11.0 (28 Dec 2026)
+
+- **YouTube:** a link in the menu, on the login page and in Settings, and the video in the README
+- **Shared links have a picture**, a title and a description, on LinkedIn, Discord and the like
+- **direnv:** no error in a fresh clone that has no `.venv` yet
+
+## 1.10.0 (27 Dec 2026)
+
+- **Ready for the Microsoft Store:** the web app manifest has a full description, screenshots and
+  shortcuts to Study and Terminal, and `/privacy` leads to the privacy page
+
 ## 1.9.2 (26 Dec 2026)
 
 - **Log out** no longer drops off the bottom of the menu on shorter screens, and phones, which had no

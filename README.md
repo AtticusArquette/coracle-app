@@ -8,6 +8,8 @@ running things for real: what a tool is for, what breaks, and what to check firs
 **[Open Coracle](https://coracle-production.up.railway.app)**: free, and no email address needed. There is
 room for 50 people for now.
 
+[![Watch the two-minute video](docs/images/video.jpg)](https://www.youtube.com/watch?v=cOYcOjj4mcs)
+
 ![The harbour: today's cards, your streak and your decks](docs/images/harbour.png)
 
 ## What's in it
@@ -33,6 +35,7 @@ room for 50 people for now.
 - **Found a bug?** [Report it here](https://github.com/AtticusArquette/coracle-feedback/issues/new?template=bug.yml).
 - **Private commissions:** I take them. Contact me through
   [my GitHub profile](https://github.com/AtticusArquette).
+- **More like this:** I post DevOps and home lab videos on [YouTube](https://www.youtube.com/@AtticusArquette).
 - **Coracle helped you?** You can [buy me a coffee](https://ko-fi.com/nepenthefox).
 
 ## How it's built

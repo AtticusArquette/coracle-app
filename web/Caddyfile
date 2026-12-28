@@ -28,6 +28,9 @@
 		import api
 	}
 
+	# A plain address for the privacy page, for forms (such as the Microsoft Store's) that want one.
+	redir /privacy /#/privacy 302
+
 	# The React app. Unknown paths fall back to index.html, so a refresh on a client-side
 	# route still loads the app.
 	handle {

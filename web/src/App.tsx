@@ -6,7 +6,7 @@ import { Exams } from "./Exams";
 import { Home } from "./Home";
 import { BadgesPage } from "./BadgesPage";
 import { ExamPage } from "./ExamPage";
-import { Boat, BugLink, Button, CodeCard, GithubLink, KofiLink, Panel, ThanksDialog } from "./hud";
+import { Boat, BugLink, Button, CodeCard, GithubLink, KofiLink, Panel, ThanksDialog, YouTubeLink } from "./hud";
 import { Library } from "./Library";
 import { PrivacyPage } from "./PrivacyPage";
 import { SettingsPage } from "./SettingsPage";
@@ -147,6 +147,7 @@ export default function App() {
           </a>
         ))}
         <GithubLink />
+        <YouTubeLink />
         <KofiLink />
         <BugLink />
         <button
@@ -323,6 +324,7 @@ function Login({ onLogin }: { onLogin: (u: User) => void }) {
       </Panel>
       <p className="center row login-links">
         <GithubLink />
+        <YouTubeLink />
         <KofiLink />
         <BugLink />
         <a href="#/privacy">Privacy</a>

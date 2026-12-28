@@ -368,7 +368,7 @@ nav .github { margin-top: auto; }
 nav .github ~ .kofi { margin-top: 0; }
 .kofi.bug { color: var(--muted); }
 .kofi.bug:hover { color: var(--ink); }
-.kofi.github { color: var(--cyan); }
+.kofi.github, .kofi.youtube { color: var(--cyan); }
 .code-card { margin: 14px 0; padding: 16px; border: 2px dashed var(--amber); border-radius: 8px; }
 .code-card code { display: block; margin-bottom: 12px; font-size: 0.95rem; overflow-wrap: anywhere; }
 .login-links { margin-top: 18px; gap: 26px; }
