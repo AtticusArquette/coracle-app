@@ -2,7 +2,9 @@
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
 import { api, type ApiKey, type Settings, type User } from "./api";
 import { download } from "./download";
-import { blip, BugLink, Button, CodeCard, GithubLink, KofiLink, logOut, Panel, setSound, soundOn, YouTubeLink } from "./hud";
+import { blip, BugLink, Button, CodeCard, GithubLink, KofiLink, LanguageSwitch, logOut, Panel, setSound, soundOn, YouTubeLink } from "./hud";
+import { locale, t } from "./i18n.ts";
+import { Rich } from "./Rich";
 
 function Section({ title, children, run }: { title: string; children: (act: (a: () => Promise<string>) => void) => ReactNode; run?: string }) {
   const [message, setMessage] = useState(run ?? "");
@@ -33,40 +35,41 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
   const loadKeys = useCallback(() => api.keys().then(setKeys), []);
   useEffect(() => {
     if (!user.guest) loadKeys().catch(() => {});
-    api.version().then((v) => setVersion(`Coracle ${v.version}, ${v.edition} edition`), () => {});
+    api.version().then((v) => setVersion(`Coracle ${v.version}`), () => {});
   }, [loadKeys, user.guest]);
 
   const save = (changes: Partial<Settings>) => async () => {
     setUser(await api.settings(changes));
-    return "Saved.";
+    return t("Saved.");
   };
   const connect = `claude mcp add --transport http coracle ${location.origin}/mcp --header "Authorization: Bearer ${newKey || "YOUR_KEY"}"`;
 
   return (
     <>
-      <h1>Settings</h1>
-      <Section title="You">
+      <h1>{t("Settings")}</h1>
+      <LanguageSwitch />
+      <Section title={t("You")}>
         {(act) => (
           <label className="inline">
-            Display name
+            {t("Display name")}
             <input
               maxLength={40}
               defaultValue={user.name}
-              placeholder={user.guest ? "Guest" : user.username.split("@")[0]}
+              placeholder={user.guest ? t("Guest") : user.username.split("@")[0]}
               onBlur={(e) => {
                 const wanted = e.target.value.trim();
                 if (wanted !== user.name) act(save({ name: wanted }));
               }}
             />
-            <small>Shown next to the badges you earn.</small>
+            <small>{t("Shown next to the badges you earn.")}</small>
           </label>
         )}
       </Section>
-      <Section title="Studying">
+      <Section title={t("Studying")}>
         {(act) => (
           <>
             <label className="inline">
-              New cards a day
+              {t("New cards a day")}
               <input
                 type="number"
                 min={0}
@@ -77,10 +80,10 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
                   if (wanted !== user.new_per_day) act(save({ new_per_day: wanted }));
                 }}
               />
-              <small>Each one brings several reviews over the next weeks. Expect 20 a day to settle at around half an hour.</small>
+              <small>{t("Each one brings several reviews over the next weeks. Expect 20 a day to settle at around half an hour.")}</small>
             </label>
             <label className="inline">
-              Aim to remember
+              {t("Aim to remember")}
               <select value={user.desired_retention} onChange={(e) => act(save({ desired_retention: Number(e.target.value) }))}>
                 {[0.8, 0.85, 0.9, 0.93, 0.95].map((r) => (
                   <option key={r} value={r}>
@@ -88,27 +91,27 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
                   </option>
                 ))}
               </select>
-              <small>Higher means more reviews. 90% suits most people. FSRS only.</small>
+              <small>{t("Higher means more reviews. 90% suits most people. FSRS only.")}</small>
             </label>
             <label className="inline">
-              Scheduler
+              {t("Scheduler")}
               <select value={user.scheduler} onChange={(e) => act(save({ scheduler: e.target.value as Settings["scheduler"] }))}>
-                <option value="fsrs">FSRS (models your memory)</option>
-                <option value="sm2">SM-2 (the 1987 classic)</option>
+                <option value="fsrs">{t("FSRS (models your memory)")}</option>
+                <option value="sm2">{t("SM-2 (the 1987 classic)")}</option>
               </select>
-              <small>You can switch at any time; cards keep their place.</small>
+              <small>{t("You can switch at any time; cards keep their place.")}</small>
             </label>
             <label className="inline">
-              Time zone
+              {t("Time zone")}
               <select value={user.timezone} onChange={(e) => act(save({ timezone: e.target.value }))}>
                 {[...new Set([user.timezone, ...zones])].map((z) => (
                   <option key={z}>{z}</option>
                 ))}
               </select>
-              <small>Your day starts at 4 am, so a late night counts as one day.</small>
+              <small>{t("Your day starts at 4 am, so a late night counts as one day.")}</small>
             </label>
             <label className="inline">
-              Sounds
+              {t("Sounds")}
               <input
                 type="checkbox"
                 checked={sound}
@@ -125,12 +128,11 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
 
       {!user.guest && (
         <>
-      <Section title="Connect Claude">
+      <Section title={t("Connect Claude")}>
         {(act) => (
           <>
             <p>
-              Lets Claude add cards to your decks and quiz you, with every answer going into your schedule. Make a key, then run this
-              where Claude Code is installed:
+              {t("Lets Claude add cards to your decks and quiz you, with every answer going into your schedule. Make a key, then run this where Claude Code is installed:")}
             </p>
             <pre className="copy">{connect}</pre>
             <div className="row">
@@ -138,15 +140,15 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
                 className="primary"
                 onClick={() =>
                   act(async () => {
-                    setNewKey((await api.createKey(`Claude, ${new Date().toLocaleDateString("en-GB")}`)).key);
+                    setNewKey((await api.createKey(`Claude, ${new Date().toLocaleDateString(locale())}`)).key);
                     await loadKeys();
-                    return "Key made, and filled in above. Copy the command now: the key is not shown again.";
+                    return t("Key made, and filled in above. Copy the command now: the key is not shown again.");
                   })
                 }
               >
-                Make a key
+                {t("Make a key")}
               </Button>
-              <Button onClick={() => act(() => navigator.clipboard.writeText(connect).then(() => "Copied."))}>Copy command</Button>
+              <Button onClick={() => act(() => navigator.clipboard.writeText(connect).then(() => t("Copied.")))}>{t("Copy command")}</Button>
             </div>
             {keys.length > 0 && (
               <ul className="slips">
@@ -155,31 +157,31 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
                     <span>
                       <code>{k.prefix}…</code> {k.name}
                     </span>
-                    <span className="muted">{k.last_used_at ? `used ${new Date(k.last_used_at).toLocaleString("en-GB")}` : "never used"}</span>
+                    <span className="muted">{k.last_used_at ? t("used {time}", { time: new Date(k.last_used_at).toLocaleString(locale()) }) : t("never used")}</span>
                     <Button
                       className="quiet danger"
                       onClick={() =>
                         act(async () => {
                           await api.revokeKey(k.id);
                           await loadKeys();
-                          return "Key revoked.";
+                          return t("Key revoked.");
                         })
                       }
                     >
-                      Revoke
+                      {t("Revoke")}
                     </Button>
                   </li>
                 ))}
               </ul>
             )}
             <p className="muted">
-              The Claude website and phone app connect from Anthropic's servers, so they need Coracle to be on a public address first.
+              {t("The Claude website and phone app connect from Anthropic's servers, so they need Coracle to be on a public address first.")}
             </p>
           </>
         )}
       </Section>
 
-      <Section title="Username">
+      <Section title={t("Username")}>
         {(act) => (
           <form
             onSubmit={(e: FormEvent<HTMLFormElement>) => {
@@ -189,28 +191,28 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
               act(async () => {
                 setUser(await api.changeUsername(String(data.get("username")).trim(), String(data.get("password"))));
                 form.reset();
-                return "Username changed. Use the new one next time you log in.";
+                return t("Username changed. Use the new one next time you log in.");
               });
             }}
           >
             <p>
-              You log in as <strong>{user.username}</strong>.
-              {user.username.includes("@") && " Coracle no longer needs your email address. Pick a username below and it's gone."}
+              <Rich text="You log in as <strong>{name}</strong>." values={{ name: user.username }} />
+              {user.username.includes("@") && ` ${t("Coracle no longer needs your email address. Pick a username below and it's gone.")}`}
             </p>
             <label className="inline">
-              New username
-              <input name="username" required minLength={3} maxLength={30} pattern="[A-Za-z0-9_\-]+" title="Letters, digits, - and _ only" autoComplete="off" autoCapitalize="none" spellCheck={false} />
+              {t("New username")}
+              <input name="username" required minLength={3} maxLength={30} pattern="[A-Za-z0-9_\-]+" title={t("Letters, digits, - and _ only")} autoComplete="off" autoCapitalize="none" spellCheck={false} />
             </label>
             <label className="inline">
-              Password
+              {t("Password")}
               <input type="password" name="password" required autoComplete="current-password" />
             </label>
-            <Button type="submit">Change username</Button>
+            <Button type="submit">{t("Change username")}</Button>
           </form>
         )}
       </Section>
 
-      <Section title="Recovery code">
+      <Section title={t("Recovery code")}>
         {(act) => (
           <form
             onSubmit={(e: FormEvent<HTMLFormElement>) => {
@@ -220,26 +222,26 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
                 setRecovery(await api.newRecoveryCode(String(new FormData(form).get("password"))));
                 form.reset();
                 setUser(await api.me());
-                return "Keep this somewhere safe. It won't be shown again.";
+                return t("Keep this somewhere safe. It won't be shown again.");
               });
             }}
           >
             <p>
               {user.has_recovery_code
-                ? "You have one. If you've lost it, make another: the old one stops working."
-                : "You don't have one yet. It's the only way back in if you forget your password."}
+                ? t("You have one. If you've lost it, make another: the old one stops working.")
+                : t("You don't have one yet. It's the only way back in if you forget your password.")}
             </p>
             {recovery && <CodeCard code={recovery} username={user.username} />}
             <label className="inline">
-              Password
+              {t("Password")}
               <input type="password" name="password" required autoComplete="current-password" />
             </label>
-            <Button type="submit">Make a recovery code</Button>
+            <Button type="submit">{t("Make a recovery code")}</Button>
           </form>
         )}
       </Section>
 
-      <Section title="Password">
+      <Section title={t("Password")}>
         {(act) => (
           <form
             onSubmit={(e: FormEvent<HTMLFormElement>) => {
@@ -249,19 +251,19 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
               act(async () => {
                 await api.changePassword(String(data.get("current")), String(data.get("new")));
                 form.reset();
-                return "Password changed. Other devices have been logged out.";
+                return t("Password changed. Other devices have been logged out.");
               });
             }}
           >
             <input name="username" autoComplete="username" value={user.username} readOnly hidden />
             <label className="inline">
-              Current
+              {t("Current")}
               <input type="password" name="current" required autoComplete="current-password" />
             </label>
             <label className="inline">
-              New <input type="password" name="new" required minLength={8} maxLength={128} autoComplete="new-password" />
+              {t("New")} <input type="password" name="new" required minLength={8} maxLength={128} autoComplete="new-password" />
             </label>
-            <Button type="submit">Change password</Button>
+            <Button type="submit">{t("Change password")}</Button>
           </form>
         )}
       </Section>
@@ -269,8 +271,8 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
       )}
 
       <Panel>
-        <h2>Support Coracle</h2>
-        <p>Coracle is free. If it helps you, you can buy its maker a coffee.</p>
+        <h2>{t("Support Coracle")}</h2>
+        <p>{t("Coracle is free. If it helps you, you can buy its maker a coffee.")}</p>
         <div className="row">
           <GithubLink />
           <YouTubeLink />
@@ -279,27 +281,27 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
         </div>
       </Panel>
 
-      <Section title="Your data">
+      <Section title={t("Your data")}>
         {(act) => (
           <>
             <p className="muted">
-              {user.guest ? "Guest" : user.username}. {version}. <a href="#/privacy">What Coracle keeps about you</a>
+              {user.guest ? t("Guest") : user.username}. {version}. <a href="#/privacy">{t("What Coracle keeps about you")}</a>
             </p>
             <div className="row">
               <Button
                 onClick={() =>
                   act(async () => {
                     download("coracle-export.json", JSON.stringify(await api.exportAccount(), null, 2), "application/json");
-                    return "Downloaded.";
+                    return t("Downloaded.");
                   })
                 }
               >
-                Download everything
+                {t("Download everything")}
               </Button>
               <Button
                 onClick={() => logOut(user, setUser)}
               >
-                {user.guest ? "Delete it all and leave" : "Log out"}
+                {user.guest ? t("Delete it all and leave") : t("Log out")}
               </Button>
             </div>
             {!user.guest && (
@@ -308,17 +310,17 @@ export function SettingsPage({ user, setUser }: { user: User; setUser: (u: User 
               onSubmit={(e: FormEvent<HTMLFormElement>) => {
                 e.preventDefault();
                 const password = String(new FormData(e.currentTarget).get("password"));
-                if (!window.confirm("Delete your account, decks and history? This can't be undone.")) return;
+                if (!window.confirm(t("Delete your account, decks and history? This can't be undone."))) return;
                 act(async () => {
                   await api.deleteAccount(password);
                   setUser(null);
-                  return "Deleted.";
+                  return t("Deleted.");
                 });
               }}
             >
-              <input type="password" name="password" required placeholder="Password, to delete your account" autoComplete="current-password" aria-label="Password" />
+              <input type="password" name="password" required placeholder={t("Password, to delete your account")} autoComplete="current-password" aria-label={t("Password")} />
               <Button type="submit" className="danger">
-                Delete account
+                {t("Delete account")}
               </Button>
             </form>
             )}

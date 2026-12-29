@@ -6,6 +6,7 @@ import { toneOf } from "./levels.ts";
 import { Markdown } from "./Markdown";
 import { matches } from "./match.ts";
 import { Sprite } from "./Sprites";
+import { t } from "./i18n.ts";
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -44,7 +45,7 @@ export function ExamPage({ slug, go, onPassed }: { slug: string; go: (to: string
       if (marked.passed) onPassed();
     } catch (e) {
       sending.current = false; // your answers are still here: hand it in again
-      setError(e instanceof Error ? e.message : "Couldn't hand it in. Check the connection and try again.");
+      setError(e instanceof Error ? e.message : t("Couldn't hand it in. Check the connection and try again."));
     }
   }, [paper, answers, slug, started, onPassed]);
 
@@ -57,21 +58,21 @@ export function ExamPage({ slug, go, onPassed }: { slug: string; go: (to: string
     if (running && now > started && left === 0) void hand();
   }, [running, now, started, left, hand]);
 
-  if (!paper) return <p className="muted">{error || "Loading…"}</p>;
+  if (!paper) return <p className="muted">{error || t("Loading…")}</p>;
   if (result) return <Result paper={paper} result={result} again={load} go={go} />;
 
   if (!started) {
     return (
       <Panel className="finish" tone="amber">
         <Sprite slug={slug} size={170} />
-        <h1>{paper.name}: master exam</h1>
+        <h1>{t("{deck}: master exam", { deck: paper.name })}</h1>
         <p>
-          {paper.questions} questions over all three levels, {paper.minutes} minutes, {paper.pass_percent}% to pass.{" "}
-          {paper.self_marked ? "You answer out loud, then mark yourself honestly." : "Some are multiple choice, and some want you to type the command."}
+          {t("{questions} questions over all three levels, {minutes} minutes, {percent}% to pass.", { questions: paper.questions, minutes: paper.minutes, percent: paper.pass_percent })}{" "}
+          {paper.self_marked ? t("You answer out loud, then mark yourself honestly.") : t("Some are multiple choice, and some want you to type the command.")}
         </p>
         <p className="muted">
-          Pass, and you earn this deck's badge.
-          {paper.best_percent !== null && ` Your best so far is ${paper.best_percent}%.`}
+          {t("Pass, and you earn this deck's badge.")}
+          {paper.best_percent !== null && ` ${t("Your best so far is {percent}%.", { percent: paper.best_percent })}`}
         </p>
         <div className="row center">
           <Button
@@ -81,9 +82,9 @@ export function ExamPage({ slug, go, onPassed }: { slug: string; go: (to: string
               setStarted(Date.now());
             }}
           >
-            Start the clock
+            {t("Start the clock")}
           </Button>
-          <Button onClick={() => history.back()}>Not yet</Button>
+          <Button onClick={() => history.back()}>{t("Not yet")}</Button>
         </div>
       </Panel>
     );
@@ -95,7 +96,7 @@ export function ExamPage({ slug, go, onPassed }: { slug: string; go: (to: string
   return (
     <div className="exam">
       <div className="study-top">
-        <ChargeBar value={done} max={paper.questions} label="Questions answered" cells={paper.questions} />
+        <ChargeBar value={done} max={paper.questions} label={t("Questions answered")} cells={paper.questions} />
         <span className="tally">
           {at + 1}/{paper.questions}
         </span>
@@ -105,8 +106,8 @@ export function ExamPage({ slug, go, onPassed }: { slug: string; go: (to: string
       </div>
       <Panel tone={toneOf(question.level)} key={question.id}>
         <div className="tags">
-          <span className={`chip lvl ${toneOf(question.level)}`}>Level {question.level}</span>
-          {question.objective && <span>{question.objective}</span>}
+          <span className={`chip lvl ${toneOf(question.level)}`}>{t("Level {n}", { n: question.level })}</span>
+          {question.objective && <span>{t(question.objective)}</span>}
         </div>
         <div className="front">
           <Markdown text={question.prompt} />
@@ -115,20 +116,20 @@ export function ExamPage({ slug, go, onPassed }: { slug: string; go: (to: string
       </Panel>
       <div className="row exam-nav">
         <Button disabled={at === 0} onClick={() => setAt(at - 1)}>
-          Back
+          {t("Back")}
         </Button>
         {last ? (
           <Button
             className="primary"
             onClick={() => {
-              if (done === paper.questions || window.confirm(`${paper.questions - done} not answered yet. Hand it in anyway?`)) void hand();
+              if (done === paper.questions || window.confirm(t("{n} not answered yet. Hand it in anyway?", { n: paper.questions - done }))) void hand();
             }}
           >
-            Hand it in
+            {t("Hand it in")}
           </Button>
         ) : (
           <Button className="primary" onClick={() => setAt(at + 1)}>
-            {answers[question.id] ? "Next" : "Skip for now"}
+            {answers[question.id] ? t("Next") : t("Skip for now")}
           </Button>
         )}
       </div>
@@ -144,7 +145,7 @@ function Answer({ question, value, set }: { question: ExamQuestion; value?: stri
 
   if (question.kind === "choice") {
     return (
-      <div className="options" role="radiogroup" aria-label="Answers">
+      <div className="options" role="radiogroup" aria-label={t("Answers")}>
         {question.options.map((o) => (
           <button key={o.id} type="button" role="radio" aria-checked={value === o.id} className="option" onClick={() => set(o.id)}>
             <Markdown text={o.text} />
@@ -159,15 +160,15 @@ function Answer({ question, value, set }: { question: ExamQuestion; value?: stri
         <Markdown text={question.back} />
         <div className="row">
           <Button className={value === "right" ? "primary" : ""} aria-pressed={value === "right"} onClick={() => set("right")}>
-            I said that
+            {t("I said that")}
           </Button>
           <Button className={value === "wrong" ? "primary" : ""} aria-pressed={value === "wrong"} onClick={() => set("wrong")}>
-            Not really
+            {t("Not really")}
           </Button>
         </div>
       </div>
     ) : (
-      <Button onClick={() => setShown(true)}>I've answered out loud. Show me</Button>
+      <Button onClick={() => setShown(true)}>{t("I've answered out loud. Show me")}</Button>
     );
   }
   async function submit(e: FormEvent) {
@@ -184,12 +185,12 @@ function Answer({ question, value, set }: { question: ExamQuestion; value?: stri
     setBusy(false);
   }
   return value !== undefined ? (
-    <p className="ok">Answer noted. You'll see how it went at the end.</p>
+    <p className="ok">{t("Answer noted. You'll see how it went at the end.")}</p>
   ) : (
     <form className="row" onSubmit={submit}>
-      <input className="mono" aria-label="Type your answer" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoFocus />
+      <input className="mono" aria-label={t("Type your answer")} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoFocus />
       <Button type="submit" disabled={busy}>
-        That's my answer
+        {t("That's my answer")}
       </Button>
     </form>
   );
@@ -201,20 +202,20 @@ function Result({ paper, result, again, go }: { paper: ExamPaper; result: ExamRe
     <>
       <Panel className="finish" tone={result.passed ? "amber" : "coral"}>
         <Sprite slug={result.passed ? "seal" : paper.slug} size={190} />
-        <h1>{result.passed ? "The KubeSeal of approval" : "Not this tide"}</h1>
+        <h1>{result.passed ? t("The KubeSeal of approval") : t("Not this tide")}</h1>
         <p className="score">
-          {result.percent}% <small>{result.right} of {result.total}</small>
+          {result.percent}% <small>{t("{n} of {all}", { n: result.right, all: result.total })}</small>
         </p>
         <p>
           {result.passed
-            ? `You've mastered ${paper.name}. The badge is next to your name.`
-            : `You need ${paper.pass_percent}%. Go over the ones below, and come back when they feel easy.`}
+            ? t("You've mastered {deck}. The badge is next to your name.", { deck: paper.name })
+            : t("You need {percent}%. Go over the ones below, and come back when they feel easy.", { percent: paper.pass_percent })}
         </p>
         <div className="by-level">
           {Object.entries(result.by_level).map(([level, [right, asked]]) => (
             <div key={level}>
-              <span className={`chip lvl ${toneOf(Number(level))}`}>Level {level}</span>
-              <ChargeBar value={right} max={asked} label={`Level ${level}: ${right} of ${asked}`} cells={asked} />
+              <span className={`chip lvl ${toneOf(Number(level))}`}>{t("Level {n}", { n: level })}</span>
+              <ChargeBar value={right} max={asked} label={`${t("Level {n}", { n: level })}: ${t("{n} of {all}", { n: right, all: asked })}`} cells={asked} />
               <span>
                 {right}/{asked}
               </span>
@@ -223,31 +224,31 @@ function Result({ paper, result, again, go }: { paper: ExamPaper; result: ExamRe
         </div>
         <div className="row center">
           <Button className="primary" onClick={() => go("/")}>
-            Harbour
+            {t("Harbour")}
           </Button>
-          <Button onClick={again}>New paper</Button>
+          <Button onClick={again}>{t("New paper")}</Button>
         </div>
       </Panel>
       {wrong.length > 0 && (
         <>
-          <h2>To go over</h2>
+          <h2>{t("To go over")}</h2>
           <ul className="cards">
             {wrong.map((m) => (
               <li key={m.id}>
                 <details>
                   <summary>
                     <Markdown text={m.prompt} />
-                    <span className="status">{m.objective}</span>
+                    <span className="status">{t(m.objective)}</span>
                   </summary>
                   <div className="answer">
                     {m.chosen && (
                       <div className="error">
-                        <Markdown text={`You chose: ${m.chosen}`} />
+                        <Markdown text={`${t("You chose:")} ${m.chosen}`} />
                       </div>
                     )}
                     {m.correct && (
                       <div className="ok">
-                        <Markdown text={`Answer: ${m.correct}`} />
+                        <Markdown text={`${t("Answer:")} ${m.correct}`} />
                       </div>
                     )}
                     <Markdown text={m.why} />

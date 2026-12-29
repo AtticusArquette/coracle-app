@@ -1,7 +1,7 @@
 // Builds the public pages. Vite makes one template, page.html, with the right links to the hashed CSS
 // and JavaScript; this fills it in once per page. In `npm run dev` it does the same on each request.
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { createServer, type Plugin, type ViteDevServer } from "vite";
 import { SITE } from "./url.ts";
@@ -20,7 +20,7 @@ export function publicPages(): Plugin {
       server.middlewares.use((req, _res, next) => {
         const path = req.url?.split("?")[0] ?? "";
         if (path === "/app") req.url = "/app.html";
-        else if (/^\/[\w-]*$/.test(path)) req.url = "/page.html";
+        else if (/^(\/zh)?\/[\w-]*$/.test(path)) req.url = "/page.html";
         next();
       });
     },
@@ -31,7 +31,7 @@ export function publicPages(): Plugin {
         if (!server || !html.includes("<!--body-->")) return html;
         const pages = (await load(server)).render(html);
         const path = originalUrl?.split("?")[0];
-        return (pages.find((p) => p.path === path) ?? pages.at(-1)!).html;
+        return (pages.find((p) => p.path === path) ?? pages.find((p) => p.path === "/404")!).html;
       },
     },
     async closeBundle() {
@@ -49,6 +49,7 @@ export function publicPages(): Plugin {
         for (const { file, html } of site.render(readFileSync(template, "utf8"))) {
           // The Content-Security-Policy in the Caddyfile refuses these, so they would silently do nothing.
           if (/<[^>]+ style="/.test(html)) throw new Error(`${file} has an inline style: use a class`);
+          mkdirSync(dirname(resolve(out, file)), { recursive: true }); // zh/
           writeFileSync(resolve(out, file), html);
         }
         rmSync(template);

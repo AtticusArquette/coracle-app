@@ -1,5 +1,9 @@
 // A thin, typed wrapper around the Coracle API. Every call goes to /api/..., which Caddy
 // (in Docker) or Vite's proxy (in `npm run dev`) forwards to FastAPI.
+//
+// The server speaks English. The library's cards and exams are put into the reader's language here,
+// on their way in, so nothing else has to know. What is stored doesn't change with the language.
+import { cardText, examText, t } from "./i18n.ts";
 
 export type User = {
   id: number;
@@ -38,6 +42,7 @@ export type Card = CardFields & {
   due: string | null;
   interval_days: number;
   lapses: number;
+  original?: { front: string; back: string }; // what is stored, when a translation is shown
 };
 export type Grade = 1 | 2 | 3 | 4;
 export type QueueCard = Card & { deck_name: string; language: string; previews: Record<Grade, number> };
@@ -158,7 +163,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     // FastAPI puts the reason in "detail": a string, or a list of validation errors.
     const detail = body.detail;
     const message = typeof detail === "string" ? detail : Array.isArray(detail) ? detail[0]?.msg : res.statusText;
-    throw new ApiError(res.status, message ?? "Request failed");
+    throw new ApiError(res.status, t(message ?? "Request failed"));
   }
   return body as T;
 }
@@ -170,6 +175,27 @@ function query(params: Record<string, string | number | boolean | undefined>): s
   const used = Object.entries(params).filter(([, v]) => v !== undefined && v !== "");
   return used.length ? `?${new URLSearchParams(used.map(([k, v]) => [k, String(v)]))}` : "";
 }
+
+// ---------- translation ----------
+
+function shown<C extends Card>(card: C): C {
+  const { front, back } = card;
+  return { ...card, front: cardText(front), back: cardText(back), original: { front, back } };
+}
+
+/** The changes to send. Text you left alone stays as it is stored, and doesn't become a translation. */
+function changed(card: Pick<Card, "id" | "deck_id"> & Partial<Card>, changes: Partial<CardFields & { suspended: boolean }>) {
+  const { original } = card;
+  if (!original) return changes;
+  return {
+    ...changes,
+    ...(changes.front === card.front && { front: original.front }),
+    ...(changes.back === card.back && { back: original.back }),
+  };
+}
+
+const shownDeck = (deck: Deck): Deck => (deck.library_slug ? { ...deck, name: t(deck.name), description: t(deck.description) } : deck);
+const shownExam = <E extends ExamSummary>(exam: E): E => ({ ...exam, name: t(exam.name) });
 
 export type Scope = { deck_id?: number; tag?: string; level?: number };
 
@@ -199,8 +225,8 @@ export const api = {
   me: () => request<User>("/auth/me"),
   version: () => request<{ version: string; edition: string; signups: "open" | "code" | "closed" }>("/version"),
 
-  decks: () => request<Deck[]>("/decks"),
-  deck: (id: number) => request<Deck>(`/decks/${id}`),
+  decks: async () => (await request<Deck[]>("/decks")).map(shownDeck),
+  deck: async (id: number) => shownDeck(await request<Deck>(`/decks/${id}`)),
   createDeck: (name: string, description = "") => send<Deck>("POST", "/decks", { name, description }),
   updateDeck: (id: number, changes: Partial<Pick<Deck, "name" | "description" | "language">>) =>
     send<Deck>("PATCH", `/decks/${id}`, changes),
@@ -210,28 +236,50 @@ export const api = {
   exportCards: (id: number, format: Format) => request<string>(`/decks/${id}/export?format=${format}`),
 
   levels: (deckId: number) => request<Level[]>(`/decks/${deckId}/levels`),
-  cards: (deckId: number) => request<Card[]>(`/decks/${deckId}/cards`),
+  cards: async (deckId: number) => (await request<Card[]>(`/decks/${deckId}/cards`)).map(shown),
   createCard: (deckId: number, card: CardFields) => send<Card>("POST", `/decks/${deckId}/cards`, card),
-  updateCard: (card: Pick<Card, "id" | "deck_id">, changes: Partial<CardFields & { suspended: boolean }>) =>
-    send<Card>("PATCH", `/decks/${card.deck_id}/cards/${card.id}`, changes),
+  updateCard: async (card: Pick<Card, "id" | "deck_id"> & Partial<Card>, changes: Partial<CardFields & { suspended: boolean }>) =>
+    shown(await send<Card>("PATCH", `/decks/${card.deck_id}/cards/${card.id}`, changed(card, changes))),
   deleteCard: (card: Pick<Card, "id" | "deck_id">) => send<void>("DELETE", `/decks/${card.deck_id}/cards/${card.id}`),
 
-  queue: (scope: Scope = {}, limit = 10) =>
-    request<{ cards: QueueCard[]; counts: Counts }>(`/review/queue${query({ ...scope, limit })}`),
-  practice: (scope: Scope & { typed?: boolean; limit?: number }) =>
-    request<QueueCard[]>(`/review/practice${query(scope)}`),
+  queue: async (scope: Scope = {}, limit = 10) => {
+    const queue = await request<{ cards: QueueCard[]; counts: Counts }>(`/review/queue${query({ ...scope, limit })}`);
+    return { ...queue, cards: queue.cards.map((c) => ({ ...shown(c), deck_name: t(c.deck_name) })) };
+  },
+  practice: async (scope: Scope & { typed?: boolean; limit?: number }) =>
+    (await request<QueueCard[]>(`/review/practice${query(scope)}`)).map((c) => ({ ...shown(c), deck_name: t(c.deck_name) })),
   grade: (cardId: number, grade: Grade, duration_ms: number) =>
     send<{ card: Card; counts: Counts }>("POST", `/review/cards/${cardId}`, { grade, duration_ms }),
   undo: () => send<Card>("POST", "/review/undo"),
-  stats: () => request<Stats>("/review/stats"),
+  stats: async (): Promise<Stats> => {
+    const stats = await request<Stats>("/review/stats");
+    return {
+      ...stats,
+      decks: stats.decks?.map((d) => ({ ...d, name: t(d.name) })),
+      hardest: stats.hardest?.map((c) => ({ ...c, front: cardText(c.front), deck: t(c.deck) })),
+    };
+  },
 
-  library: () => request<LibraryDeck[]>("/library"),
+  library: async () =>
+    (await request<LibraryDeck[]>("/library")).map((d) => ({ ...d, name: t(d.name), description: t(d.description), group: t(d.group), levels: d.levels.map((l) => t(l)) })),
   install: (slug: string, key?: string) => send<ImportResult & { deck_id: number }>("POST", `/library/${slug}`, key === undefined ? undefined : { key }),
 
-  exams: () => request<ExamSummary[]>("/exams"),
-  exam: (slug: string) => request<ExamPaper>(`/exams/${slug}`),
-  submitExam: (slug: string, answers: Record<string, string>, seconds: number) =>
-    send<ExamResult>("POST", `/exams/${slug}`, { answers, seconds }),
+  exams: async () => (await request<ExamSummary[]>("/exams")).map(shownExam),
+  exam: async (slug: string): Promise<ExamPaper> => {
+    const exam = shownExam(await request<ExamPaper>(`/exams/${slug}`));
+    const paper = exam.paper.map((q) => ({
+      ...q,
+      prompt: examText(q.prompt),
+      back: examText(q.back),
+      options: q.options.map((o) => ({ ...o, text: examText(o.text) })),
+    }));
+    return { ...exam, paper };
+  },
+  submitExam: async (slug: string, answers: Record<string, string>, seconds: number): Promise<ExamResult> => {
+    const result = await send<ExamResult>("POST", `/exams/${slug}`, { answers, seconds });
+    const marks = result.marks.map((m) => ({ ...m, prompt: examText(m.prompt), chosen: examText(m.chosen), correct: examText(m.correct), why: examText(m.why) }));
+    return { ...result, marks };
+  },
 
   settings: (changes: Partial<Settings>) => send<User>("PATCH", "/account/settings", changes),
   changeUsername: (username: string, password: string) => send<User>("POST", "/account/username", { username, password }),

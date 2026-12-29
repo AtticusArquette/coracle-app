@@ -5,6 +5,7 @@ import { Button, Panel, SvgBoat } from "../src/hud";
 import { TypedAnswer } from "../src/TypedAnswer";
 import samples from "./samples.json";
 import type { Sample } from "./library.ts";
+import { cardText, t } from "../src/i18n.ts";
 
 const DRILLS = samples.drills as Sample[];
 const FILES = ["app.log", "config.json", "access.log"];
@@ -25,38 +26,38 @@ export function Drill() {
       <SvgBoat mood={solved ? "happy" : "idle"} charge={0} beat={0} />
       <Panel tone={solved ? "lime" : ""}>
         <p className="muted">
-          Try one. {at + 1} of {DRILLS.length}
+          {t("Try one. {n} of {all}", { n: at + 1, all: DRILLS.length })}
         </p>
         <div className="front">
-          <Markdown text={card.front} />
+          <Markdown text={cardText(card.front)} />
         </div>
         <TypedAnswer key={at} card={card} revealed={shown} onSolved={() => setSolved(true)} calm />
         {(solved || shown) && (
           <div className="after">
             {shown && !solved && <pre className="accepted">{card.answers.split("\n")[0]}</pre>}
-            <Markdown text={card.back} />
+            <Markdown text={cardText(card.back)} />
           </div>
         )}
         <div className="row">
           {solved ? (
             last ? (
               <a className="btn primary" href="/app#/try">
-                That's all three. Keep going
+                {t("That's all three. Keep going")}
               </a>
             ) : (
               <Button className="primary" onClick={next}>
-                Next one
+                {t("Next one")}
               </Button>
             )
           ) : (
             <>
               {!shown && (
                 <Button className="quiet" onClick={() => setShown(true)}>
-                  Show me the answer
+                  {t("Show me the answer")}
                 </Button>
               )}
               <span className="muted">
-                Not sure? Have a look first: <code>cat {FILES[at]}</code>
+                {t("Not sure? Have a look first:")} <code>cat {FILES[at]}</code>
               </span>
             </>
           )}

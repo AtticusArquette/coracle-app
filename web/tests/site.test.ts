@@ -31,11 +31,11 @@ test("the locked deck has no public page", () => {
   for (const deck of samples.decks) assert.ok(!locked.includes(deck.slug), deck.slug);
 });
 
-function visit({ hash = "", search = "", token = "", installed = false, blocked = false }) {
+function visit({ hash = "", search = "", token = "", installed = false, blocked = false, lang = "", pathname = "/" }) {
   let to = "";
-  const storage = { getItem: () => token || null };
+  const storage = { getItem: (key: string) => (key === "coracle.lang" ? lang : token) || null };
   const window = {
-    location: { hash, search, replace: (url: string) => void (to = url) },
+    location: { hash, search, pathname, replace: (url: string) => void (to = url) },
     matchMedia: () => ({ matches: installed }),
     localStorage: storage,
     get sessionStorage() {
@@ -56,4 +56,7 @@ test("the front page sends the right people to the app", () => {
   assert.equal(visit({ token: "t" }), "/app");
   assert.equal(visit({ installed: true }), "/app");
   assert.equal(visit({ token: "t", search: "?home" }), "");
+  assert.equal(visit({ lang: "zh" }), "/zh");
+  assert.equal(visit({ lang: "zh", pathname: "/zh" }), "");
+  assert.equal(visit({ lang: "zh", search: "?home" }), "");
 });

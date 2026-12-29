@@ -3,6 +3,7 @@ import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { api, type Deck, type Stats, type User } from "./api";
 import { Boat, Button, ChargeBar, Gauge, LimitNote, nameOf, Panel } from "./hud";
 import { Badge, type Earned, Reef, Sprite } from "./Sprites";
+import { t } from "./i18n.ts";
 
 const RANKS: [number, string][] = [
   [0, "Deckhand"],
@@ -40,11 +41,11 @@ export function Home({ go, user, badges }: { go: (to: string) => void; user: Use
     try {
       go(`/deck/${(await api.createDeck(name)).id}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't make the deck");
+      setError(err instanceof Error ? err.message : t("Couldn't make the deck"));
     }
   }
 
-  if (!decks || !stats) return <p className="muted">{error || "Loading…"}</p>;
+  if (!decks || !stats) return <p className="muted">{error || t("Loading…")}</p>;
   const today = stats.reviewed_today + stats.due_now;
   const progress = today ? stats.reviewed_today / today : 0;
   const mature = stats.stages?.mature ?? 0;
@@ -54,9 +55,9 @@ export function Home({ go, user, badges }: { go: (to: string) => void; user: Use
   return (
     <>
       <div className="bridge">
-        <Gauge value={progress} label={`${stats.reviewed_today} of ${today} cards done today`} tone="cyan" segments={16}>
+        <Gauge value={progress} label={t("{n} of {all} cards done today", { n: stats.reviewed_today, all: today })} tone="cyan" segments={16}>
           <strong>{stats.due_now}</strong>
-          <small>to do</small>
+          <small>{t("to do")}</small>
         </Gauge>
         <div className="bridge-mid">
           <p className="hello">
@@ -65,49 +66,49 @@ export function Home({ go, user, badges }: { go: (to: string) => void; user: Use
               <Badge key={b.slug} {...b} size={38} />
             ))}
           </p>
-          <h1>{stats.due_now ? "Ready to cast off" : decks.length ? "All clear for today" : "Your boat is empty"}</h1>
+          <h1>{stats.due_now ? t("Ready to cast off") : decks.length ? t("All clear for today") : t("Your boat is empty")}</h1>
           <p>
             {stats.due_now
-              ? `${stats.due_now} ${stats.due_now === 1 ? "card is" : "cards are"} waiting. ${stats.reviewed_today ? `${stats.reviewed_today} done so far.` : ""}`
+              ? `${t(stats.due_now === 1 ? "1 card is waiting." : "{n} cards are waiting.", { n: stats.due_now })} ${stats.reviewed_today ? t("{n} done so far.", { n: stats.reviewed_today }) : ""}`
               : decks.length
-                ? "Everything due has been studied. Come back tomorrow, or practise typing."
-                : "Load some decks from the library to get going."}
+                ? t("Everything due has been studied. Come back tomorrow, or practise typing.")
+                : t("Load some decks from the library to get going.")}
           </p>
           {stats.due_now === 0 && stats.held_back > 0 && <LimitNote waiting={stats.held_back} />}
           <div className="row">
             {stats.due_now > 0 ? (
               <Button className="primary big" onClick={() => go("/study")}>
-                Start studying
+                {t("Start studying")}
               </Button>
             ) : decks.length ? (
               <Button className="primary big" onClick={() => go("/terminal")}>
-                Practise typing
+                {t("Practise typing")}
               </Button>
             ) : (
               <Button className="primary big" onClick={() => go("/library")}>
-                Open the library
+                {t("Open the library")}
               </Button>
             )}
           </div>
         </div>
         <Boat mood={stats.due_now ? "idle" : "happy"} charge={progress} beat={0} />
-        <Gauge value={Math.min(1, stats.streak_days / 7)} label={`${stats.streak_days} day streak`} tone="amber" segments={7}>
+        <Gauge value={Math.min(1, stats.streak_days / 7)} label={t("{n} day streak", { n: stats.streak_days })} tone="amber" segments={7}>
           <strong>{stats.streak_days}</strong>
-          <small>{stats.streak_days === 1 ? "day" : "days"} in a row</small>
+          <small>{t(stats.streak_days === 1 ? "day in a row" : "days in a row")}</small>
         </Gauge>
       </div>
 
       {stats.stages && decks.length > 0 && (
         <div className="rank">
-          <strong>{title}</strong>
-          <ChargeBar value={mature - from} max={(next?.[0] ?? mature) - from || 1} label="Progress to the next rank" cells={24} />
+          <strong>{t(title)}</strong>
+          <ChargeBar value={mature - from} max={(next?.[0] ?? mature) - from || 1} label={t("Progress to the next rank")} cells={24} />
           <span className="muted">
-            {next ? `${next[0] - mature} more cards in long-term memory to ${next[1]}` : `${mature} cards in long-term memory`}
+            {next ? t("{n} more cards in long-term memory to {rank}", { n: next[0] - mature, rank: t(next[1]) }) : t("{n} cards in long-term memory", { n: mature })}
           </span>
         </div>
       )}
 
-      <h2>Decks</h2>
+      <h2>{t("Decks")}</h2>
       <ul className="decks compact">
         {decks.map((d) => {
           const learned = perDeck.get(d.id);
@@ -118,13 +119,13 @@ export function Home({ go, user, badges }: { go: (to: string) => void; user: Use
                 <button className="deck-name" onClick={() => go(`/deck/${d.id}`)}>
                   {d.name}
                 </button>
-                <ChargeBar value={learned?.seen ?? 0} max={d.card_count} label={`${learned?.seen ?? 0} of ${d.card_count} cards started`} cells={12} />
+                <ChargeBar value={learned?.seen ?? 0} max={d.card_count} label={t("{n} of {all} cards started", { n: learned?.seen ?? 0, all: d.card_count })} cells={12} />
                 <div className="deck-foot">
                   <span>
-                    <b className={d.due_count ? "due" : ""}>{d.due_count}</b> due <b className={d.new_count ? "new" : ""}>{d.new_count}</b> new
+                    <b className={d.due_count ? "due" : ""}>{d.due_count}</b> {t("due")} <b className={d.new_count ? "new" : ""}>{d.new_count}</b> {t("new")}
                   </span>
                   <Button disabled={d.due_count + d.new_count === 0} onClick={() => go(`/study?deck=${d.id}`)}>
-                    Study
+                    {t("Study")}
                   </Button>
                 </div>
               </Panel>
@@ -133,10 +134,10 @@ export function Home({ go, user, badges }: { go: (to: string) => void; user: Use
         })}
       </ul>
       <form className="row add" onSubmit={add}>
-        <input aria-label="New deck name" placeholder="Name a new deck" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} />
-        <Button type="submit">Make deck</Button>
+        <input aria-label={t("New deck name")} placeholder={t("Name a new deck")} required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} />
+        <Button type="submit">{t("Make deck")}</Button>
         <Button className="quiet" onClick={() => go("/library")}>
-          Browse the library
+          {t("Browse the library")}
         </Button>
       </form>
       {error && <p className="error">{error}</p>}

@@ -27,6 +27,7 @@ the tab. Make an account before then and you keep it. There is also a link strai
   safe imitations that remember what you did, so there is nothing to install and nothing to pay for
 - **A timed master exam** for every deck, and a badge from the crew when you pass
 - **Your own decks:** write cards, or import them from Markdown or CSV
+- **English and 简体中文**: switch at the top of the front page
 - **No email address needed**, no adverts and no tracking. Download everything, or delete your
   account, from Settings
 

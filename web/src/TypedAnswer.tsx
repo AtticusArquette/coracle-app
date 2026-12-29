@@ -3,6 +3,7 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { QueueCard } from "./api";
 import { matches } from "./match.ts";
+import { t } from "./i18n.ts";
 
 export type TypedResult = { solved: boolean; tries: number };
 type Line = { kind: "in" | "out" | "err" | "note"; text: string };
@@ -53,9 +54,9 @@ export function TypedAnswer({ card, revealed, onSolved, calm = false }: Props) {
       correct = result.correct;
     } else {
       correct = matches(typed, answers);
-      if (!correct) added.push({ kind: "note", text: "Not one of the accepted answers. Try again, or show the answer." });
+      if (!correct) added.push({ kind: "note", text: t("Not one of the accepted answers. Try again, or show the answer.") });
     }
-    if (correct) added.push({ kind: "note", text: revealed ? "That's it. Now it's in your fingers." : "Correct." });
+    if (correct) added.push({ kind: "note", text: revealed ? t("That's it. Now it's in your fingers.") : t("Correct.") });
     setLines((old) => [...old, ...added]);
     setTries(tries + 1);
     if (correct) {
@@ -72,8 +73,8 @@ export function TypedAnswer({ card, revealed, onSolved, calm = false }: Props) {
   return (
     <div className={`term ${state === "solved" ? "solved" : ""}`} key={shake} data-shake={shake > 0 || undefined}>
       <div className="term-bar">
-        <span>{runs ? "bash: runs for real, on practice files" : "type the answer"}</span>
-        {runs && <span>every command starts from the same files</span>}
+        <span>{runs ? t("bash: runs for real, on practice files") : t("type the answer")}</span>
+        {runs && <span>{t("every command starts from the same files")}</span>}
       </div>
       <div className="term-screen" ref={screen} onClick={() => input.current?.focus()}>
         {lines.map((line, i) => (
@@ -94,8 +95,8 @@ export function TypedAnswer({ card, revealed, onSolved, calm = false }: Props) {
                 if (e.key === "Escape") e.currentTarget.blur();
                 if (e.key === "ArrowUp" && !value) setValue(lines.findLast((l) => l.kind === "in")?.text ?? "");
               }}
-              aria-label="Type your answer"
-              placeholder={revealed ? "now type it once yourself" : calm && lines.length === 0 ? "type your command here" : ""}
+              aria-label={t("Type your answer")}
+              placeholder={revealed ? t("now type it once yourself") : calm && lines.length === 0 ? t("type your command here") : ""}
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"

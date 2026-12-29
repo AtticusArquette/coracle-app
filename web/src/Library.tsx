@@ -5,6 +5,7 @@ import { describe } from "./DeckPage";
 import { Button, Panel } from "./hud";
 import { toneOf } from "./levels.ts";
 import { Reef, Sprite } from "./Sprites";
+import { t } from "./i18n.ts";
 
 export function Library({ go }: { go: (to: string) => void }) {
   const [decks, setDecks] = useState<LibraryDeck[] | null>(null);
@@ -28,7 +29,7 @@ export function Library({ go }: { go: (to: string) => void }) {
       }
       await load();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Couldn't add the deck");
+      setError(e instanceof Error ? e.message : t("Couldn't add the deck"));
     } finally {
       setBusy("");
     }
@@ -47,15 +48,15 @@ export function Library({ go }: { go: (to: string) => void }) {
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) await new Promise((done) => setTimeout(done, 1900));
       await load();
       setOpened(false);
-      setMessage("X marks the spot. The booty is yours.");
+      setMessage(t("X marks the spot. The booty is yours."));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't try the key");
+      setError(err instanceof Error ? err.message : t("Couldn't try the key"));
     } finally {
       setBusy("");
     }
   }
 
-  if (!decks) return <p className="muted">{error || "Loading…"}</p>;
+  if (!decks) return <p className="muted">{error || t("Loading…")}</p>;
   const missing = decks.filter((d) => !d.installed_deck_id && !d.locked);
   const groups = [...new Set(decks.map((d) => d.group))];
 
@@ -63,17 +64,17 @@ export function Library({ go }: { go: (to: string) => void }) {
     <>
       <div className="page-head">
         <div>
-          <h1>Library</h1>
-          <p className="muted">Decks about running things for real, graded by the exams that cover them. Yours to edit once added.</p>
+          <h1>{t("Library")}</h1>
+          <p className="muted">{t("Decks about running things for real, graded by the exams that cover them. Yours to edit once added.")}</p>
         </div>
         <div className="row">
           {missing.length > 1 && (
             <Button className="primary" disabled={busy !== ""} onClick={() => install(missing)}>
-              Add all {missing.length}
+              {t("Add all {n}", { n: missing.length })}
             </Button>
           )}
           <Button className="phone-only" aria-pressed={full} onClick={() => setFull(!full)}>
-            {full ? "Compact view" : "Show details"}
+            {full ? t("Compact view") : t("Show details")}
           </Button>
         </div>
       </div>
@@ -100,25 +101,26 @@ export function Library({ go }: { go: (to: string) => void }) {
                     </ul>
                     <div className="deck-foot">
                       <span className="muted">
-                        {d.card_count} cards{d.typed_count > 0 && `, ${d.typed_count} typed`}
+                        {t("{n} cards", { n: d.card_count })}
+                        {d.typed_count > 0 && t(", {n} typed", { n: d.typed_count })}
                       </span>
                       {d.locked ? (
                         <form className="unlock" onSubmit={(e) => void unlock(e, d)}>
-                          <input name="key" type="password" required maxLength={200} placeholder="Key" aria-label="Key for the Hidden Booty" autoComplete="off" />
+                          <input name="key" type="password" required maxLength={200} placeholder={t("Key")} aria-label={t("Key for the Hidden Booty")} autoComplete="off" />
                           <Button type="submit" disabled={busy !== ""}>
-                            {busy === d.slug ? "Trying…" : "Unlock"}
+                            {busy === d.slug ? t("Trying…") : t("Unlock")}
                           </Button>
                         </form>
                       ) : d.installed_deck_id ? (
                         <span className="row">
                           <Button className="quiet" disabled={busy !== ""} onClick={() => install([d])}>
-                            Update
+                            {t("Update")}
                           </Button>
-                          <Button onClick={() => go(`/deck/${d.installed_deck_id}`)}>Open</Button>
+                          <Button onClick={() => go(`/deck/${d.installed_deck_id}`)}>{t("Open")}</Button>
                         </span>
                       ) : (
                         <Button disabled={busy !== ""} onClick={() => install([d])}>
-                          {busy === d.slug ? "Adding…" : "Add"}
+                          {busy === d.slug ? t("Adding…") : t("Add")}
                         </Button>
                       )}
                     </div>

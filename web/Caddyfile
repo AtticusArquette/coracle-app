@@ -48,7 +48,7 @@
 	# The app's own pages come after a #, which browsers keep to themselves, so there's nothing to fall back to.
 	handle {
 		# One address per page: /app/ becomes /app.
-		@slash path_regexp slash ^/([a-z-]+)/$
+		@slash path_regexp slash ^/((?:zh/)?[a-z-]+)/$
 		redir @slash /{re.slash.1} 301
 
 		# Files in /assets have a hash of their contents in the name, so browsers can keep them.

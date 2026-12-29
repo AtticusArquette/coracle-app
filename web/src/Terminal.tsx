@@ -6,6 +6,7 @@ import type { Job, Section } from "./practice/jobs.ts";
 import { finishedJobs, saveJobs } from "./progress.ts";
 import type { Shell } from "./sandbox.ts";
 import { Sprite } from "./Sprites";
+import { t } from "./i18n.ts";
 
 type Line = { kind: "in" | "out" | "err" | "note"; text: string; at?: string };
 /** Text with `code` in it. */
@@ -50,13 +51,13 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
       setStep(0);
       setHint(false);
       setCwd(place());
-      setLines([{ kind: "note", text: found.welcome }]);
+      setLines([{ kind: "note", text: t(found.welcome) }]);
       setBusy(false);
     },
     [tab],
   );
   useEffect(() => {
-    connect(null).catch(() => setLines([{ kind: "err", text: "The shell didn't load. Check the connection and reload the page." }]));
+    connect(null).catch(() => setLines([{ kind: "err", text: t("The shell didn't load. Check the connection and reload the page.") }]));
   }, [connect]);
   useEffect(() => {
     void screen.current?.scrollTo(0, screen.current.scrollHeight);
@@ -78,7 +79,7 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
     const current = job?.steps[step];
     if (job && current && (await shell.current.finished(current, command, result))) {
       const last = step + 1 === job.steps.length;
-      added.push({ kind: "note", text: last ? `✔ Job done: ${job.title}` : `✔ Step ${step + 1} of ${job.steps.length}` });
+      added.push({ kind: "note", text: last ? `✔ ${t("Job done:")} ${t(job.title)}` : `✔ ${t("Step {n} of {all}", { n: step + 1, all: job.steps.length })}` });
       setStep(step + 1);
       setHint(false);
       if (last && section) {
@@ -128,22 +129,22 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
     <>
       <div className="page-head">
         <div>
-          <h1>Terminal</h1>
+          <h1>{t("Terminal")}</h1>
           <p className="muted">
             {section && !section.real
-              ? "Bash is real. The tools are practice versions that remember what you do. They run in this tab and can't reach a real account."
-              : "Real Bash, in this tab only. Break anything you like: Start again puts it back."}
+              ? t("Bash is real. The tools are practice versions that remember what you do. They run in this tab and can't reach a real account.")
+              : t("Real Bash, in this tab only. Break anything you like: Start again puts it back.")}
           </p>
         </div>
         <div className="row">
-          {!guest && <Button onClick={() => go("/study?practice=typed")}>10 typing drills</Button>}
-          <Button onClick={() => void connect(job)}>Start again</Button>
+          {!guest && <Button onClick={() => go("/study?practice=typed")}>{t("10 typing drills")}</Button>}
+          <Button onClick={() => void connect(job)}>{t("Start again")}</Button>
         </div>
       </div>
-      <div className="tabs" role="tablist" aria-label="Sections">
+      <div className="tabs" role="tablist" aria-label={t("Sections")}>
         {TABS.map(([id, name]) => (
           <button key={id} type="button" role="tab" aria-selected={section?.id === id} onClick={() => go(`/terminal?in=${id}`)}>
-            {name}
+            {t(name)}
           </button>
         ))}
       </div>
@@ -152,17 +153,17 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
         <Panel tone={toneOf(job.level)} className="job">
           <div className="page-head">
             <div>
-              <h2>{job.title}</h2>
-              <p><Plain text={job.story} /></p>
+              <h2>{t(job.title)}</h2>
+              <p><Plain text={t(job.story)} /></p>
             </div>
             <Button className="quiet" onClick={() => void connect(null)}>
-              Leave the job
+              {t("Leave the job")}
             </Button>
           </div>
           <ol>
             {job.steps.map((s, i) => (
               <li key={s.goal} className={i < step ? "done" : i === step ? "now" : ""} aria-current={i === step ? "step" : undefined}>
-                <Plain text={s.goal} />
+                <Plain text={t(s.goal)} />
               </li>
             ))}
           </ol>
@@ -173,11 +174,11 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
               </button>
             ) : (
               <Button className="quiet" onClick={() => setHint(true)}>
-                Show me one way
+                {t("Show me one way")}
               </Button>
             )
           ) : (
-            <p className="ok"><Plain text={job.lesson} /></p>
+            <p className="ok"><Plain text={t(job.lesson)} /></p>
           )}
         </Panel>
       )}
@@ -204,7 +205,7 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={onKey}
               readOnly={busy}
-              aria-label="Command"
+              aria-label={t("Command")}
               autoComplete="off"
               autoCapitalize="off"
               autoCorrect="off"
@@ -216,16 +217,17 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
 
       {section && (
         <>
-          <h2>Jobs</h2>
+          <h2>{t("Jobs")}</h2>
           <ul className="decks jobs">
             {section.jobs.map((j) => (
               <li key={j.id}>
                 <Panel tone={toneOf(j.level)}>
-                  <h3>{j.title}</h3>
-                  <p><Plain text={j.story} /></p>
+                  <h3>{t(j.title)}</h3>
+                  <p><Plain text={t(j.story)} /></p>
                   <div className="deck-foot">
                     <span className="muted">
-                      Level {j.level}, {j.steps.length} steps{finished.includes(`${section.id}/${j.id}`) && <b className="ok"> ✔ done</b>}
+                      {t("Level {level}, {n} steps", { level: j.level, n: j.steps.length })}
+                      {finished.includes(`${section.id}/${j.id}`) && <b className="ok"> {t("✔ done")}</b>}
                     </span>
                     <Button
                       onClick={() => {
@@ -233,7 +235,7 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
                         window.scrollTo(0, 0);
                       }}
                     >
-                      {finished.includes(`${section.id}/${j.id}`) ? "Again" : "Start"}
+                      {finished.includes(`${section.id}/${j.id}`) ? t("Again") : t("Start")}
                     </Button>
                   </div>
                 </Panel>
@@ -243,18 +245,18 @@ export function Terminal({ go, tab, guest = false }: { go: (to: string) => void;
           <Panel className="tools">
             <div className="with-sprite">
               <div>
-                <h2>What people really type</h2>
+                <h2>{t("What people really type")}</h2>
                 <ul className="examples">
                   {section.examples.map((e) => (
                     <li key={e.command}>
-                      <span>{e.why}</span>
+                      <span>{t(e.why)}</span>
                       <button type="button" className="chip" onClick={() => put(e.command)}>
                         {e.command}
                       </button>
                     </li>
                   ))}
                 </ul>
-                <p className="muted">Press one to put it in the terminal, change it if you like, then press Enter. Or type it yourself: that's what makes it stick.</p>
+                <p className="muted">{t("Press one to put it in the terminal, change it if you like, then press Enter. Or type it yourself: that's what makes it stick.")}</p>
               </div>
               <Sprite slug={section.slug} size={150} />
             </div>

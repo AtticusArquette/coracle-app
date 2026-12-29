@@ -6,7 +6,7 @@ import { Exams } from "./Exams";
 import { Home } from "./Home";
 import { BadgesPage } from "./BadgesPage";
 import { ExamPage } from "./ExamPage";
-import { Boat, BugLink, Button, CodeCard, GithubLink, GuestBar, HomepageLink, KofiLink, logOut, nameOf, Panel, ThanksDialog, YouTubeLink } from "./hud";
+import { Boat, BugLink, Button, CodeCard, GithubLink, GuestBar, HomepageLink, KofiLink, LanguageSwitch, logOut, nameOf, Panel, ThanksDialog, YouTubeLink } from "./hud";
 import { Library } from "./Library";
 import { PrivacyPage } from "./PrivacyPage";
 import { keepGuestJobs } from "./progress.ts";
@@ -17,6 +17,7 @@ import { Study } from "./Study";
 import { Terminal } from "./Terminal";
 import { countLogin } from "./thanks.ts";
 import { Welcome } from "./Welcome";
+import { t } from "./i18n.ts";
 
 // Pages live after the # (such as #/deck/3), so the back button and bookmarks work without
 // a routing library.
@@ -76,15 +77,15 @@ export default function App() {
     };
   }, []);
 
-  if (checking) return <main className="shell muted">Loading…</main>;
+  if (checking) return <main className="shell muted">{t("Loading…")}</main>;
   if (offline) {
     return (
       <main className="shell">
         <Panel tone="coral">
-          <h1>Can't reach the server</h1>
-          <p>You're still logged in. If you run Coracle yourself, check that its API is up: docker compose ps</p>
+          <h1>{t("Can't reach the server")}</h1>
+          <p>{t("You're still logged in. If you run Coracle yourself, check that its API is up: docker compose ps")}</p>
           <Button className="primary" onClick={() => location.reload()}>
-            Try again
+            {t("Try again")}
           </Button>
         </Panel>
       </main>
@@ -95,7 +96,7 @@ export default function App() {
       <main className="shell">
         <PrivacyPage />
         <p className="row">
-          <Button onClick={() => go("/")}>Back to Coracle</Button>
+          <Button onClick={() => go("/")}>{t("Back to Coracle")}</Button>
         </p>
       </main>
     );
@@ -121,7 +122,10 @@ export default function App() {
     return (
       <>
         {user.guest && <GuestBar />}
-        <HomepageLink />
+        <div className="row between top-row">
+          <HomepageLink />
+          <LanguageSwitch />
+        </div>
         <Welcome
           guest={user.guest}
           pick={path === "/try" ? params.get("deck") : null}
@@ -138,7 +142,7 @@ export default function App() {
 
   return (
     <div className={`app ${studying ? "focus" : ""}`}>
-      <nav aria-label="Main">
+      <nav aria-label={t("Main")}>
         <a className="brand" href="#/">
           Coracle
         </a>
@@ -158,7 +162,7 @@ export default function App() {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {icon}
             </svg>
-            <span>{label}</span>
+            <span>{t(label)}</span>
           </a>
         ))}
         <GithubLink />
@@ -166,14 +170,19 @@ export default function App() {
         <KofiLink />
         <BugLink />
         <button className="logout" onClick={() => logOut(user, setUser)}>
-          {user.guest ? "Log in" : "Log out"}
+          {user.guest ? t("Log in") : t("Log out")}
         </button>
       </nav>
       {thanks && !studying && <ThanksDialog onClose={() => setThanks(false)} />}
       <div className="page">
         {user.guest && <GuestBar />}
         <main className="shell">
-          {path === "/" && <HomepageLink className="narrow-only" />}
+          {path === "/" && (
+            <div className="row between">
+              <LanguageSwitch />
+              <HomepageLink className="narrow-only" />
+            </div>
+          )}
           {studying ? (
             <Study
               key={search}
@@ -216,9 +225,10 @@ function TerminalOnly({ tab }: { tab: string }) {
       <main className="shell">
         <p className="row">
           <a className="btn" href="#/">
-            Decks, study and exams
+            {t("Decks, study and exams")}
           </a>
           <HomepageLink />
+          <LanguageSwitch />
         </p>
         <Terminal go={go} tab={tab} guest />
       </main>
@@ -268,7 +278,7 @@ function Login({ onLogin, guest }: { onLogin: (u: User) => void; guest: boolean 
         onLogin(await api.me());
       }
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Can't reach the server");
+      setError(err instanceof ApiError ? err.message : t("Can't reach the server"));
     } finally {
       setBusy(false);
     }
@@ -282,7 +292,7 @@ function Login({ onLogin, guest }: { onLogin: (u: User) => void; guest: boolean 
       await api.skipLogin();
       onLogin(await api.me());
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Can't reach the server");
+      setError(err instanceof ApiError ? err.message : t("Can't reach the server"));
       setBusy(false);
     }
   }
@@ -304,79 +314,82 @@ function Login({ onLogin, guest }: { onLogin: (u: User) => void; guest: boolean 
 
   return (
     <main className="shell login">
-      <HomepageLink />
+      <div className="row between">
+        <HomepageLink />
+        <LanguageSwitch />
+      </div>
       <Boat mood={code ? "happy" : "idle"} charge={0} beat={0} />
       <h1 className="wordmark">Coracle</h1>
-      <p className="tagline">Free DevOps flashcards, with answers you type into a Bash shell in your browser.</p>
+      <p className="tagline">{t("Free DevOps flashcards, with answers you type into a Bash shell in your browser.")}</p>
       <Panel tone={code ? "amber" : ""}>
         {code ? (
           <form onSubmit={enter}>
-            <h2>Keep your recovery code</h2>
+            <h2>{t("Keep your recovery code")}</h2>
             <p>
-              It's the only way back in if you forget your password, because Coracle doesn't have your email address. It won't be shown again
-              {lost && ", and your old one no longer works"}.
+              {t("It's the only way back in if you forget your password, because Coracle doesn't have your email address. It won't be shown again.")}
+              {lost && ` ${t("Your old one no longer works.")}`}
             </p>
             <CodeCard {...code} />
             <label className="pick">
               <input type="checkbox" required />
-              <span>I've saved it somewhere safe</span>
+              <span>{t("I've saved it somewhere safe")}</span>
             </label>
             <Button type="submit" className="primary wide">
-              Come aboard
+              {t("Come aboard")}
             </Button>
           </form>
         ) : (
           <form onSubmit={submit}>
-            <h2>{isNew ? "Create an account" : lost ? "Forgot your password" : "Log in"}</h2>
-            {guest && <p>Your decks, reviews and exam results come with you.</p>}
+            <h2>{isNew ? t("Create an account") : lost ? t("Forgot your password") : t("Log in")}</h2>
+            {guest && <p>{t("Your decks, reviews and exam results come with you.")}</p>}
             <label>
-              Username {isNew && <small>3 to 30 letters, digits, - or _. It needn't be your real name</small>}
+              {t("Username")} {isNew && <small>{t("3 to 30 letters, digits, - or _. It needn't be your real name")}</small>}
               <input
                 name="username"
                 required
                 autoComplete="username"
                 autoCapitalize="none"
                 spellCheck={false}
-                {...(isNew && { minLength: 3, maxLength: 30, pattern: "[A-Za-z0-9_\\-]+", title: "Letters, digits, - and _ only" })}
+                {...(isNew && { minLength: 3, maxLength: 30, pattern: "[A-Za-z0-9_\\-]+", title: t("Letters, digits, - and _ only") })}
               />
             </label>
             {lost && (
               <label>
-                Recovery code <small>You were given it when you made your account</small>
+                {t("Recovery code")} <small>{t("You were given it when you made your account")}</small>
                 <input name="recovery" required autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={100} />
               </label>
             )}
             <label>
-              {lost ? "New password" : "Password"} {(isNew || lost) && <small>8 characters or more</small>}
+              {lost ? t("New password") : t("Password")} {(isNew || lost) && <small>{t("8 characters or more")}</small>}
               <input type="password" name="password" required minLength={isNew || lost ? 8 : 1} maxLength={128} autoComplete={isNew || lost ? "new-password" : "current-password"} />
             </label>
             {isNew && signups === "code" && (
               <label>
-                Invite code
+                {t("Invite code")}
                 <input name="code" required autoComplete="off" />
               </label>
             )}
             {error && <p className="error">{error}</p>}
             <Button type="submit" className="primary wide" disabled={busy}>
-              {isNew ? "Create account" : lost ? "Set new password" : "Log in"}
+              {isNew ? t("Create account") : lost ? t("Set new password") : t("Log in")}
             </Button>
             {mode !== "login" ? (
               <Button className="quiet" onClick={guest ? () => go("/") : change("login")}>
-                {guest ? "Not now" : "Back to log in"}
+                {guest ? t("Not now") : t("Back to log in")}
               </Button>
             ) : (
               <>
                 <Button className="wide skip-login" disabled={busy} onClick={() => void skip()}>
-                  Skip login
+                  {t("Skip login")}
                 </Button>
-                <p className="skip-note">Your progress will be lost when you close the tab.</p>
+                <p className="skip-note">{t("Your progress will be lost when you close the tab.")}</p>
                 {signups !== "closed" && (
                   <Button className="quiet" onClick={change("register")}>
-                    New here? Create an account
+                    {t("New here? Create an account")}
                   </Button>
                 )}
                 <Button className="quiet" onClick={change("recover")}>
-                  Forgot your password?
+                  {t("Forgot your password?")}
                 </Button>
               </>
             )}
@@ -388,7 +401,7 @@ function Login({ onLogin, guest }: { onLogin: (u: User) => void; guest: boolean 
         <YouTubeLink />
         <KofiLink />
         <BugLink />
-        <a href="#/privacy">Privacy</a>
+        <a href="#/privacy">{t("Privacy")}</a>
       </p>
       <Reef />
     </main>

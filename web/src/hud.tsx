@@ -4,6 +4,8 @@ import { api, type Grade, setToken, type User } from "./api";
 import { download } from "./download";
 import { saveJobs } from "./progress.ts";
 import { neverAgain } from "./thanks.ts";
+import { type Lang, language, LANGUAGES, pageIn, saveLanguage, t } from "./i18n.ts";
+import { Rich } from "./Rich";
 
 /** A point on a circle, with 0 at the top and going clockwise. */
 function polar(radius: number, turn: number): string {
@@ -57,17 +59,18 @@ export const GRADES: { grade: Grade; name: string; hint: string }[] = [
 ];
 
 export function wait(minutes: number): string {
-  if (minutes < 60) return `${Math.max(1, Math.round(minutes))} min`;
-  if (minutes < 60 * 24) return `${Math.round(minutes / 60)} h`;
+  const round = (n: number) => n.toFixed(1).replace(".0", "");
+  if (minutes < 60) return t("{n} min", { n: Math.max(1, Math.round(minutes)) });
+  if (minutes < 60 * 24) return t("{n} h", { n: Math.round(minutes / 60) });
   const days = Math.round(minutes / 60 / 24);
-  if (days < 31) return days === 1 ? "1 day" : `${days} days`;
-  if (days < 365) return `${(days / 30.4).toFixed(1).replace(".0", "")} mo`;
-  return `${(days / 365).toFixed(1).replace(".0", "")} yr`;
+  if (days < 31) return t(days === 1 ? "1 day" : "{n} days", { n: days });
+  if (days < 365) return t("{n} mo", { n: round(days / 30.4) });
+  return t("{n} yr", { n: round(days / 365) });
 }
 
 export function GradeOrbs(props: { previews: Record<Grade, number>; suggested?: Grade; disabled: boolean; onGrade: (g: Grade) => void }) {
   return (
-    <div className="orbs" role="group" aria-label="How well did you know it?">
+    <div className="orbs" role="group" aria-label={t("How well did you know it?")}>
       {GRADES.map(({ grade, name, hint }) => (
         <button
           key={grade}
@@ -79,8 +82,8 @@ export function GradeOrbs(props: { previews: Record<Grade, number>; suggested?: 
             <span className="fill" />
             <kbd>{grade}</kbd>
           </span>
-          <strong>{name}</strong>
-          <small>{hint}</small>
+          <strong>{t(name)}</strong>
+          <small>{t(hint)}</small>
           <span className="next">{wait(props.previews[grade])}</span>
         </button>
       ))}
@@ -101,12 +104,12 @@ export function Button({ className = "", ...rest }: ButtonHTMLAttributes<HTMLBut
 }
 
 /** What to call someone. */
-export const nameOf = (user: User) => user.name || (user.guest ? "Guest" : user.username.split("@")[0]);
+export const nameOf = (user: User) => user.name || (user.guest ? t("Guest") : user.username.split("@")[0]);
 
 /** Log out. A guest can't come back, so what they did is deleted. */
 export function logOut(user: User, setUser: (u: null) => void) {
   if (user.guest) {
-    if (!window.confirm("You skipped login, so everything you've done here will be deleted. Carry on?")) return;
+    if (!window.confirm(t("You skipped login, so everything you've done here will be deleted. Carry on?"))) return;
     api.leave().catch(() => {}); // the server does it after about a day anyway
     saveJobs(true, []);
   }
@@ -119,10 +122,39 @@ export function logOut(user: User, setUser: (u: null) => void) {
 export function GuestBar() {
   return (
     <div className="guest-bar" role="note">
-      <span>All progress will be lost unless you create an account.</span>
+      <span>{t("All progress will be lost unless you create an account.")}</span>
       <a className="btn" href="#/register">
-        Create account
+        {t("Create account")}
       </a>
+    </div>
+  );
+}
+
+/** `site`: on the public pages each language has its own address, so these are links there. */
+export function LanguageSwitch({ site }: { site?: (lang: Lang) => string }) {
+  return (
+    <div className="languages" role="group" aria-label={`${t("Language")} / Language`}>
+      {LANGUAGES.map(({ lang, name, locale }) =>
+        site ? (
+          <a key={lang} href={site(lang)} hrefLang={locale} lang={locale} aria-current={language() === lang ? "true" : undefined}>
+            {name}
+          </a>
+        ) : (
+          <button
+            key={lang}
+            type="button"
+            lang={locale}
+            aria-pressed={language() === lang}
+            onClick={() => {
+              if (language() === lang) return;
+              saveLanguage(lang);
+              location.reload(); // every page is drawn afresh; where you were is in the address
+            }}
+          >
+            {name}
+          </button>
+        ),
+      )}
     </div>
   );
 }
@@ -130,11 +162,11 @@ export function GuestBar() {
 /** Back to the front page. "home" because / alone sends anyone who is logged in to the app. */
 export function HomepageLink({ className = "" }: { className?: string }) {
   return (
-    <a className={`homepage ${className}`} href="/?home">
+    <a className={`homepage ${className}`} href={`${pageIn(language(), "/")}?home`}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 12H5M11 5l-7 7 7 7" />
       </svg>
-      <span>Homepage</span>
+      <span>{t("Homepage")}</span>
     </a>
   );
 }
@@ -146,7 +178,7 @@ export function KofiLink() {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 9h2a2.5 2.5 0 0 1 0 5h-2M8 2v3M12 2v3" />
       </svg>
-      <span>Support on Ko-fi</span>
+      <span>{t("Support on Ko-fi")}</span>
     </a>
   );
 }
@@ -157,7 +189,7 @@ export function GithubLink() {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
       </svg>
-      <span>My GitHub</span>
+      <span>{t("My GitHub")}</span>
     </a>
   );
 }
@@ -168,7 +200,7 @@ export function YouTubeLink() {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM10 9l5 3-5 3z" />
       </svg>
-      <span>My YouTube</span>
+      <span>{t("My YouTube")}</span>
     </a>
   );
 }
@@ -180,7 +212,7 @@ export function BugLink() {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M8 9a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM8 11h8M3 8l5 3M21 8l-5 3M3 14h5M21 14h-5M4 20l4.5-3M20 20l-4.5-3M9 3l1.5 2.5M15 3l-1.5 2.5" />
       </svg>
-      <span>Report a bug</span>
+      <span>{t("Report a bug")}</span>
     </a>
   );
 }
@@ -188,7 +220,7 @@ export function BugLink() {
 /** A recovery code, shown this once, with ways to keep it. */
 export function CodeCard({ code, username }: { code: string; username: string }) {
   const [copied, setCopied] = useState("");
-  const text = `Coracle\nUsername: ${username}\nRecovery code: ${code}\n`;
+  const text = `Coracle\n${t("Username")}: ${username}\n${t("Recovery code")}: ${code}\n`;
   return (
     <div className="code-card">
       <code>{code}</code>
@@ -196,14 +228,14 @@ export function CodeCard({ code, username }: { code: string; username: string })
         <Button
           onClick={() =>
             navigator.clipboard.writeText(text).then(
-              () => setCopied("Copied."),
-              () => setCopied("Couldn't copy it. Write it down instead."),
+              () => setCopied(t("Copied.")),
+              () => setCopied(t("Couldn't copy it. Write it down instead.")),
             )
           }
         >
-          Copy
+          {t("Copy")}
         </Button>
-        <Button onClick={() => download("coracle-recovery-code.txt", text, "text/plain")}>Save as a file</Button>
+        <Button onClick={() => download("coracle-recovery-code.txt", text, "text/plain")}>{t("Save as a file")}</Button>
         <span role="status">{copied}</span>
       </div>
     </div>
@@ -229,19 +261,19 @@ export function ThanksDialog({ onClose }: { onClose: () => void }) {
       }}
     >
       <Boat mood="happy" charge={0} beat={0} />
-      <h2 id="thanks-title">Welcome back aboard</h2>
-      <p>Coracle is free, with no adverts. If it's helping you, you can buy its maker a coffee.</p>
+      <h2 id="thanks-title">{t("Welcome back aboard")}</h2>
+      <p>{t("Coracle is free, with no adverts. If it's helping you, you can buy its maker a coffee.")}</p>
       <div className="row center">
         <a className="btn btn-kofi" href="https://ko-fi.com/nepenthefox" target="_blank" rel="noreferrer" onClick={() => dialog.current?.close()}>
-          Support on Ko-fi
+          {t("Support on Ko-fi")}
         </a>
         <Button onClick={() => dialog.current?.close()}>
-          Carry on
+          {t("Carry on")}
         </Button>
       </div>
       <label className="pick">
         <input type="checkbox" checked={never} onChange={(e) => setNever(e.target.checked)} />
-        <span>Don't show this again</span>
+        <span>{t("Don't show this again")}</span>
       </label>
     </dialog>
   );
@@ -251,8 +283,8 @@ export function ThanksDialog({ onClose }: { onClose: () => void }) {
 export function LimitNote({ waiting }: { waiting: number }) {
   return (
     <p className="limit-note" role="note">
-      <strong>You've reached today's limit for new cards.</strong> {waiting === 1 ? "1 more is" : `${waiting} more are`} waiting in your decks. To study more each day,
-      raise "New cards a day" in <a href="#/settings">Settings</a>.
+      <strong>{t("You've reached today's limit for new cards.")}</strong> {t(waiting === 1 ? "1 more is waiting in your decks." : "{n} more are waiting in your decks.", { n: waiting })}{" "}
+      <Rich text='To study more each day, raise "New cards a day" in <a>Settings</a>.' tags={{ a: (s) => <a href="#/settings">{s}</a> }} />
     </p>
   );
 }
@@ -265,7 +297,7 @@ export type BoatProps = { mood: Mood; charge: number; beat: number };
 /** Drawn here in SVG. If public/hud.riv exists, the animated Rive version takes over. */
 export function SvgBoat({ mood }: BoatProps) {
   return (
-    <svg className={`boat ${mood}`} viewBox="0 0 200 130" role="img" aria-label="A small round boat">
+    <svg className={`boat ${mood}`} viewBox="0 0 200 130" role="img" aria-label={t("A small round boat")}>
       <g className="hull">
         <path className="paddle" d="M146 22 L122 84" />
         <ellipse className="blade" cx="150" cy="16" rx="7" ry="13" transform="rotate(22 150 16)" />

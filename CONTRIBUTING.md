@@ -42,6 +42,16 @@ cd web && npm test && npm run build && cd ..
 After changing a deck, run `npm run samples` in `web/`, because the public pages show some of its cards. If you
 edited it on GitHub, leave that to me.
 
+## The Chinese, and other languages
+
+Coracle is in English and Simplified Chinese, and corrections from people who read Chinese every day are very
+welcome. The Chinese is in `web/src/zh/`: `words.ts` for the app, `cards.json` for the decks and `exams.json` for
+the master exams. Each entry is the English, then the Chinese. Keep `{names}`, `<tags>` and anything in backticks as
+they are.
+
+You don't have to translate a card you add or change: the English shows until somebody does. `npm run translations`
+in `web/` lists what is missing. For another language, open an issue first.
+
 ## What happens next
 
 I look at every pull request myself, so it can take a few days. Once yours is

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.15.0 (29 Dec 2026)
+
+- **简体中文:** Coracle is now in Simplified Chinese too: the app, all 12 decks, the master exams, the terminal
+  jobs, the exam guide and the public pages. Choose **English** or **简体中文** at the top of the front page, on the
+  login page, on the Harbour or in Settings. A browser set to Chinese opens the app in Chinese
+- Commands, product names and exam objectives stay in English, as they are in the exams. So does what the
+  terminal prints
+- Your decks and progress are the same in both languages, and cards you've edited stay as you wrote them
+- The public pages have their own Chinese addresses, such as `/zh/docker-flashcards`
+- The privacy page says that your browser remembers your language
+
 ## 1.14.1 (28 Dec 2026)
 
 - **Homepage:** a link back to the front page, from the app and from each deck's page

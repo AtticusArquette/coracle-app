@@ -18,7 +18,9 @@ const DRILLS = [
   "Count the requests per client address in `access.log`, busiest first",
 ];
 
-function parse(file: string): PublicDeck & { cards: Sample[] } {
+export type WholeDeck = PublicDeck & { cards: Sample[]; group: string; tags: string[] };
+
+function parse(file: string): WholeDeck {
   const text = readFileSync(new URL(file, LIBRARY), "utf8");
   const field = (pattern: RegExp) => text.match(pattern)?.[1]?.trim() ?? "";
   const cards: (Sample & { lines: string[] })[] = [];
@@ -53,21 +55,27 @@ function parse(file: string): PublicDeck & { cards: Sample[] } {
     fronts: all.map((c) => c.front),
     samples,
     cards: all,
+    group: field(/^group: (.+)$/m),
+    tags: [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]!.trim()),
   };
 }
 
-export function pick(): Samples {
-  const decks = readdirSync(LIBRARY)
+/** Every public deck, with all of its cards. */
+export const readDecks = () =>
+  readdirSync(LIBRARY)
     .filter((f) => f.endsWith(".md") && !f.startsWith("90-")) // 90 is locked, so it stays out of sight here
     .sort()
     .map(parse);
+
+export function pick(): Samples {
+  const decks = readDecks();
   const bash = decks.find((d) => d.slug === "bash")!;
   const drills = DRILLS.map((front) => {
     const card = bash.cards.find((c) => c.front === front);
     if (!card) throw new Error(`No Bash card called: ${front}`);
     return card;
   });
-  return { decks: decks.map(({ cards: _, ...deck }) => deck), drills };
+  return { decks: decks.map(({ cards: _, group: __, tags: ___, ...deck }) => deck), drills };
 }
 
 export const asText = (samples: Samples) => `${JSON.stringify(samples, null, 1)}\n`;

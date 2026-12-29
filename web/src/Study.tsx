@@ -6,6 +6,7 @@ import { blip, Boat, Button, ChargeBar, GradeOrbs, LimitNote, type Mood, Panel }
 import { toneOf } from "./levels.ts";
 import { Markdown } from "./Markdown";
 import { TypedAnswer } from "./TypedAnswer";
+import { t } from "./i18n.ts";
 
 type Props = { scope: Scope; practice?: "all" | "typed"; onExit: () => void };
 
@@ -91,7 +92,7 @@ export function Study({ scope, practice, onExit }: Props) {
         nextCard();
       } catch (e) {
         // The card stays where it is, so nothing is lost: grade it again.
-        setError(e instanceof ApiError ? e.message : "Couldn't save that. Check the connection and grade it again.");
+        setError(e instanceof ApiError ? e.message : t("Couldn't save that. Check the connection and grade it again."));
       } finally {
         setBusy(false);
       }
@@ -113,7 +114,7 @@ export function Study({ scope, practice, onExit }: Props) {
       setMood("idle");
       nextCard();
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Couldn't undo");
+      setError(e instanceof ApiError ? e.message : t("Couldn't undo"));
     } finally {
       setBusy(false);
     }
@@ -148,7 +149,7 @@ export function Study({ scope, practice, onExit }: Props) {
     }
   }
 
-  if (!cards) return <p className="muted">{error || "Launching…"}</p>;
+  if (!cards) return <p className="muted">{error || t("Launching…")}</p>;
 
   const total = practice ? done + cards.length : done + left(counts);
 
@@ -157,22 +158,22 @@ export function Study({ scope, practice, onExit }: Props) {
     return (
       <Panel className="finish" tone="lime">
         <Boat mood={done ? "happy" : "idle"} charge={1} beat={done} />
-        <h1>{done ? "Back in harbour" : practice ? "Nothing to practise" : "All clear"}</h1>
+        <h1>{done ? t("Back in harbour") : practice ? t("Nothing to practise") : t("All clear")}</h1>
         <p>
           {done
-            ? `${done} ${done === 1 ? "card" : "cards"} done${best > 2 ? `, with a best run of ${best}` : ""}.`
+            ? t(done === 1 ? "1 card done." : best > 2 ? "{n} cards done, with a best run of {best}." : "{n} cards done.", { n: done, best })
             : practice
-              ? "Add a deck with some cards first."
+              ? t("Add a deck with some cards first.")
               : limited
-                ? "Your reviews are up to date."
-                : "Nothing is due here. The next cards come back when you're about to forget them."}
+                ? t("Your reviews are up to date.")
+                : t("Nothing is due here. The next cards come back when you're about to forget them.")}
         </p>
         {limited && <LimitNote waiting={counts.held_back} />}
         <div className="row center">
           <Button className="primary" onClick={onExit}>
-            Done
+            {t("Done")}
           </Button>
-          {!practice && done > 0 && <Button onClick={undo}>Undo last grade</Button>}
+          {!practice && done > 0 && <Button onClick={undo}>{t("Undo last grade")}</Button>}
         </div>
         {error && <p className="error">{error}</p>}
       </Panel>
@@ -183,13 +184,13 @@ export function Study({ scope, practice, onExit }: Props) {
     <div className="study">
       <div className="study-top">
         <Button className="quiet" onClick={onExit}>
-          End
+          {t("End")}
         </Button>
-        <ChargeBar value={done} max={total} label="Cards done this session" cells={20} />
+        <ChargeBar value={done} max={total} label={t("Cards done this session")} cells={20} />
         <span className="tally" aria-live="polite">
           {done}/{total}
         </span>
-        <span className={`combo ${combo > 2 ? "lit" : ""}`} title="Cards in a row that you knew">
+        <span className={`combo ${combo > 2 ? "lit" : ""}`} title={t("Cards in a row that you knew")}>
           ×{combo}
         </span>
       </div>
@@ -199,9 +200,9 @@ export function Study({ scope, practice, onExit }: Props) {
         <Panel key={turn} className={`flash ${shown ? "open" : ""}`} tone={card.state === "new" ? "lime" : ""}>
           <div className="tags">
             <span>{card.deck_name}</span>
-            {card.level > 0 && <span className={`chip lvl ${toneOf(card.level)}`}>Level {card.level}</span>}
-            {card.tag && <span>{card.tag}</span>}
-            {practice ? <span className="chip">practice</span> : card.state === "new" && <span className="chip">new</span>}
+            {card.level > 0 && <span className={`chip lvl ${toneOf(card.level)}`}>{t("Level {n}", { n: card.level })}</span>}
+            {card.tag && <span>{t(card.tag)}</span>}
+            {practice ? <span className="chip">{t("practice")}</span> : card.state === "new" && <span className="chip">{t("new")}</span>}
           </div>
           <div className="front">
             <Markdown text={card.front} />
@@ -228,10 +229,10 @@ export function Study({ scope, practice, onExit }: Props) {
                 </pre>
               )}
               <Markdown text={card.back} />
-              {card.objective && <p className="muted objective">{card.objective}</p>}
+              {card.objective && <p className="muted objective">{t(card.objective)}</p>}
               {card.language && (
                 <Button className="quiet" onClick={() => speak(card.back, card.language)}>
-                  Listen again
+                  {t("Listen again")}
                 </Button>
               )}
             </div>
@@ -239,7 +240,7 @@ export function Study({ scope, practice, onExit }: Props) {
           {!shown && (
             <div className="row">
               <Button className={typed ? "" : "primary wide"} onClick={reveal}>
-                Show answer
+                {t("Show answer")}
               </Button>
             </div>
           )}
@@ -249,7 +250,7 @@ export function Study({ scope, practice, onExit }: Props) {
       {shown && practice && (
         <div className="row center">
           <Button className="primary" onClick={() => grade(suggested ?? 3)}>
-            Next
+            {t("Next")}
           </Button>
         </div>
       )}
@@ -258,18 +259,18 @@ export function Study({ scope, practice, onExit }: Props) {
 
       <div className="study-foot">
         <span className="keys">
-          <kbd>space</kbd> show <kbd>1</kbd>–<kbd>4</kbd> grade <kbd>u</kbd> undo
+          <kbd>{t("space")}</kbd> {t("show")} <kbd>1</kbd>–<kbd>4</kbd> {t("grade")} <kbd>u</kbd> {t("undo")}
         </span>
         {!practice && (
           <Button className="quiet" onClick={undo} disabled={done === 0 || busy}>
-            Undo
+            {t("Undo")}
           </Button>
         )}
         <Button className="quiet" onClick={() => setEditing(true)}>
-          Edit card
+          {t("Edit card")}
         </Button>
-        <Button className="quiet" onClick={() => saveCard({ suspended: true })} title="Keep it, but stop showing it">
-          Set aside
+        <Button className="quiet" onClick={() => saveCard({ suspended: true })} title={t("Keep it, but stop showing it")}>
+          {t("Set aside")}
         </Button>
       </div>
       {editing && <CardEditor card={card} onSave={saveCard} onClose={() => setEditing(false)} />}

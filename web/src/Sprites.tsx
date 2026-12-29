@@ -2,6 +2,7 @@
 // Coracle. They move with CSS, so they are sharp at any size and stop when the reader's system
 // asks for less motion.
 import { type CSSProperties, type ReactNode, useId } from "react";
+import { t } from "./i18n.ts";
 
 const eye = (x: number, y: number, r = 4) => (
   <>
@@ -382,7 +383,7 @@ export function Sprite({ slug, size = 96, still = false, className = "" }: { slu
   const crew = CREW[slug];
   if (!crew) return null;
   return (
-    <svg className={`sprite crew-${slug} ${still ? "still" : ""} ${className}`} width={size} height={(size * 100) / 120} viewBox="0 0 120 100" role="img" aria-label={crew.name}>
+    <svg className={`sprite crew-${slug} ${still ? "still" : ""} ${className}`} width={size} height={(size * 100) / 120} viewBox="0 0 120 100" role="img" aria-label={t(crew.name)}>
       {crew.art}
     </svg>
   );
@@ -412,8 +413,8 @@ export function Badge({ slug, name, size = 34, plain = false, still = true }: Ea
   const clip = useId();
   const crew = CREW[slug];
   return (
-    <span className="badge" title={plain ? undefined : `Mastered: ${name}`} aria-hidden={plain || undefined}>
-      <svg viewBox={slug === SEAL.slug ? "-5 -5 58 58" : "0 0 48 48"} width={size} height={size} role="img" aria-label={`Mastered: ${name}`}>
+    <span className="badge" title={plain ? undefined : t("Mastered: {deck}", { deck: t(name) })} aria-hidden={plain || undefined}>
+      <svg viewBox={slug === SEAL.slug ? "-5 -5 58 58" : "0 0 48 48"} width={size} height={size} role="img" aria-label={t("Mastered: {deck}", { deck: t(name) })}>
         <clipPath id={clip}>
           <circle cx="24" cy="24" r="19" />
         </clipPath>
@@ -434,7 +435,7 @@ export function Badge({ slug, name, size = 34, plain = false, still = true }: Ea
 export function CaptainBadge({ size = 132, locked }: { size?: number; locked: boolean }) {
   const id = useId();
   return (
-    <svg className="captain" viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={`Atticus Arquette, pirate captain${locked ? ", locked up" : ""}`}>
+    <svg className="captain" viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={t(locked ? "Atticus Arquette, pirate captain, locked up" : "Atticus Arquette, pirate captain")}>
       <defs>
         <clipPath id={`${id}c`}>
           <circle cx="60" cy="60" r="41" />
