@@ -29,6 +29,10 @@
 :{$PORT:80} {
 	encode zstd gzip
 
+	# One address for the site: www.example.com/page goes to example.com/page.
+	@www header_regexp www Host ^www\.(.+)$
+	redir @www https://{re.www.1}{uri} 301
+
 	# Nothing Coracle sends is bigger than this (an imported deck is at most 2 MB).
 	request_body {
 		max_size 3MB

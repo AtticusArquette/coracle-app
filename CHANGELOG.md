@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.1 (29 Dec 2026)
+
+- The `www` address sends you to the one without it
+
 ## 1.15.0 (29 Dec 2026)
 
 - **简体中文:** Coracle is now in Simplified Chinese too: the app, all 12 decks, the master exams, the terminal
