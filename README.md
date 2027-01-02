@@ -6,7 +6,7 @@ Study a little each day, and each card comes back just before you'd forget it. T
 running things for real: what a tool is for, what breaks, and what to check first.
 
 **[Open Coracle](https://coracleflashcardapp.online)**: free, and no email address needed. There is
-room for 50 people for now.
+room for 250 people for now.
 
 No account? Press **Try it now** and everything is open to you, but your progress goes when you close
 the tab. Make an account before then and you keep it. There is also a link straight to

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.2 (2 Jan 2027)
+
+- The README says there is room for 250 people, to match the live site
+
 ## 1.15.1 (29 Dec 2026)
 
 - The `www` address sends you to the one without it
